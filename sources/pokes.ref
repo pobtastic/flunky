@@ -1,0 +1,226 @@
+; Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+
+[Poke:Infinite Time]
+<code>
+  <div>POKE #R$8DDF(#N$8DE0),#N$B7</div>
+</code>
+
+Changes the address which is called at #R$8DDF(#N$8DDF), from
+#R$96F6(#N$96F6) to part of the way through #R$968A. This code handles "up"
+being pressed and doesn't affect the timer, so use Infinite Time (alt) instead.
+
+<table>
+  <tbody>
+    <tr>
+      <td class="address-1">#R$8DDF(#N$8DDF)</td>
+      <td class="instruction">CALL #R$96F6(#N$96F6)</td>
+    </tr>
+    <tr>
+      <td class="address-1">#R$8DE2(#N$8DE2)</td>
+      <td class="instruction">JR NC,#R$8DFE(#N$8DFE)</td>
+    </tr>
+  </tbody>
+</table>
+
+To:
+
+<table>
+  <tbody>
+    <tr>
+      <td class="address-1">#R$8DDF(#N$8DDF)</td>
+      <td class="instruction">CALL #R$968A(#N$96B7)</td>
+    </tr>
+    <tr>
+      <td class="address-1">#R$8DE2(#N$8DE2)</td>
+      <td class="instruction">JR NC,#R$8DFE(#N$8DFE)</td>
+    </tr>
+  </tbody>
+</table>
+
+[Poke:Immunity]
+<code>
+  <div>POKE #R$9328(#N$9328),#N$C9</div>
+</code>
+
+Returns from #R$9328 straight away, so Flunky never loses a life or gets sent
+back to the start of the level. Being caught by the guard on level #N$01 still
+ends the game, as this jumps straight to #R$89FD.
+
+<table>
+  <tbody>
+    <tr>
+      <td class="address-1">#R$9328(#N$9328)</td>
+      <td class="instruction">CALL #R$89F5(#N$89F5)</td>
+    </tr>
+    <tr>
+      <td class="address-1">#R$932B(#N$932B)</td>
+      <td class="instruction">CALL #R$8571(#N$8571)</td>
+    </tr>
+  </tbody>
+</table>
+
+To:
+
+<table>
+  <tbody>
+    <tr>
+      <td class="address-1">#R$9328(#N$9328)</td>
+      <td class="instruction">RET</td>
+    </tr>
+  </tbody>
+</table>
+
+[Poke:Infinite Lives]
+<code>
+  <div>POKE #R$89F8(#N$89F8),#N$00</div>
+</code>
+
+Removes the instruction which would otherwise decrease #R$6DA6.
+
+The <code>RET NZ</code> at #R$89FC(#N$89FC) relied on the flags from this
+instruction, so the game still ends if the cook or the polo ball hits Flunky.
+Use Infinite Lives (alt) to avoid this.
+
+<table>
+  <tbody>
+    <tr>
+      <td class="address-1">#R$89F5(#N$89F5)</td>
+      <td class="instruction">LD #REGa,(#R$6DA6(#N$6DA6))</td>
+    </tr>
+    <tr>
+      <td class="address-1">#R$89F8(#N$89F8)</td>
+      <td class="instruction">DEC #REGa</td>
+    </tr>
+    <tr>
+      <td class="address-1">#R$89F9(#N$89F9)</td>
+      <td class="instruction">LD (#R$6DA6(#N$6DA6)),#REGa</td>
+    </tr>
+  </tbody>
+</table>
+
+To:
+
+<table>
+  <tbody>
+    <tr>
+      <td class="address-1">#R$89F5(#N$89F5)</td>
+      <td class="instruction">LD #REGa,(#R$6DA6(#N$6DA6))</td>
+    </tr>
+    <tr>
+      <td class="address-1">#R$89F8(#N$89F8)</td>
+      <td class="instruction">NOP</td>
+    </tr>
+    <tr>
+      <td class="address-1">#R$89F9(#N$89F9)</td>
+      <td class="instruction">LD (#R$6DA6(#N$6DA6)),#REGa</td>
+    </tr>
+  </tbody>
+</table>
+
+[Poke:Infinite Lives (alt)]
+<code>
+  <div>POKE #R$89F5(#N$89F5),#N$C9</div>
+</code>
+
+Returns from #R$89F5 before a life is taken away. Unlike Infinite Lives, this
+also works when the cook or the polo ball hits Flunky. Being caught by the guard
+on level #N$01 still ends the game, as this jumps straight to #R$89FD.
+
+<table>
+  <tbody>
+    <tr>
+      <td class="address-1">#R$89F5(#N$89F5)</td>
+      <td class="instruction">LD #REGa,(#R$6DA6(#N$6DA6))</td>
+    </tr>
+    <tr>
+      <td class="address-1">#R$89F8(#N$89F8)</td>
+      <td class="instruction">DEC #REGa</td>
+    </tr>
+    <tr>
+      <td class="address-1">#R$89F9(#N$89F9)</td>
+      <td class="instruction">LD (#R$6DA6(#N$6DA6)),#REGa</td>
+    </tr>
+    <tr>
+      <td class="address-1">#R$89FC(#N$89FC)</td>
+      <td class="instruction">RET NZ</td>
+    </tr>
+  </tbody>
+</table>
+
+To:
+
+<table>
+  <tbody>
+    <tr>
+      <td class="address-1">#R$89F5(#N$89F5)</td>
+      <td class="instruction">RET</td>
+    </tr>
+  </tbody>
+</table>
+
+[Poke:Infinite Time (alt)]
+<code>
+  <div>POKE #R$89E9(#N$89E9),#N$00</div>
+</code>
+
+Removes the instruction which would otherwise decrease #R$6D84.
+
+<table>
+  <tbody>
+    <tr>
+      <td class="address-1">#R$89E9(#N$89E9)</td>
+      <td class="instruction">DEC #REGhl</td>
+    </tr>
+    <tr>
+      <td class="address-1">#R$89EA(#N$89EA)</td>
+      <td class="instruction">LD (#R$6D84(#N$6D84)),#REGhl</td>
+    </tr>
+  </tbody>
+</table>
+
+To:
+
+<table>
+  <tbody>
+    <tr>
+      <td class="address-1">#R$89E9(#N$89E9)</td>
+      <td class="instruction">NOP</td>
+    </tr>
+    <tr>
+      <td class="address-1">#R$89EA(#N$89EA)</td>
+      <td class="instruction">LD (#R$6D84(#N$6D84)),#REGhl</td>
+    </tr>
+  </tbody>
+</table>
+
+[Poke:Freeze Guards]
+<code>
+  <div>POKE #R$A6A8(#N$A6A8),#N$C9</div>
+</code>
+
+Returns from #R$A6A8 before the guard can decide what to do next, so he never
+moves or shoots.
+
+<table>
+  <tbody>
+    <tr>
+      <td class="address-1">#R$A6A8(#N$A6A8)</td>
+      <td class="instruction">BIT 1,(#REGix+#N$0A)</td>
+    </tr>
+    <tr>
+      <td class="address-1">#R$A6AC(#N$A6AC)</td>
+      <td class="instruction">JP NZ,#R$A72C(#N$A72C)</td>
+    </tr>
+  </tbody>
+</table>
+
+To:
+
+<table>
+  <tbody>
+    <tr>
+      <td class="address-1">#R$A6A8(#N$A6A8)</td>
+      <td class="instruction">RET</td>
+    </tr>
+  </tbody>
+</table>

@@ -1,0 +1,56 @@
+; Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+
+;
+; SkoolKit ref file for Flunky
+;
+; To build the HTML disassembly, run these commands:
+;   tap2sna.py @flunky.t2s
+;   sna2skool.py -H -c sources/flunky.ctl Flunky.z80 > sources/flunky.skool
+;   skool2html.py -H sources/flunky.skool -T dark -T wide -toOa
+
+[Config]
+RefFiles=bases.ref;analytics.ref;changelog.ref;data.ref;pokes.ref;sounds.ref
+GameDir=flunky
+HtmlWriterClass=:flunky.FlunkyHtmlWriter
+
+[Game]
+Game=Flunky
+Logo=#SCR$01,$06,$11,$14,$06,$4000,$5800(/images/logo)
+Copyright=&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.
+Repository=https://github.com/pobtastic/flunky/
+Canonical=https://skoolkit.arcadegeek.co.uk/flunky/
+GameIndexUrl=https://skoolkit.arcadegeek.co.uk/flunky/
+OgImage=https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png
+LinkInternalOperands=1
+AddressAnchor={address#IF({base}==16)(:04x)}
+
+[Titles]
+GameStatusBuffer=Game Status Buffer
+loader-Index=Loader
+
+[OtherCode:loader]
+
+[PageHeaders]
+GameIndex=The complete<>RAM disassembly (work in progress)
+
+[Links]
+Sound=[Sound]
+
+[Paths]
+Sound=sound/sounds.html
+
+[Page:Sound]
+SectionPrefix=Audio
+
+[Index:DataTables:Data Tables And Buffers]
+GameStatusBuffer
+
+[Index:Graphics:Graphics And Sounds]
+Sound
+
+[Index:MemoryMaps:Memory Maps]
+MemoryMap
+RoutinesMap
+DataMap
+MessagesMap
+UnusedMap

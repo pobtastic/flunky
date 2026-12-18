@@ -1,0 +1,116 @@
+; Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+
+[Audio:explosion:Explosion]
+Played by #R$9338, by #R$BACE when the bomb goes off, and by #R$B6E9 when the
+helicopter crashes.
+
+#AUDIO0(explosion.wav)(#INCLUDE(Explosion))
+
+[Audio:guard-shot:Guard Shot]
+Played by #R$A7EC when the guard fires his gun.
+
+#AUDIO0(guard-shot.wav)(#INCLUDE(GuardShot))
+
+[Audio:room-wipe:Room Wipe]
+Played by #R$92FD when Flunky is caught, and by #R$85EC and #R$89FD just before
+the room is wiped.
+
+#AUDIO0(room-wipe.wav)(#INCLUDE(RoomWipe))
+
+[Audio:flunky-shot:Flunky Shot]
+Played by #R$9A30 each time Flunky shoots, even if he misses.
+
+#AUDIO0(flunky-shot.wav)(#INCLUDE(FlunkyShot))
+
+[Audio:portcullis-closed:Portcullis Closed]
+Played by #R$9253 when the portcullis hits the ground.
+
+#AUDIO0(portcullis-closed.wav)(#INCLUDE(PortcullisClosed))
+
+[Audio:hit:Hit]
+Played by #R$C50E when the cook hits Flunky, by #R$D421 when the polo ball hits
+Flunky, by #R$D44D when the polo ball hits the guard, by #R$BADD when the paint
+explodes, and by #R$CB7E when a corgi eats the meat.
+
+#AUDIO0(hit.wav)(#INCLUDE(Hit))
+
+[Audio:polo-ball-hit:Polo Ball Hit]
+Played by #R$D019 when Charles hits the polo ball, and by #R$D365 and #R$D38D
+when it bounces off a wall.
+
+#AUDIO0(polo-ball-hit.wav)(#INCLUDE(PoloBallHit))
+
+[Audio:polo-ball-bounce:Polo Ball Bounce]
+Played by #R$D319 when the polo ball bounces off the ground, and by #R$8679
+when the menu is printed.
+
+#AUDIO0(polo-ball-bounce.wav)(#INCLUDE(PoloBallBounce))
+
+[Audio:lever:Lever]
+Played by #R$919B when a lever moves, by #R$9200 and #R$9216 when the portcullis
+moves, and by #R$B7A6 when the wall panels slide.
+
+#AUDIO0(lever.wav)(#INCLUDE(Lever))
+
+[Audio:helicopter:Helicopter]
+Played by #R$B5CA, #R$B5E8 and #R$B6AD while the helicopter is switched on.
+
+#AUDIO0(helicopter.wav)(#INCLUDE(Helicopter))
+
+[Audio:boat:Boat]
+Played by #R$B855 each time a boat moves.
+
+#AUDIO0(boat.wav)(#INCLUDE(Boat))
+
+[Audio:light-match:Light Match]
+Played by #R$9CF3 when Flunky lights the bomb or a fireplace.
+
+#AUDIO0(light-match.wav)(#INCLUDE(LightMatch))
+
+[Audio:cleaver:Cleaver]
+Played by the layouts at #R$C657, when the cook chops food, and #R$C62E, after
+he swings at Flunky.
+
+#AUDIO0(cleaver.wav)(#INCLUDE(Cleaver))
+
+[Audio:bark:Bark]
+Played by #R$CBB0 when a corgi barks, and by #R$D3B2 when the polo ball bounces
+off the bat.
+
+#AUDIO0(bark.wav)(#INCLUDE(Bark))
+
+[Audio:close-door:Close Door]
+Played by #R$9D8A when a door closes.
+
+#AUDIO0(close-door.wav)(#INCLUDE(CloseDoor))
+
+[Audio:half-open-door:Half Open Door]
+Played by #R$9D62 when a door is half open.
+
+#AUDIO0(half-open-door.wav)(#INCLUDE(HalfOpenDoor))
+
+[Audio:open-door:Open Door]
+Played by #R$9D76 when a door opens, and by the layout of Charles at #R$D0A7.
+
+#AUDIO0(open-door.wav)(#INCLUDE(OpenDoor))
+
+[Audio:guard-footstep:Guard Footstep]
+Played by the layouts of the guard, and by #R$A9B0 when he is walking in another
+room.
+
+#AUDIO0(guard-footstep.wav)(#INCLUDE(GuardFootstep))
+
+[Audio:flunky-footstep:Flunky Footstep]
+Played by the layouts of Flunky.
+
+#AUDIO0(flunky-footstep.wav)(#INCLUDE(FlunkyFootstep))
+
+[Audio:game-complete:Game Complete]
+Played by #R$8072 when the Queen has signed the autograph book.
+
+#AUDIO0(game-complete.wav)(#INCLUDE(GameComplete))
+
+[Audio:menu-option:Menu Option]
+Played by #R$85EC when a menu option is used.
+
+#AUDIO0(menu-option.wav)(#INCLUDE(MenuOption))
