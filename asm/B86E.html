@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Data at B86E</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Data at B86E. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Data at B86E" />
+<meta property="og:description" content="Flunky: Data at B86E. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/B86E.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/B86E.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Data at B86E",
+"name": "Flunky: Data at B86E",
+"description": "Flunky: Data at B86E. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/B86E.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at B86E"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/B86E.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="B821.html">B821</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#b86e">Map</a></td>
+<td class="next">
+Next: <a href="B8B4.html">B8B4</a>
+</td>
+</tr>
+</table>
+<div class="description">B86E: Script Data: Andrew</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Andrew, who asks for a boat to play with. See <a href="9C2C.html">TableScriptHandlers</a> for the instructions.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b86e"></span>
+<div class="comments">
+<div class="paragraph">
+Wait for something to react to.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ScriptData_Andrew</td>
+<td class="address-1"><span id="b86e"></span>B86E</td>
+<td class="instruction">DEFW <a href="BCCE.html#bd08">$BD08</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="BCCE.html#bd08">BD08</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b870"></span>B870</td>
+<td class="instruction">DEFW $0031</td>
+<td class="comment-1" rowspan="1">Decide whether to react.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b872"></span>B872</td>
+<td class="instruction">DEFW $0001,$B86E</td>
+<td class="comment-1" rowspan="1">Jump to <a href="B86E.html">ScriptData_Andrew</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b876"></span>
+<div class="comments">
+<div class="paragraph">
+Raise an arm, speak, and then lower it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b876"></span>B876</td>
+<td class="instruction">DEFW $000F,$0008</td>
+<td class="comment-1" rowspan="1">Start a loop with 08 repeats.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b87a"></span>B87A</td>
+<td class="instruction">DEFW <a href="BCCE.html#bd08">$BD08</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="BCCE.html#bd08">BD08</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b87c"></span>B87C</td>
+<td class="instruction">DEFW $0010</td>
+<td class="comment-1" rowspan="1">End the loop.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b87e"></span>B87E</td>
+<td class="instruction">DEFW <a href="BCCE.html#bcf4">$BCF4</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="BCCE.html#bcf4">BCF4</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b880"></span>B880</td>
+<td class="instruction">DEFW <a href="BCCE.html#bcf4">$BCF4</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="BCCE.html#bcf4">BCF4</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b882"></span>B882</td>
+<td class="instruction">DEFW <a href="BCCE.html#bce8">$BCE8</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="BCCE.html#bce8">BCE8</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b884"></span>B884</td>
+<td class="instruction">DEFW <a href="BCCE.html#bce8">$BCE8</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="BCCE.html#bce8">BCE8</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b886"></span>B886</td>
+<td class="instruction">DEFW <a href="BCCE.html#bcd8">$BCD8</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="BCCE.html#bcd8">BCD8</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b888"></span>B888</td>
+<td class="instruction">DEFW <a href="BCCE.html#bcd8">$BCD8</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="BCCE.html#bcd8">BCD8</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b88a"></span>B88A</td>
+<td class="instruction">DEFW $000F,$0006</td>
+<td class="comment-1" rowspan="1">Start a loop with 06 repeats.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b88e"></span>B88E</td>
+<td class="instruction">DEFW <a href="BCCE.html#bd25">$BD25</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="BCCE.html#bd25">BD25</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b890"></span>B890</td>
+<td class="instruction">DEFW $0010</td>
+<td class="comment-1" rowspan="1">End the loop.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b892"></span>B892</td>
+<td class="instruction">DEFW $0032</td>
+<td class="comment-1" rowspan="1">Speak, or sign the book.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b894"></span>B894</td>
+<td class="instruction">DEFW $000F,$000A</td>
+<td class="comment-1" rowspan="1">Start a loop with 0A repeats.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b898"></span>B898</td>
+<td class="instruction">DEFW <a href="BCCE.html">GraphicLayout_Andrew</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="BCCE.html">GraphicLayout_Andrew</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b89a"></span>B89A</td>
+<td class="instruction">DEFW $0010</td>
+<td class="comment-1" rowspan="1">End the loop.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b89c"></span>B89C</td>
+<td class="instruction">DEFW $000F,$0004</td>
+<td class="comment-1" rowspan="1">Start a loop with 04 repeats.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b8a0"></span>B8A0</td>
+<td class="instruction">DEFW <a href="BCCE.html#bd25">$BD25</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="BCCE.html#bd25">BD25</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b8a2"></span>B8A2</td>
+<td class="instruction">DEFW $0010</td>
+<td class="comment-1" rowspan="1">End the loop.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b8a4"></span>
+<div class="comments">
+<div class="paragraph">
+Lower the arm.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b8a4"></span>B8A4</td>
+<td class="instruction">DEFW <a href="BCCE.html#bcd8">$BCD8</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="BCCE.html#bcd8">BCD8</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b8a6"></span>B8A6</td>
+<td class="instruction">DEFW <a href="BCCE.html#bcd8">$BCD8</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="BCCE.html#bcd8">BCD8</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b8a8"></span>B8A8</td>
+<td class="instruction">DEFW <a href="BCCE.html#bce8">$BCE8</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="BCCE.html#bce8">BCE8</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b8aa"></span>B8AA</td>
+<td class="instruction">DEFW <a href="BCCE.html#bce8">$BCE8</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="BCCE.html#bce8">BCE8</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b8ac"></span>B8AC</td>
+<td class="instruction">DEFW <a href="BCCE.html#bcf4">$BCF4</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="BCCE.html#bcf4">BCF4</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b8ae"></span>B8AE</td>
+<td class="instruction">DEFW <a href="BCCE.html#bcf4">$BCF4</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="BCCE.html#bcf4">BCF4</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b8b0"></span>B8B0</td>
+<td class="instruction">DEFW $0001,$B86E</td>
+<td class="comment-1" rowspan="1">Jump to <a href="B86E.html">ScriptData_Andrew</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="B821.html">B821</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#b86e">Map</a></td>
+<td class="next">
+Next: <a href="B8B4.html">B8B4</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../dec/asm/47214.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

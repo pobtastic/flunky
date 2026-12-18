@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Routine at CB7E</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Routine at CB7E. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Routine at CB7E" />
+<meta property="og:description" content="Flunky: Routine at CB7E. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/CB7E.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/CB7E.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Routine at CB7E",
+"name": "Flunky: Routine at CB7E",
+"description": "Flunky: Routine at CB7E. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/CB7E.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at CB7E"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/CB7E.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="CB55.html">CB55</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#cb7e">Map</a></td>
+<td class="next">
+Next: <a href="CBB0.html">CBB0</a>
+</td>
+</tr>
+</table>
+<div class="description">CB7E: Feed Corgi</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Script instruction 3C: lets the corgi eat the meat, if it is lying within reach. Being fed in the Queen's room makes the corgi stay there.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Script_FeedCorgi</td>
+<td class="address-2"><span id="cb7e"></span>CB7E</td>
+<td class="instruction">LD IY,$BF51</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IY</span> at <a href="BE25.html#bf51">StateData_Meat</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb82"></span>CB82</td>
+<td class="instruction">LD A,(IY+$0A)</td>
+<td class="comment-1" rowspan="1">Fetch the second set of flags for the meat.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb85"></span>CB85</td>
+<td class="instruction">AND %00011000</td>
+<td class="comment-1" rowspan="1">Keep only bits 3-4.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb87"></span>CB87</td>
+<td class="instruction">JR NZ,<a href="CB7E.html#cba9">Script_FeedCorgi_Finish</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="CB7E.html#cba9">Script_FeedCorgi_Finish</a> if Flunky is carrying the meat, or it is on a surface.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb89"></span>CB89</td>
+<td class="instruction">LD A,(IY+$01)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="CB7E.html#cba9">Script_FeedCorgi_Finish</a> if the meat has been eaten already.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb8c"></span>CB8C</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb8d"></span>CB8D</td>
+<td class="instruction">JP Z,<a href="CB7E.html#cba9">Script_FeedCorgi_Finish</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb90"></span>CB90</td>
+<td class="instruction">LD A,(IX+$00)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="CB7E.html#cb9b">Script_FeedCorgi_Eat</a> if this isn't the Queen's room (0B).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb93"></span>CB93</td>
+<td class="instruction">CP $0B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb95"></span>CB95</td>
+<td class="instruction">JR NZ,<a href="CB7E.html#cb9b">Script_FeedCorgi_Eat</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb97"></span>CB97</td>
+<td class="instruction">SET 1,(IX+$09)</td>
+<td class="comment-1" rowspan="1">Make the corgi stay here from now on.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cb9b"></span>
+<div class="comments">
+<div class="paragraph">
+The corgi eats the meat, and a new piece appears in the kitchen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Script_FeedCorgi_Eat</td>
+<td class="address-2"><span id="cb9b"></span>CB9B</td>
+<td class="instruction">PUSH IX</td>
+<td class="comment-1" rowspan="1">Stash the address of the corgi's state data on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb9d"></span>CB9D</td>
+<td class="instruction">LD A,$0B</td>
+<td class="comment-1" rowspan="2">Put the meat (0B) back in the kitchen using <a href="9445.html">Return_EntityToStart</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb9f"></span>CB9F</td>
+<td class="instruction">CALL <a href="9445.html">Return_EntityToStart</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cba2"></span>CBA2</td>
+<td class="instruction">POP IX</td>
+<td class="comment-1" rowspan="1">Restore the address of the corgi's state data from the stack.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cba4"></span>
+<div class="comments">
+<div class="paragraph">
+<audio controls="" src="../audio/hit.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/hit.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cba4"></span>CBA4</td>
+<td class="instruction">LD A,$06</td>
+<td class="comment-1" rowspan="2">Request sound 06 using <a href="D899.html">Set_PendingSound</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cba6"></span>CBA6</td>
+<td class="instruction">CALL <a href="D899.html">Set_PendingSound</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cba9"></span>
+<div class="comments">
+<div class="paragraph">
+The corgi forgets about the meat, even if it couldn't eat it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Script_FeedCorgi_Finish</td>
+<td class="address-2"><span id="cba9"></span>CBA9</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Clear the corgi's interest in the meat.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbaa"></span>CBAA</td>
+<td class="instruction">LD ($6D8D),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbad"></span>CBAD</td>
+<td class="instruction">JP <a href="9CCE.html">AdvanceScriptInstruction</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="9CCE.html">AdvanceScriptInstruction</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="CB55.html">CB55</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#cb7e">Map</a></td>
+<td class="next">
+Next: <a href="CBB0.html">CBB0</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../dec/asm/52094.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

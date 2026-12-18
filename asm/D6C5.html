@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Routine at D6C5</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Routine at D6C5. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Routine at D6C5" />
+<meta property="og:description" content="Flunky: Routine at D6C5. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/D6C5.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/D6C5.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Routine at D6C5",
+"name": "Flunky: Routine at D6C5",
+"description": "Flunky: Routine at D6C5. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/D6C5.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at D6C5"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/D6C5.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="D6A8.html">D6A8</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#d6c5">Map</a></td>
+<td class="next">
+Next: <a href="D6FF.html">D6FF</a>
+</td>
+</tr>
+</table>
+<div class="description">D6C5: Update Wig</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="D6A8.html">Run_Script_Wig</a>.
+</div>
+<div class="paragraph">
+Makes the wig react to the last shot from the gun.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">IX</td>
+<td class="register-desc">Address of the state data for the wig</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Update_Wig</td>
+<td class="address-2"><span id="d6c5"></span>D6C5</td>
+<td class="instruction">BIT 0,(IX+$09)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="9CCE.html">AdvanceScriptInstruction</a> if the wig is busy.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6c9"></span>D6C9</td>
+<td class="instruction">JP NZ,<a href="9CCE.html">AdvanceScriptInstruction</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6cc"></span>D6CC</td>
+<td class="instruction">LD A,(IX+$0A)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="9CCE.html">AdvanceScriptInstruction</a> if it hasn't been shot at.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6cf"></span>D6CF</td>
+<td class="instruction">BIT 4,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6d1"></span>D6D1</td>
+<td class="instruction">JP Z,<a href="9CCE.html">AdvanceScriptInstruction</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6d4"></span>D6D4</td>
+<td class="instruction">BIT 1,A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="D6C5.html#d6e2">Update_Wig_TestRight</a> if it wasn't hit.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6d6"></span>D6D6</td>
+<td class="instruction">JR Z,<a href="D6C5.html#d6e2">Update_Wig_TestRight</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6d8"></span>D6D8</td>
+<td class="instruction">RES 1,(IX+$0A)</td>
+<td class="comment-1" rowspan="1">Show that the wig has reacted.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6dc"></span>D6DC</td>
+<td class="instruction">LD HL,$D672</td>
+<td class="comment-1" rowspan="2">Switch to the script at <a href="D63A.html#d672">D672</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6df"></span>D6DF</td>
+<td class="instruction">JP <a href="9CCE.html#9cd0">ScriptInstruction</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d6e2"></span>
+<div class="comments">
+<div class="paragraph">
+The shot didn't hit the wig, but it might have been close.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Update_Wig_TestRight</td>
+<td class="address-2"><span id="d6e2"></span>D6E2</td>
+<td class="instruction">BIT 2,A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="D6C5.html#d6f0">Update_Wig_TestLeft</a> if it isn't to be pushed right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6e4"></span>D6E4</td>
+<td class="instruction">JR Z,<a href="D6C5.html#d6f0">Update_Wig_TestLeft</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6e6"></span>D6E6</td>
+<td class="instruction">RES 2,(IX+$0A)</td>
+<td class="comment-1" rowspan="1">Show that the wig has reacted.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6ea"></span>D6EA</td>
+<td class="instruction">LD HL,$D68C</td>
+<td class="comment-1" rowspan="2">Switch to the script at <a href="D63A.html#d68c">D68C</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6ed"></span>D6ED</td>
+<td class="instruction">JP <a href="9CCE.html#9cd0">ScriptInstruction</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d6f0"></span>
+<div class="comments">
+<div class="paragraph">
+The shot could have passed on the other side.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Update_Wig_TestLeft</td>
+<td class="address-2"><span id="d6f0"></span>D6F0</td>
+<td class="instruction">BIT 3,A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="9CCE.html">AdvanceScriptInstruction</a> if it isn't to be pushed left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6f2"></span>D6F2</td>
+<td class="instruction">JP Z,<a href="9CCE.html">AdvanceScriptInstruction</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6f5"></span>D6F5</td>
+<td class="instruction">RES 3,(IX+$0A)</td>
+<td class="comment-1" rowspan="1">Show that the wig has reacted.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6f9"></span>D6F9</td>
+<td class="instruction">LD HL,$D69A</td>
+<td class="comment-1" rowspan="2">Switch to the script at <a href="D63A.html#d69a">D69A</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6fc"></span>D6FC</td>
+<td class="instruction">JP <a href="9CCE.html#9cd0">ScriptInstruction</a></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="D6A8.html">D6A8</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#d6c5">Map</a></td>
+<td class="next">
+Next: <a href="D6FF.html">D6FF</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../dec/asm/54981.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

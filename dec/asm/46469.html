@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Routine at 46469</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Routine at 46469. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Routine at 46469" />
+<meta property="og:description" content="Flunky: Routine at 46469. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/46469.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/46469.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Routine at 46469",
+"name": "Flunky: Routine at 46469",
+"description": "Flunky: Routine at 46469. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/46469.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 46469"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/46469.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="46449.html">46449</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#46469">Map</a></td>
+<td class="next">
+Next: <a href="46668.html">46668</a>
+</td>
+</tr>
+</table>
+<div class="description">46469: Control Helicopter</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="46449.html">Run_Script_Helicopter</a>.
+</div>
+<div class="paragraph">
+Lets the player fly the helicopter, while Flunky stands still holding the remote control. Left and right steer it, and it climbs until "fire" makes it come down.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">IX</td>
+<td class="register-desc">Address of the helicopter's state data</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Control_Helicopter</td>
+<td class="address-2"><span id="46469"></span>46469</td>
+<td class="instruction">LD A,(IX+9)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="40142.html">AdvanceScriptInstruction</a> if the helicopter is busy.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46472"></span>46472</td>
+<td class="instruction">BIT 0,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46474"></span>46474</td>
+<td class="instruction">JP NZ,<a href="40142.html">AdvanceScriptInstruction</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46477"></span>46477</td>
+<td class="instruction">BIT 1,A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="46469.html#46538">Control_Helicopter_Started</a> if it is already switched on.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46479"></span>46479</td>
+<td class="instruction">JR NZ,<a href="46469.html#46538">Control_Helicopter_Started</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46481"></span>
+<div class="comments">
+<div class="paragraph">
+Check whether it can be switched on.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46481"></span>46481</td>
+<td class="instruction">LD A,(28035)</td>
+<td class="comment-1" rowspan="3">Return if the timer for the boat isn't running.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46484"></span>46484</td>
+<td class="instruction">BIT 4,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46486"></span>46486</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46487"></span>46487</td>
+<td class="instruction">LD A,(28080)</td>
+<td class="comment-1" rowspan="3">Return if the guard is looking for Flunky.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46490"></span>46490</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46491"></span>46491</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46492"></span>46492</td>
+<td class="instruction">LD A,(28050)</td>
+<td class="comment-1" rowspan="3">Return if Flunky isn't carrying the remote control (8).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46495"></span>46495</td>
+<td class="instruction">CP 8</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46497"></span>46497</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46498"></span>46498</td>
+<td class="instruction">LD IY,(28019)</td>
+<td class="comment-1" rowspan="2">Fetch the direction that Flunky is moving in.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46502"></span>46502</td>
+<td class="instruction">LD A,(IY+11)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46505"></span>46505</td>
+<td class="instruction">AND %00001111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-3.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46507"></span>46507</td>
+<td class="instruction">RET NZ</td>
+<td class="comment-1" rowspan="1">Return if he is moving.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46508"></span>46508</td>
+<td class="instruction">LD A,(IY+0)</td>
+<td class="comment-1" rowspan="3">Return if he isn't in the same room as the helicopter.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46511"></span>46511</td>
+<td class="instruction">CP (IX+0)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46514"></span>46514</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46515"></span>46515</td>
+<td class="instruction">CP 2</td>
+<td class="comment-1" rowspan="2">Return if this isn't room 2.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46517"></span>46517</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46518"></span>46518</td>
+<td class="instruction">LD A,(28041)</td>
+<td class="comment-1" rowspan="3">Return if "fire" isn't being pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46521"></span>46521</td>
+<td class="instruction">BIT 4,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46523"></span>46523</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46524"></span>46524</td>
+<td class="instruction">SET 1,(IX+9)</td>
+<td class="comment-1" rowspan="1">Show that the helicopter is switched on.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46528"></span>46528</td>
+<td class="instruction">SET 6,(IY+9)</td>
+<td class="comment-1" rowspan="1">Make Flunky stand still.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46532"></span>46532</td>
+<td class="instruction">LD HL,46429</td>
+<td class="comment-1" rowspan="2">Switch to the script at <a href="46327.html#46429">46429</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46535"></span>46535</td>
+<td class="instruction">JP <a href="40142.html#40144">ScriptInstruction</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46538"></span>
+<div class="comments">
+<div class="paragraph">
+Wait on the ground for the first control.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Control_Helicopter_Started</td>
+<td class="address-2"><span id="46538"></span>46538</td>
+<td class="instruction">BIT 2,A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="46469.html#46568">Control_Helicopter_Fly</a> if it has taken off.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46540"></span>46540</td>
+<td class="instruction">JR NZ,<a href="46469.html#46568">Control_Helicopter_Fly</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46542"></span>
+<div class="comments">
+<div class="paragraph">
+<audio controls="" src="../../audio/helicopter.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../../audio/helicopter.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46542"></span>46542</td>
+<td class="instruction">LD A,10</td>
+<td class="comment-1" rowspan="2">Request sound 10 using <a href="55449.html">Set_PendingSound</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46544"></span>46544</td>
+<td class="instruction">CALL <a href="55449.html">Set_PendingSound</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46547"></span>46547</td>
+<td class="instruction">LD A,(28041)</td>
+<td class="comment-1" rowspan="1">Fetch the controls that are being pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46550"></span>46550</td>
+<td class="instruction">AND %00000011</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-1.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46552"></span>46552</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1">Return if neither left nor right is being pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46553"></span>46553</td>
+<td class="instruction">SET 2,(IX+9)</td>
+<td class="comment-1" rowspan="1">Show that it has taken off.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46557"></span>46557</td>
+<td class="instruction">LD A,(28063)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="46469.html#46568">Control_Helicopter_Fly</a> if it isn't at the back of the room.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46560"></span>46560</td>
+<td class="instruction">CP (IX+1)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46563"></span>46563</td>
+<td class="instruction">JR NZ,<a href="46469.html#46568">Control_Helicopter_Fly</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46565"></span>46565</td>
+<td class="instruction">DEC (IX+1)</td>
+<td class="comment-1" rowspan="1">Bring it one step closer.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46568"></span>
+<div class="comments">
+<div class="paragraph">
+The helicopter is in the air, so steer it.
+</div>
+<div class="paragraph">
+<audio controls="" src="../../audio/helicopter.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../../audio/helicopter.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Control_Helicopter_Fly</td>
+<td class="address-2"><span id="46568"></span>46568</td>
+<td class="instruction">LD A,10</td>
+<td class="comment-1" rowspan="2">Request sound 10 using <a href="55449.html">Set_PendingSound</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46570"></span>46570</td>
+<td class="instruction">CALL <a href="55449.html">Set_PendingSound</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46573"></span>46573</td>
+<td class="instruction">LD A,(28041)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="46469.html#46604">Control_Helicopter_Right</a> if "right" is being pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46576"></span>46576</td>
+<td class="instruction">BIT 0,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46578"></span>46578</td>
+<td class="instruction">JR NZ,<a href="46469.html#46604">Control_Helicopter_Right</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46580"></span>46580</td>
+<td class="instruction">BIT 1,A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="46469.html#46636">Control_Helicopter_Left</a> if "left" is being pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46582"></span>46582</td>
+<td class="instruction">JR NZ,<a href="46469.html#46636">Control_Helicopter_Left</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46584"></span>46584</td>
+<td class="instruction">BIT 4,A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="40142.html">AdvanceScriptInstruction</a> if "fire" isn't being pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46586"></span>46586</td>
+<td class="instruction">JP Z,<a href="40142.html">AdvanceScriptInstruction</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46589"></span>46589</td>
+<td class="instruction">SET 3,(IX+9)</td>
+<td class="comment-1" rowspan="1">Show that it is coming down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46593"></span>46593</td>
+<td class="instruction">LD A,(IX+11)</td>
+<td class="comment-1" rowspan="1">Fetch the byte that holds the direction.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46596"></span>46596</td>
+<td class="instruction">AND %11110000</td>
+<td class="comment-1" rowspan="1">Keep only bits 4-7.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46598"></span>46598</td>
+<td class="instruction">LD (IX+11),A</td>
+<td class="comment-1" rowspan="1">Forget the direction, so that a new script is chosen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46601"></span>46601</td>
+<td class="instruction">JP <a href="40142.html">AdvanceScriptInstruction</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="40142.html">AdvanceScriptInstruction</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46604"></span>
+<div class="comments">
+<div class="paragraph">
+The helicopter can fly right while it is climbing or coming down.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Control_Helicopter_Right</td>
+<td class="address-2"><span id="46604"></span>46604</td>
+<td class="instruction">BIT 3,(IX+9)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="46469.html#46623">Control_Helicopter_DownRight</a> if it is coming down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46608"></span>46608</td>
+<td class="instruction">JR NZ,<a href="46469.html#46623">Control_Helicopter_DownRight</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46610"></span>46610</td>
+<td class="instruction">BIT 0,(IX+11)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="40142.html">AdvanceScriptInstruction</a> if it is already flying right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46614"></span>46614</td>
+<td class="instruction">JP NZ,<a href="40142.html">AdvanceScriptInstruction</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46617"></span>46617</td>
+<td class="instruction">LD HL,46327</td>
+<td class="comment-1" rowspan="2">Switch to the script at <a href="46327.html">ScriptData_Helicopter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46620"></span>46620</td>
+<td class="instruction">JP <a href="40142.html#40144">ScriptInstruction</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46623"></span>
+<div class="comments">
+<div class="paragraph">
+The helicopter is coming down.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Control_Helicopter_DownRight</td>
+<td class="address-2"><span id="46623"></span>46623</td>
+<td class="instruction">BIT 0,(IX+11)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="40142.html">AdvanceScriptInstruction</a> if it is already flying right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46627"></span>46627</td>
+<td class="instruction">JP NZ,<a href="40142.html">AdvanceScriptInstruction</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46630"></span>46630</td>
+<td class="instruction">LD HL,46345</td>
+<td class="comment-1" rowspan="2">Switch to the script at <a href="46327.html#46345">46345</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46633"></span>46633</td>
+<td class="instruction">JP <a href="40142.html#40144">ScriptInstruction</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46636"></span>
+<div class="comments">
+<div class="paragraph">
+The helicopter can fly left while it is climbing or coming down.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Control_Helicopter_Left</td>
+<td class="address-2"><span id="46636"></span>46636</td>
+<td class="instruction">BIT 3,(IX+9)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="46469.html#46655">Control_Helicopter_DownLeft</a> if it is coming down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46640"></span>46640</td>
+<td class="instruction">JR NZ,<a href="46469.html#46655">Control_Helicopter_DownLeft</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46642"></span>46642</td>
+<td class="instruction">BIT 1,(IX+11)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="40142.html">AdvanceScriptInstruction</a> if it is already flying left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46646"></span>46646</td>
+<td class="instruction">JP NZ,<a href="40142.html">AdvanceScriptInstruction</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46649"></span>46649</td>
+<td class="instruction">LD HL,46363</td>
+<td class="comment-1" rowspan="2">Switch to the script at <a href="46327.html#46363">46363</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46652"></span>46652</td>
+<td class="instruction">JP <a href="40142.html#40144">ScriptInstruction</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46655"></span>
+<div class="comments">
+<div class="paragraph">
+The helicopter is coming down.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Control_Helicopter_DownLeft</td>
+<td class="address-2"><span id="46655"></span>46655</td>
+<td class="instruction">BIT 1,(IX+11)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="40142.html">AdvanceScriptInstruction</a> if it is already flying left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46659"></span>46659</td>
+<td class="instruction">JP NZ,<a href="40142.html">AdvanceScriptInstruction</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46662"></span>46662</td>
+<td class="instruction">LD HL,46381</td>
+<td class="comment-1" rowspan="2">Switch to the script at <a href="46327.html#46381">46381</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46665"></span>46665</td>
+<td class="instruction">JP <a href="40142.html#40144">ScriptInstruction</a></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="46449.html">46449</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#46469">Map</a></td>
+<td class="next">
+Next: <a href="46668.html">46668</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../../asm/B585.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Data at 39263</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Data at 39263. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Data at 39263" />
+<meta property="og:description" content="Flunky: Data at 39263. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/39263.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/39263.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Data at 39263",
+"name": "Flunky: Data at 39263",
+"description": "Flunky: Data at 39263. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/39263.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at 39263"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/39263.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-w">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="39237.html">39237</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#39263">Map</a></td>
+<td class="next">
+Next: <a href="39315.html">39315</a>
+</td>
+</tr>
+</table>
+<div class="description">39263: Table: Graphic Layout Instructions</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Routines for the instructions from 230 to 255 in the graphic layout data.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Table_GraphicLayoutInstructions</td>
+<td class="address-1"><span id="39263"></span>39263</td>
+<td class="instruction">DEFW <a href="39319.html">Layout_ShootRight</a></td>
+<td class="comment-1" rowspan="1">230: Shoot Right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39265"></span>39265</td>
+<td class="instruction">DEFW <a href="39315.html">Layout_ShootLeft</a></td>
+<td class="comment-1" rowspan="1">231: Shoot Left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39267"></span>39267</td>
+<td class="instruction">DEFW <a href="39940.html">Layout_JumpByPositionOfWig</a></td>
+<td class="comment-1" rowspan="1">232: Jump By Position Of Wig.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39269"></span>39269</td>
+<td class="instruction">DEFW <a href="39917.html">Layout_SkipLostLives</a></td>
+<td class="comment-1" rowspan="1">233: Skip Lost Lives.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39271"></span>39271</td>
+<td class="instruction">DEFW <a href="39514.html">Layout_SkipRandomEntries</a></td>
+<td class="comment-1" rowspan="1">234: Skip Random Entries.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39273"></span>39273</td>
+<td class="instruction">DEFW <a href="39482.html">Layout_JumpIfFlunkyHit</a></td>
+<td class="comment-1" rowspan="1">235: Jump If Flunky Hit.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39275"></span>39275</td>
+<td class="instruction">DEFW <a href="39563.html">Layout_SetRandomTile</a></td>
+<td class="comment-1" rowspan="1">236: Set Random Tile.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39277"></span>39277</td>
+<td class="instruction">DEFW <a href="39530.html">Layout_SetSound</a></td>
+<td class="comment-1" rowspan="1">237: Set Sound.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39279"></span>39279</td>
+<td class="instruction">DEFW <a href="39845.html">Layout_StartFirstLoop</a></td>
+<td class="comment-1" rowspan="1">238: Start First Layout Loop.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39281"></span>39281</td>
+<td class="instruction">DEFW <a href="39862.html">Layout_EndFirstLoop</a></td>
+<td class="comment-1" rowspan="1">239: End First Layout Loop.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39283"></span>39283</td>
+<td class="instruction">DEFW <a href="39881.html">Layout_StartSecondLoop</a></td>
+<td class="comment-1" rowspan="1">240: Start Second Layout Loop.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39285"></span>39285</td>
+<td class="instruction">DEFW <a href="39898.html">Layout_EndSecondLoop</a></td>
+<td class="comment-1" rowspan="1">241: End Second Layout Loop.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39287"></span>39287</td>
+<td class="instruction">DEFW <a href="39541.html">Layout_SetAttribute</a></td>
+<td class="comment-1" rowspan="1">242: Set Attribute.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39289"></span>39289</td>
+<td class="instruction">DEFW <a href="39805.html">Layout_JumpToNextLayout</a></td>
+<td class="comment-1" rowspan="1">243: Jump To Next Layout.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39291"></span>39291</td>
+<td class="instruction">DEFW <a href="39552.html">Layout_SetGraphicSet</a></td>
+<td class="comment-1" rowspan="1">244: Set Graphic Set.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39293"></span>39293</td>
+<td class="instruction">DEFW <a href="39593.html">Layout_ChangeTileAfterDelay</a></td>
+<td class="comment-1" rowspan="1">245: Change Tile After Delay.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39295"></span>39295</td>
+<td class="instruction">DEFW <a href="39609.html">Layout_ChangeAttributeAfterDelay</a></td>
+<td class="comment-1" rowspan="1">246: Change Attribute After Delay.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39297"></span>39297</td>
+<td class="instruction">DEFW <a href="39823.html">Layout_JumpToRandomLayout</a></td>
+<td class="comment-1" rowspan="1">247: Jump To Random Layout.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39299"></span>39299</td>
+<td class="instruction">DEFW <a href="39727.html">Layout_JumpToLayout</a></td>
+<td class="comment-1" rowspan="1">248: Jump To Layout.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39301"></span>39301</td>
+<td class="instruction">DEFW <a href="39741.html">Layout_JumpToRandomLayoutAfterDelay</a></td>
+<td class="comment-1" rowspan="1">249: Jump To Random Layout After Delay.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39303"></span>39303</td>
+<td class="instruction">DEFW <a href="39673.html">Layout_MovePosition</a></td>
+<td class="comment-1" rowspan="1">250: Move Position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39305"></span>39305</td>
+<td class="instruction">DEFW <a href="39706.html">Layout_CallLayout</a></td>
+<td class="comment-1" rowspan="1">251: Call Layout.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39307"></span>39307</td>
+<td class="instruction">DEFW <a href="39498.html">Layout_JumpIfFlunkyCarrying</a></td>
+<td class="comment-1" rowspan="1">252: Jump If Flunky Carrying.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39309"></span>39309</td>
+<td class="instruction">DEFW <a href="39840.html">Layout_JumpByWidthOfObject</a></td>
+<td class="comment-1" rowspan="1">253: Jump By Width Of Object.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39311"></span>39311</td>
+<td class="instruction">DEFW <a href="39688.html">Layout_MoveBasePosition</a></td>
+<td class="comment-1" rowspan="1">254: Move Base Position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39313"></span>39313</td>
+<td class="instruction">DEFW <a href="39664.html">Layout_End</a></td>
+<td class="comment-1" rowspan="1">255: End Layout.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="39237.html">39237</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#39263">Map</a></td>
+<td class="next">
+Next: <a href="39315.html">39315</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../../asm/995F.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

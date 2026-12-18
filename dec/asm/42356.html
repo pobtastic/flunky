@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Data at 42356</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Data at 42356. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Data at 42356" />
+<meta property="og:description" content="Flunky: Data at 42356. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/42356.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/42356.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Data at 42356",
+"name": "Flunky: Data at 42356",
+"description": "Flunky: Data at 42356. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/42356.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at 42356"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/42356.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="42354.html">42354</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#42356">Map</a></td>
+<td class="next">
+Next: <a href="42638.html">42638</a>
+</td>
+</tr>
+</table>
+<div class="description">42356: Script Data: Guards</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+The guards on every level. See <a href="39980.html">TableScriptHandlers</a> for the instructions.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="42356"></span>
+<div class="comments">
+<div class="paragraph">
+Fire to the left.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ScriptData_Guards</td>
+<td class="address-1"><span id="42356"></span>42356</td>
+<td class="instruction">DEFW 8</td>
+<td class="comment-1" rowspan="1">Set the busy flag.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42358"></span>42358</td>
+<td class="instruction">DEFW <a href="43494.html#43979">43979</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="43494.html#43979">43979</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42360"></span>42360</td>
+<td class="instruction">DEFW <a href="43494.html#43979">43979</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="43494.html#43979">43979</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42362"></span>42362</td>
+<td class="instruction">DEFW <a href="43494.html#43979">43979</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="43494.html#43979">43979</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42364"></span>42364</td>
+<td class="instruction">DEFW <a href="43494.html#43979">43979</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="43494.html#43979">43979</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42366"></span>42366</td>
+<td class="instruction">DEFW 70</td>
+<td class="comment-1" rowspan="1">Fire to the left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42368"></span>42368</td>
+<td class="instruction">DEFW <a href="43494.html#44505">44505</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="43494.html#44505">44505</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42370"></span>42370</td>
+<td class="instruction">DEFW 1,42388</td>
+<td class="comment-1" rowspan="1">Jump to <a href="42356.html#42388">42388</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="42374"></span>
+<div class="comments">
+<div class="paragraph">
+Fire to the right.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42374"></span>42374</td>
+<td class="instruction">DEFW 8</td>
+<td class="comment-1" rowspan="1">Set the busy flag.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42376"></span>42376</td>
+<td class="instruction">DEFW <a href="43494.html#43970">43970</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="43494.html#43970">43970</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42378"></span>42378</td>
+<td class="instruction">DEFW <a href="43494.html#43970">43970</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="43494.html#43970">43970</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42380"></span>42380</td>
+<td class="instruction">DEFW <a href="43494.html#43970">43970</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="43494.html#43970">43970</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42382"></span>42382</td>
+<td class="instruction">DEFW <a href="43494.html#43970">43970</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="43494.html#43970">43970</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42384"></span>42384</td>
+<td class="instruction">DEFW 69</td>
+<td class="comment-1" rowspan="1">Fire to the right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42386"></span>42386</td>
+<td class="instruction">DEFW <a href="43494.html#44492">44492</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="43494.html#44492">44492</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="42388"></span>
+<div class="comments">
+<div class="paragraph">
+Stand still.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42388"></span>42388</td>
+<td class="instruction">DEFW 9</td>
+<td class="comment-1" rowspan="1">Clear the busy flag.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42390"></span>42390</td>
+<td class="instruction">DEFW 10</td>
+<td class="comment-1" rowspan="1">Set the direction to none.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42392"></span>42392</td>
+<td class="instruction">DEFW <a href="43494.html#43496">43496</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="43494.html#43496">43496</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42394"></span>42394</td>
+<td class="instruction">DEFW 1,42388</td>
+<td class="comment-1" rowspan="1">Jump to <a href="42356.html#42388">42388</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="42398"></span>
+<div class="comments">
+<div class="paragraph">
+Turn and march to the right.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42398"></span>42398</td>
+<td class="instruction">DEFW 8</td>
+<td class="comment-1" rowspan="1">Set the busy flag.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42400"></span>42400</td>
+<td class="instruction">DEFW <a href="43494.html#43496">43496</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="43494.html#43496">43496</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42402"></span>42402</td>
+<td class="instruction">DEFW <a href="43494.html#43542">43542</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="43494.html#43542">43542</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42404"></span>42404</td>
+<td class="instruction">DEFW <a href="43494.html#43542">43542</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="43494.html#43542">43542</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42406"></span>42406</td>
+<td class="instruction">DEFW <a href="43494.html">GraphicLayout_Guard</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="43494.html">GraphicLayout_Guard</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42408"></span>42408</td>
+<td class="instruction">DEFW <a href="43494.html#43572">43572</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="43494.html#43572">43572</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42410"></span>42410</td>
+<td class="instruction">DEFW <a href="43494.html#43572">43572</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="43494.html#43572">43572</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42412"></span>42412</td>
+<td class="instruction">DEFW 9</td>
+<td class="comment-1" rowspan="1">Clear the busy flag.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42414"></span>42414</td>
+<td class="instruction">DEFW 12</td>
+<td class="comment-1" rowspan="1">Set the direction to right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42416"></span>42416</td>
+<td class="instruction">DEFW 7</td>
+<td class="comment-1" rowspan="1">Stop facing into the screen.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="42418"></span>
+<div class="comments">
+<div class="paragraph">
+March to the right.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42418"></span>42418</td>
+<td class="instruction">DEFW <a href="43494.html#44019">44019</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="43494.html#44019">44019</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42420"></span>42420</td>
+<td class="instruction">DEFW 66</td>
+<td class="comment-1" rowspan="1">Move right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42422"></span>42422</td>
+<td class="instruction">DEFW <a href="43494.html#44062">44062</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="43494.html#44062">44062</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42424"></span>42424</td>
+<td class="instruction">DEFW 66</td>
+<td class="comment-1" rowspan="1">Move right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42426"></span>42426</td>
+<td class="instruction">DEFW <a href="43494.html#44110">44110</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="43494.html#44110">44110</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42428"></span>42428</td>
+<td class="instruction">DEFW <a href="43494.html#44147">44147</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="43494.html#44147">44147</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42430"></span>42430</td>
+<td class="instruction">DEFW 66</td>
+<td class="comment-1" rowspan="1">Move right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42432"></span>42432</td>
+<td class="instruction">DEFW <a href="43494.html#44171">44171</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="43494.html#44171">44171</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42434"></span>42434</td>
+<td class="instruction">DEFW 66</td>
+<td class="comment-1" rowspan="1">Move right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42436"></span>42436</td>
+<td class="instruction">DEFW <a href="43494.html#44206">44206</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="43494.html#44206">44206</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42438"></span>42438</td>
+<td class="instruction">DEFW 1,42418</td>
+<td class="comment-1" rowspan="1">Jump to <a href="42356.html#42418">42418</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="42442"></span>
+<div class="comments">
+<div class="paragraph">
+Turn and march to the left.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42442"></span>42442</td>
+<td class="instruction">DEFW 8</td>
+<td class="comment-1" rowspan="1">Set the busy flag.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42444"></span>42444</td>
+<td class="instruction">DEFW <a href="43494.html#43496">43496</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="43494.html#43496">43496</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42446"></span>42446</td>
+<td class="instruction">DEFW <a href="43494.html#43542">43542</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="43494.html#43542">43542</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42448"></span>42448</td>
+<td class="instruction">DEFW <a href="43494.html#43542">43542</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="43494.html#43542">43542</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42450"></span>42450</td>
+<td class="instruction">DEFW <a href="43494.html">GraphicLayout_Guard</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="43494.html">GraphicLayout_Guard</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42452"></span>42452</td>
+<td class="instruction">DEFW <a href="43494.html#43572">43572</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="43494.html#43572">43572</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42454"></span>42454</td>
+<td class="instruction">DEFW <a href="43494.html#43572">43572</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="43494.html#43572">43572</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42456"></span>42456</td>
+<td class="instruction">DEFW 9</td>
+<td class="comment-1" rowspan="1">Clear the busy flag.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42458"></span>42458</td>
+<td class="instruction">DEFW 11</td>
+<td class="comment-1" rowspan="1">Set the direction to left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42460"></span>42460</td>
+<td class="instruction">DEFW 7</td>
+<td class="comment-1" rowspan="1">Stop facing into the screen.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="42462"></span>
+<div class="comments">
+<div class="paragraph">
+March to the left.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42462"></span>42462</td>
+<td class="instruction">DEFW <a href="43494.html#44271">44271</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="43494.html#44271">44271</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42464"></span>42464</td>
+<td class="instruction">DEFW 65</td>
+<td class="comment-1" rowspan="1">Move left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42466"></span>42466</td>
+<td class="instruction">DEFW <a href="43494.html#44298">44298</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="43494.html#44298">44298</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42468"></span>42468</td>
+<td class="instruction">DEFW 65</td>
+<td class="comment-1" rowspan="1">Move left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42470"></span>42470</td>
+<td class="instruction">DEFW <a href="43494.html#44330">44330</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="43494.html#44330">44330</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42472"></span>42472</td>
+<td class="instruction">DEFW <a href="43494.html#44367">44367</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="43494.html#44367">44367</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42474"></span>42474</td>
+<td class="instruction">DEFW 65</td>
+<td class="comment-1" rowspan="1">Move left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42476"></span>42476</td>
+<td class="instruction">DEFW <a href="43494.html#44410">44410</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="43494.html#44410">44410</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42478"></span>42478</td>
+<td class="instruction">DEFW 65</td>
+<td class="comment-1" rowspan="1">Move left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42480"></span>42480</td>
+<td class="instruction">DEFW <a href="43494.html#44455">44455</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="43494.html#44455">44455</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42482"></span>42482</td>
+<td class="instruction">DEFW 1,42462</td>
+<td class="comment-1" rowspan="1">Jump to <a href="42356.html#42462">42462</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="42486"></span>
+<div class="comments">
+<div class="paragraph">
+Turn to face out of the screen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42486"></span>42486</td>
+<td class="instruction">DEFW 8</td>
+<td class="comment-1" rowspan="1">Set the busy flag.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42488"></span>42488</td>
+<td class="instruction">DEFW <a href="43494.html#43602">43602</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="43494.html#43602">43602</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42490"></span>42490</td>
+<td class="instruction">DEFW <a href="43494.html#44243">44243</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="43494.html#44243">44243</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42492"></span>42492</td>
+<td class="instruction">DEFW <a href="43494.html#44271">44271</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="43494.html#44271">44271</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42494"></span>42494</td>
+<td class="instruction">DEFW <a href="43494.html">GraphicLayout_Guard</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="43494.html">GraphicLayout_Guard</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="42496"></span>
+<div class="comments">
+<div class="paragraph">
+March out of the screen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42496"></span>42496</td>
+<td class="instruction">DEFW 7</td>
+<td class="comment-1" rowspan="1">Stop facing into the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42498"></span>42498</td>
+<td class="instruction">DEFW 9</td>
+<td class="comment-1" rowspan="1">Clear the busy flag.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42500"></span>42500</td>
+<td class="instruction">DEFW 14</td>
+<td class="comment-1" rowspan="1">Set the direction to out of the screen.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="42502"></span>
+<div class="comments">
+<div class="paragraph">
+Keep marching out of the screen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42502"></span>42502</td>
+<td class="instruction">DEFW <a href="43494.html#43496">43496</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="43494.html#43496">43496</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42504"></span>42504</td>
+<td class="instruction">DEFW 68</td>
+<td class="comment-1" rowspan="1">Move one step out of the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42506"></span>42506</td>
+<td class="instruction">DEFW <a href="43494.html#43570">43570</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="43494.html#43570">43570</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42508"></span>42508</td>
+<td class="instruction">DEFW <a href="43494.html#43572">43572</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="43494.html#43572">43572</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42510"></span>42510</td>
+<td class="instruction">DEFW <a href="43494.html#43496">43496</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="43494.html#43496">43496</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42512"></span>42512</td>
+<td class="instruction">DEFW 68</td>
+<td class="comment-1" rowspan="1">Move one step out of the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42514"></span>42514</td>
+<td class="instruction">DEFW <a href="43494.html#43540">43540</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="43494.html#43540">43540</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42516"></span>42516</td>
+<td class="instruction">DEFW <a href="43494.html#43542">43542</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="43494.html#43542">43542</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42518"></span>42518</td>
+<td class="instruction">DEFW 1,42502</td>
+<td class="comment-1" rowspan="1">Jump to <a href="42356.html#42502">42502</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="42522"></span>
+<div class="comments">
+<div class="paragraph">
+Turn to face into the screen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42522"></span>42522</td>
+<td class="instruction">DEFW 8</td>
+<td class="comment-1" rowspan="1">Set the busy flag.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42524"></span>42524</td>
+<td class="instruction">DEFW <a href="43494.html#43496">43496</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="43494.html#43496">43496</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42526"></span>42526</td>
+<td class="instruction">DEFW <a href="43494.html#44206">44206</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="43494.html#44206">44206</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42528"></span>42528</td>
+<td class="instruction">DEFW <a href="43494.html#44019">44019</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="43494.html#44019">44019</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42530"></span>42530</td>
+<td class="instruction">DEFW <a href="43494.html#43600">43600</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="43494.html#43600">43600</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="42532"></span>
+<div class="comments">
+<div class="paragraph">
+March into the screen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42532"></span>42532</td>
+<td class="instruction">DEFW 6</td>
+<td class="comment-1" rowspan="1">Face into the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42534"></span>42534</td>
+<td class="instruction">DEFW 9</td>
+<td class="comment-1" rowspan="1">Clear the busy flag.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42536"></span>42536</td>
+<td class="instruction">DEFW 13</td>
+<td class="comment-1" rowspan="1">Set the direction to into the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42538"></span>42538</td>
+<td class="instruction">DEFW <a href="43494.html#43602">43602</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="43494.html#43602">43602</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42540"></span>42540</td>
+<td class="instruction">DEFW <a href="43494.html#43616">43616</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="43494.html#43616">43616</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42542"></span>42542</td>
+<td class="instruction">DEFW <a href="43494.html#43618">43618</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="43494.html#43618">43618</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42544"></span>42544</td>
+<td class="instruction">DEFW 67</td>
+<td class="comment-1" rowspan="1">Move one step into the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42546"></span>42546</td>
+<td class="instruction">DEFW <a href="43494.html#43602">43602</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="43494.html#43602">43602</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42548"></span>42548</td>
+<td class="instruction">DEFW <a href="43494.html#43608">43608</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="43494.html#43608">43608</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42550"></span>42550</td>
+<td class="instruction">DEFW <a href="43494.html#43610">43610</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="43494.html#43610">43610</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42552"></span>42552</td>
+<td class="instruction">DEFW 67</td>
+<td class="comment-1" rowspan="1">Move one step into the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42554"></span>42554</td>
+<td class="instruction">DEFW 1,42532</td>
+<td class="comment-1" rowspan="1">Jump to <a href="42356.html#42532">42532</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="42558"></span>
+<div class="comments">
+<div class="paragraph">
+Go through a door at the back of the room.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42558"></span>42558</td>
+<td class="instruction">DEFW 8</td>
+<td class="comment-1" rowspan="1">Set the busy flag.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42560"></span>42560</td>
+<td class="instruction">DEFW 13</td>
+<td class="comment-1" rowspan="1">Set the direction to into the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42562"></span>42562</td>
+<td class="instruction">DEFW 26</td>
+<td class="comment-1" rowspan="1">Show the door half open.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42564"></span>42564</td>
+<td class="instruction">DEFW <a href="43494.html#43610">43610</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="43494.html#43610">43610</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42566"></span>42566</td>
+<td class="instruction">DEFW 27</td>
+<td class="comment-1" rowspan="1">Show the door fully open.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42568"></span>42568</td>
+<td class="instruction">DEFW <a href="43494.html#43602">43602</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="43494.html#43602">43602</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42570"></span>42570</td>
+<td class="instruction">DEFW 26</td>
+<td class="comment-1" rowspan="1">Show the door half open.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42572"></span>42572</td>
+<td class="instruction">DEFW <a href="31049.html#31086">31086</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="31049.html#31086">31086</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42574"></span>42574</td>
+<td class="instruction">DEFW 28</td>
+<td class="comment-1" rowspan="1">Show the door closed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42576"></span>42576</td>
+<td class="instruction">DEFW 4</td>
+<td class="comment-1" rowspan="1">Move one step into the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42578"></span>42578</td>
+<td class="instruction">DEFW 8</td>
+<td class="comment-1" rowspan="1">Set the busy flag.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42580"></span>42580</td>
+<td class="instruction">DEFW 26</td>
+<td class="comment-1" rowspan="1">Show the door half open.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42582"></span>42582</td>
+<td class="instruction">DEFW <a href="31049.html#31086">31086</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="31049.html#31086">31086</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42584"></span>42584</td>
+<td class="instruction">DEFW 27</td>
+<td class="comment-1" rowspan="1">Show the door fully open.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42586"></span>42586</td>
+<td class="instruction">DEFW <a href="43494.html#43618">43618</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="43494.html#43618">43618</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42588"></span>42588</td>
+<td class="instruction">DEFW 26</td>
+<td class="comment-1" rowspan="1">Show the door half open.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42590"></span>42590</td>
+<td class="instruction">DEFW <a href="43494.html#43602">43602</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="43494.html#43602">43602</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42592"></span>42592</td>
+<td class="instruction">DEFW 38</td>
+<td class="comment-1" rowspan="1">Show the door closed, with a sound.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42594"></span>42594</td>
+<td class="instruction">DEFW 1,42532</td>
+<td class="comment-1" rowspan="1">Jump to <a href="42356.html#42532">42532</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="42598"></span>
+<div class="comments">
+<div class="paragraph">
+Go through a door at the front of the room.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42598"></span>42598</td>
+<td class="instruction">DEFW 8</td>
+<td class="comment-1" rowspan="1">Set the busy flag.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42600"></span>42600</td>
+<td class="instruction">DEFW 14</td>
+<td class="comment-1" rowspan="1">Set the direction to out of the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42602"></span>42602</td>
+<td class="instruction">DEFW 26</td>
+<td class="comment-1" rowspan="1">Show the door half open.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42604"></span>42604</td>
+<td class="instruction">DEFW <a href="43494.html#43572">43572</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="43494.html#43572">43572</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42606"></span>42606</td>
+<td class="instruction">DEFW 27</td>
+<td class="comment-1" rowspan="1">Show the door fully open.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42608"></span>42608</td>
+<td class="instruction">DEFW <a href="43494.html#43496">43496</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="43494.html#43496">43496</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42610"></span>42610</td>
+<td class="instruction">DEFW 26</td>
+<td class="comment-1" rowspan="1">Show the door half open.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42612"></span>42612</td>
+<td class="instruction">DEFW <a href="31049.html#31086">31086</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="31049.html#31086">31086</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42614"></span>42614</td>
+<td class="instruction">DEFW 28</td>
+<td class="comment-1" rowspan="1">Show the door closed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42616"></span>42616</td>
+<td class="instruction">DEFW 5</td>
+<td class="comment-1" rowspan="1">Move one step out of the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42618"></span>42618</td>
+<td class="instruction">DEFW 8</td>
+<td class="comment-1" rowspan="1">Set the busy flag.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42620"></span>42620</td>
+<td class="instruction">DEFW 26</td>
+<td class="comment-1" rowspan="1">Show the door half open.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42622"></span>42622</td>
+<td class="instruction">DEFW <a href="43494.html#43542">43542</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="43494.html#43542">43542</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42624"></span>42624</td>
+<td class="instruction">DEFW 27</td>
+<td class="comment-1" rowspan="1">Show the door fully open.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42626"></span>42626</td>
+<td class="instruction">DEFW <a href="43494.html#43496">43496</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="43494.html#43496">43496</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42628"></span>42628</td>
+<td class="instruction">DEFW 26</td>
+<td class="comment-1" rowspan="1">Show the door half open.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42630"></span>42630</td>
+<td class="instruction">DEFW <a href="43494.html#43496">43496</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="43494.html#43496">43496</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42632"></span>42632</td>
+<td class="instruction">DEFW 38</td>
+<td class="comment-1" rowspan="1">Show the door closed, with a sound.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42634"></span>42634</td>
+<td class="instruction">DEFW 1,42496</td>
+<td class="comment-1" rowspan="1">Jump to <a href="42356.html#42496">42496</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="42354.html">42354</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#42356">Map</a></td>
+<td class="next">
+Next: <a href="42638.html">42638</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../../asm/A574.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

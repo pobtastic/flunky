@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Routine at 51598</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Routine at 51598. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Routine at 51598" />
+<meta property="og:description" content="Flunky: Routine at 51598. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/51598.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/51598.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Routine at 51598",
+"name": "Flunky: Routine at 51598",
+"description": "Flunky: Routine at 51598. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/51598.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 51598"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/51598.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="51372.html">51372</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#51598">Map</a></td>
+<td class="next">
+Next: <a href="51675.html">51675</a>
+</td>
+</tr>
+</table>
+<div class="description">51598: Run Script: Corgis</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="34859.html">GameStart</a>.
+</div>
+<div class="paragraph">
+Processes the script up to the next layout, using the positions at <a href="51368.html">ScriptPositions_Corgis</a>. Unless the entity is busy, this may first switch to a different script.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Run_Script_Corgis</td>
+<td class="address-2"><span id="51598"></span>51598</td>
+<td class="instruction">LD IX,48917</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at <a href="48677.html#48917">StateData_FirstCorgi</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51602"></span>51602</td>
+<td class="instruction">CALL <a href="37780.html#37796">Get_RoomOfEntity</a></td>
+<td class="comment-1" rowspan="1">Call <a href="37780.html#37796">Get_RoomOfEntity</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51605"></span>51605</td>
+<td class="instruction">LD HL,(51368)</td>
+<td class="comment-1" rowspan="2">Continue from the position at <a href="51368.html">ScriptPositions_Corgis</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51608"></span>51608</td>
+<td class="instruction">LD (28100),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51611"></span>51611</td>
+<td class="instruction">LD DE,(28046)</td>
+<td class="comment-1" rowspan="2">Use the first corgi's copies of its target room and its interest in the meat.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51615"></span>51615</td>
+<td class="instruction">LD (28044),DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51619"></span>51619</td>
+<td class="instruction">CALL <a href="51675.html">Update_Corgi</a></td>
+<td class="comment-1" rowspan="1">Call <a href="51675.html">Update_Corgi</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51622"></span>51622</td>
+<td class="instruction">LD HL,(28100)</td>
+<td class="comment-1" rowspan="2">Save the new position at <a href="51368.html">ScriptPositions_Corgis</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51625"></span>51625</td>
+<td class="instruction">LD (51368),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51628"></span>51628</td>
+<td class="instruction">LD DE,(28044)</td>
+<td class="comment-1" rowspan="2">Save the target room and the interest.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51632"></span>51632</td>
+<td class="instruction">LD (28046),DE</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51636"></span>
+<div class="comments">
+<div class="paragraph">
+Do the same for the second corgi.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51636"></span>51636</td>
+<td class="instruction">LD IX,48929</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at <a href="48677.html#48929">StateData_SecondCorgi</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51640"></span>51640</td>
+<td class="instruction">CALL <a href="37780.html#37796">Get_RoomOfEntity</a></td>
+<td class="comment-1" rowspan="1">Call <a href="37780.html#37796">Get_RoomOfEntity</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51643"></span>51643</td>
+<td class="instruction">LD HL,(51370)</td>
+<td class="comment-1" rowspan="2">Continue from the position at *<a href="51368.html">51370</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51646"></span>51646</td>
+<td class="instruction">LD (28100),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51649"></span>51649</td>
+<td class="instruction">LD DE,(28048)</td>
+<td class="comment-1" rowspan="2">Use the second corgi's copies of its target room and its interest in the meat.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51653"></span>51653</td>
+<td class="instruction">LD (28044),DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51657"></span>51657</td>
+<td class="instruction">CALL <a href="51675.html">Update_Corgi</a></td>
+<td class="comment-1" rowspan="1">Call <a href="51675.html">Update_Corgi</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51660"></span>51660</td>
+<td class="instruction">LD HL,(28100)</td>
+<td class="comment-1" rowspan="2">Save the new position at *<a href="51368.html">51370</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51663"></span>51663</td>
+<td class="instruction">LD (51370),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51666"></span>51666</td>
+<td class="instruction">LD DE,(28044)</td>
+<td class="comment-1" rowspan="2">Save the target room and the interest.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51670"></span>51670</td>
+<td class="instruction">LD (28048),DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51674"></span>51674</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="51372.html">51372</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#51598">Map</a></td>
+<td class="next">
+Next: <a href="51675.html">51675</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../../asm/C98E.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

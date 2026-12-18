@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Routine at 9418</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Routine at 9418. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Routine at 9418" />
+<meta property="og:description" content="Flunky: Routine at 9418. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/9418.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/9418.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Routine at 9418",
+"name": "Flunky: Routine at 9418",
+"description": "Flunky: Routine at 9418. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/9418.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 9418"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/9418.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="93CA.html">93CA</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#9418">Map</a></td>
+<td class="next">
+Next: <a href="942B.html">942B</a>
+</td>
+</tr>
+</table>
+<div class="description">9418: Mark Cell Outside Room</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="93CA.html">SetUp_RoomDisplay</a>.
+</div>
+<div class="paragraph">
+Marks one cell in both display buffers, and hides it on the screen. <a href="9418.html#9421">Mark_CellOutsideRoom_Next</a> only moves on to the next cell.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">IX</td>
+<td class="register-desc">Attribute buffer address of the cell</td>
+</tr>
+<tr>
+<td class="register">HL'</td>
+<td class="register-desc">Address of the cell in the first display buffer</td>
+</tr>
+<tr>
+<td class="register">DE'</td>
+<td class="register-desc">Address of the cell in the second display buffer</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Mark_CellOutsideRoom</td>
+<td class="address-2"><span id="9418"></span>9418</td>
+<td class="instruction">LD (IX+$00),$09</td>
+<td class="comment-1" rowspan="1">Set the attribute to blue ink on blue paper (09).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="941c"></span>941C</td>
+<td class="instruction">EXX</td>
+<td class="comment-1" rowspan="1">Switch to the shadow registers.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="941d"></span>941D</td>
+<td class="instruction">LD A,$FF</td>
+<td class="comment-1" rowspan="3">Write FF to the cell in both display buffers.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="941f"></span>941F</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9420"></span>9420</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9421"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="93CA.html">SetUp_RoomDisplay</a>.
+</div>
+<div class="paragraph">
+This entry point skips a cell that is inside the room.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Mark_CellOutsideRoom_Next</td>
+<td class="address-2"><span id="9421"></span>9421</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="6">Move on to the next cell in both display buffers.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9422"></span>9422</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9423"></span>9423</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9424"></span>9424</td>
+<td class="instruction">INC DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9425"></span>9425</td>
+<td class="instruction">INC DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9426"></span>9426</td>
+<td class="instruction">INC DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9427"></span>9427</td>
+<td class="instruction">EXX</td>
+<td class="comment-1" rowspan="1">Switch back to the normal registers.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9428"></span>9428</td>
+<td class="instruction">INC IX</td>
+<td class="comment-1" rowspan="1">Move on to the next attribute.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="942a"></span>942A</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="93CA.html">93CA</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#9418">Map</a></td>
+<td class="next">
+Next: <a href="942B.html">942B</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../dec/asm/37912.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

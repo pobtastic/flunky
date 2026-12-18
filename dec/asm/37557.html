@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Routine at 37557</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Routine at 37557. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Routine at 37557" />
+<meta property="og:description" content="Flunky: Routine at 37557. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/37557.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/37557.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Routine at 37557",
+"name": "Flunky: Routine at 37557",
+"description": "Flunky: Routine at 37557. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/37557.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 37557"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/37557.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="37517.html">37517</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#37557">Map</a></td>
+<td class="next">
+Next: <a href="37582.html">37582</a>
+</td>
+</tr>
+</table>
+<div class="description">37557: Update High Score</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="35094.html">Reset_Game</a> and <a href="35325.html">End_Game</a>.
+</div>
+<div class="paragraph">
+Replaces the high score if the player has beaten it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Update_HighScore</td>
+<td class="address-2"><span id="37557"></span>37557</td>
+<td class="instruction">LD HL,(28126)</td>
+<td class="comment-1" rowspan="6">Return if the score at *<a href="28038.html">Score</a> is no more than the high score at *<a href="28124.html">28126</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37560"></span>37560</td>
+<td class="instruction">LD DE,(28038)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37564"></span>37564</td>
+<td class="instruction">PUSH DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37565"></span>37565</td>
+<td class="instruction">SBC HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37567"></span>37567</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37568"></span>37568</td>
+<td class="instruction">RET NC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37569"></span>37569</td>
+<td class="instruction">LD (28126),DE</td>
+<td class="comment-1" rowspan="1">Write the score to the high score.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37573"></span>37573</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="3">Call <a href="37582.html">Convert_NumberToDigits</a> to write its digits to <a href="28128.html">28133</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37574"></span>37574</td>
+<td class="instruction">LD IX,28133</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37578"></span>37578</td>
+<td class="instruction">CALL <a href="37582.html">Convert_NumberToDigits</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37581"></span>37581</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="37517.html">37517</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#37557">Map</a></td>
+<td class="next">
+Next: <a href="37582.html">37582</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../../asm/92B5.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

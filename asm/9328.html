@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Routine at 9328</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Routine at 9328. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Routine at 9328" />
+<meta property="og:description" content="Flunky: Routine at 9328. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/9328.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/9328.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Routine at 9328",
+"name": "Flunky: Routine at 9328",
+"description": "Flunky: Routine at 9328. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/9328.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 9328"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/9328.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="92FD.html">92FD</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#9328">Map</a></td>
+<td class="next">
+Next: <a href="9338.html">9338</a>
+</td>
+</tr>
+</table>
+<div class="description">9328: Start Room Again</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="A6A8.html">Update_Guard</a>, <a href="BAB3.html">Burn_Fuse</a>, <a href="C43B.html">Update_Cook</a> and <a href="D2EE.html">Move_PoloBall</a>.
+</div>
+<div class="paragraph">
+Takes a life away, and puts Flunky back at the start of the level.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9328"></span>
+<div class="comments">
+<div class="paragraph">
+See <a href="../reference/pokes.html#immunity">Immunity</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">StartRoom_Again</td>
+<td class="address-2"><span id="9328"></span>9328</td>
+<td class="instruction">CALL <a href="89F5.html">Lose_Life</a></td>
+<td class="comment-1" rowspan="1">Call <a href="89F5.html">Lose_Life</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="932b"></span>932B</td>
+<td class="instruction">CALL <a href="8571.html">Wipe_Room</a></td>
+<td class="comment-1" rowspan="1">Call <a href="8571.html">Wipe_Room</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="932e"></span>932E</td>
+<td class="instruction">CALL <a href="942B.html">Return_FlunkyToStart</a></td>
+<td class="comment-1" rowspan="1">Call <a href="942B.html">Return_FlunkyToStart</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9331"></span>9331</td>
+<td class="instruction">CALL <a href="9394.html">Get_CurrentRoom</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9394.html">Get_CurrentRoom</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9334"></span>9334</td>
+<td class="instruction">CALL <a href="93CA.html">SetUp_RoomDisplay</a></td>
+<td class="comment-1" rowspan="1">Call <a href="93CA.html">SetUp_RoomDisplay</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9337"></span>9337</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="92FD.html">92FD</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#9328">Map</a></td>
+<td class="next">
+Next: <a href="9338.html">9338</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../dec/asm/37672.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Routine at D4BE</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Routine at D4BE. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Routine at D4BE" />
+<meta property="og:description" content="Flunky: Routine at D4BE. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/D4BE.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/D4BE.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Routine at D4BE",
+"name": "Flunky: Routine at D4BE",
+"description": "Flunky: Routine at D4BE. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/D4BE.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at D4BE"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/D4BE.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="D48E.html">D48E</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#d4be">Map</a></td>
+<td class="next">
+Next: <a href="D4D2.html">D4D2</a>
+</td>
+</tr>
+</table>
+<div class="description">D4BE: Run Script: Diana</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="882B.html">GameStart</a>.
+</div>
+<div class="paragraph">
+Processes the script up to the next layout, using the position at <a href="D48C.html">ScriptPosition_Diana</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Run_Script_Diana</td>
+<td class="address-2"><span id="d4be"></span>D4BE</td>
+<td class="instruction">LD IX,$CE49</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at <a href="CDB9.html#ce49">StateData_Diana</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4c2"></span>D4C2</td>
+<td class="instruction">LD HL,($D48C)</td>
+<td class="comment-1" rowspan="2">Continue from the position at <a href="D48C.html">ScriptPosition_Diana</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4c5"></span>D4C5</td>
+<td class="instruction">LD ($6DC4),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4c8"></span>D4C8</td>
+<td class="instruction">CALL <a href="D4D2.html">Update_Diana</a></td>
+<td class="comment-1" rowspan="1">Call <a href="D4D2.html">Update_Diana</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4cb"></span>D4CB</td>
+<td class="instruction">LD HL,($6DC4)</td>
+<td class="comment-1" rowspan="2">Save the new position at <a href="D48C.html">ScriptPosition_Diana</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4ce"></span>D4CE</td>
+<td class="instruction">LD ($D48C),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4d1"></span>D4D1</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="D48E.html">D48E</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#d4be">Map</a></td>
+<td class="next">
+Next: <a href="D4D2.html">D4D2</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../dec/asm/54462.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

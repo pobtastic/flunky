@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Data at E562</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Data at E562. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Data at E562" />
+<meta property="og:description" content="Flunky: Data at E562. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/E562.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/E562.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Data at E562",
+"name": "Flunky: Data at E562",
+"description": "Flunky: Data at E562. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/E562.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at E562"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/E562.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="E546.html">E546</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#e562">Map</a></td>
+<td class="next">
+Next: <a href="E662.html">E662</a>
+</td>
+</tr>
+</table>
+<div class="description">E562: Bitmap Mirror Image Lookup Table</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Entry n holds n with its eight bits in reverse order. <a href="950C.html#953e">Draw_Tile_Mirrored</a> passes each of a tile's eight bitmap bytes through it when bit 7 of the cell's attribute is set, which draws the tile mirrored left to right, so one copy of the graphics serves both facing directions.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">BitmapMirrorLookup</td>
+<td class="address-1"><span id="e562"></span>E562</td>
+<td class="instruction">DEFB %00000000,%10000000,%01000000,%11000000,%00100000,%10100000,%01100000,%11100000</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e56a"></span>E56A</td>
+<td class="instruction">DEFB %00010000,%10010000,%01010000,%11010000,%00110000,%10110000,%01110000,%11110000</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e572"></span>E572</td>
+<td class="instruction">DEFB %00001000,%10001000,%01001000,%11001000,%00101000,%10101000,%01101000,%11101000</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e57a"></span>E57A</td>
+<td class="instruction">DEFB %00011000,%10011000,%01011000,%11011000,%00111000,%10111000,%01111000,%11111000</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e582"></span>E582</td>
+<td class="instruction">DEFB %00000100,%10000100,%01000100,%11000100,%00100100,%10100100,%01100100,%11100100</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e58a"></span>E58A</td>
+<td class="instruction">DEFB %00010100,%10010100,%01010100,%11010100,%00110100,%10110100,%01110100,%11110100</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e592"></span>E592</td>
+<td class="instruction">DEFB %00001100,%10001100,%01001100,%11001100,%00101100,%10101100,%01101100,%11101100</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e59a"></span>E59A</td>
+<td class="instruction">DEFB %00011100,%10011100,%01011100,%11011100,%00111100,%10111100,%01111100,%11111100</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e5a2"></span>E5A2</td>
+<td class="instruction">DEFB %00000010,%10000010,%01000010,%11000010,%00100010,%10100010,%01100010,%11100010</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e5aa"></span>E5AA</td>
+<td class="instruction">DEFB %00010010,%10010010,%01010010,%11010010,%00110010,%10110010,%01110010,%11110010</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e5b2"></span>E5B2</td>
+<td class="instruction">DEFB %00001010,%10001010,%01001010,%11001010,%00101010,%10101010,%01101010,%11101010</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e5ba"></span>E5BA</td>
+<td class="instruction">DEFB %00011010,%10011010,%01011010,%11011010,%00111010,%10111010,%01111010,%11111010</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e5c2"></span>E5C2</td>
+<td class="instruction">DEFB %00000110,%10000110,%01000110,%11000110,%00100110,%10100110,%01100110,%11100110</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e5ca"></span>E5CA</td>
+<td class="instruction">DEFB %00010110,%10010110,%01010110,%11010110,%00110110,%10110110,%01110110,%11110110</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e5d2"></span>E5D2</td>
+<td class="instruction">DEFB %00001110,%10001110,%01001110,%11001110,%00101110,%10101110,%01101110,%11101110</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e5da"></span>E5DA</td>
+<td class="instruction">DEFB %00011110,%10011110,%01011110,%11011110,%00111110,%10111110,%01111110,%11111110</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e5e2"></span>E5E2</td>
+<td class="instruction">DEFB %00000001,%10000001,%01000001,%11000001,%00100001,%10100001,%01100001,%11100001</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e5ea"></span>E5EA</td>
+<td class="instruction">DEFB %00010001,%10010001,%01010001,%11010001,%00110001,%10110001,%01110001,%11110001</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e5f2"></span>E5F2</td>
+<td class="instruction">DEFB %00001001,%10001001,%01001001,%11001001,%00101001,%10101001,%01101001,%11101001</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e5fa"></span>E5FA</td>
+<td class="instruction">DEFB %00011001,%10011001,%01011001,%11011001,%00111001,%10111001,%01111001,%11111001</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e602"></span>E602</td>
+<td class="instruction">DEFB %00000101,%10000101,%01000101,%11000101,%00100101,%10100101,%01100101,%11100101</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e60a"></span>E60A</td>
+<td class="instruction">DEFB %00010101,%10010101,%01010101,%11010101,%00110101,%10110101,%01110101,%11110101</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e612"></span>E612</td>
+<td class="instruction">DEFB %00001101,%10001101,%01001101,%11001101,%00101101,%10101101,%01101101,%11101101</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e61a"></span>E61A</td>
+<td class="instruction">DEFB %00011101,%10011101,%01011101,%11011101,%00111101,%10111101,%01111101,%11111101</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e622"></span>E622</td>
+<td class="instruction">DEFB %00000011,%10000011,%01000011,%11000011,%00100011,%10100011,%01100011,%11100011</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e62a"></span>E62A</td>
+<td class="instruction">DEFB %00010011,%10010011,%01010011,%11010011,%00110011,%10110011,%01110011,%11110011</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e632"></span>E632</td>
+<td class="instruction">DEFB %00001011,%10001011,%01001011,%11001011,%00101011,%10101011,%01101011,%11101011</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e63a"></span>E63A</td>
+<td class="instruction">DEFB %00011011,%10011011,%01011011,%11011011,%00111011,%10111011,%01111011,%11111011</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e642"></span>E642</td>
+<td class="instruction">DEFB %00000111,%10000111,%01000111,%11000111,%00100111,%10100111,%01100111,%11100111</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e64a"></span>E64A</td>
+<td class="instruction">DEFB %00010111,%10010111,%01010111,%11010111,%00110111,%10110111,%01110111,%11110111</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e652"></span>E652</td>
+<td class="instruction">DEFB %00001111,%10001111,%01001111,%11001111,%00101111,%10101111,%01101111,%11101111</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e65a"></span>E65A</td>
+<td class="instruction">DEFB %00011111,%10011111,%01011111,%11011111,%00111111,%10111111,%01111111,%11111111</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="E546.html">E546</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#e562">Map</a></td>
+<td class="next">
+Next: <a href="E662.html">E662</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../dec/asm/58722.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

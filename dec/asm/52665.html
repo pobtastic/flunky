@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Data at 52665</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Data at 52665. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Data at 52665" />
+<meta property="og:description" content="Flunky: Data at 52665. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/52665.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/52665.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Data at 52665",
+"name": "Flunky: Data at 52665",
+"description": "Flunky: Data at 52665. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/52665.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at 52665"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/52665.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="52556.html">52556</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#52665">Map</a></td>
+<td class="next">
+Next: <a href="53002.html">53002</a>
+</td>
+</tr>
+</table>
+<div class="description">52665: Complex State Data: Level 4</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Twelve bytes for each entity: the room, the depth, the address of the graphic layout, the positions of the top, left, bottom and right edges, the type, two sets of flags, and then one byte for the direction (bits 0-3) and the sides that it can be touched from (bits 4-7). For a door, the first set of flags is the room that it leads to.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ComplexStateData_LevelFour</td>
+<td class="address-1"><span id="52665"></span>52665</td>
+<td class="instruction">DEFB 2,4,72,123,109,101,118,110</td>
+<td class="comment-1" rowspan="2">Fireplace in room 2, using the layout at <a href="31049.html#31560">31560</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52673"></span>52673</td>
+<td class="instruction">DEFB 42,0,128,240</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52677"></span>52677</td>
+<td class="instruction">DEFB 2,2,191,121,100,131,122,131</td>
+<td class="comment-1" rowspan="2">Scenery in room 2, using the layout at <a href="31049.html#31167">31167</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52685"></span>52685</td>
+<td class="instruction">DEFB 50,0,0,240</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52689"></span>52689</td>
+<td class="instruction">DEFB 6,4,72,123,109,102,118,111</td>
+<td class="comment-1" rowspan="2">Fireplace in room 6, using the layout at <a href="31049.html#31560">31560</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52697"></span>52697</td>
+<td class="instruction">DEFB 42,0,128,240</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52701"></span>52701</td>
+<td class="instruction">DEFB 3,2,191,121,102,100,122,100</td>
+<td class="comment-1" rowspan="2">Scenery in room 3, using the layout at <a href="31049.html#31167">31167</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52709"></span>52709</td>
+<td class="instruction">DEFB 50,0,0,240</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52713"></span>52713</td>
+<td class="instruction">DEFB 3,2,191,121,102,125,122,125</td>
+<td class="comment-1" rowspan="2">Scenery in room 3, using the layout at <a href="31049.html#31167">31167</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52721"></span>52721</td>
+<td class="instruction">DEFB 50,0,0,240</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52725"></span>52725</td>
+<td class="instruction">DEFB 4,2,191,121,102,100,122,100</td>
+<td class="comment-1" rowspan="2">Scenery in room 4, using the layout at <a href="31049.html#31167">31167</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52733"></span>52733</td>
+<td class="instruction">DEFB 50,0,0,240</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52737"></span>52737</td>
+<td class="instruction">DEFB 4,2,191,121,102,122,122,122</td>
+<td class="comment-1" rowspan="2">Scenery in room 4, using the layout at <a href="31049.html#31167">31167</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52745"></span>52745</td>
+<td class="instruction">DEFB 50,0,0,240</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52749"></span>52749</td>
+<td class="instruction">DEFB 5,2,191,121,102,100,122,100</td>
+<td class="comment-1" rowspan="2">Scenery in room 5, using the layout at <a href="31049.html#31167">31167</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52757"></span>52757</td>
+<td class="instruction">DEFB 50,0,0,240</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52761"></span>52761</td>
+<td class="instruction">DEFB 5,2,191,121,102,119,122,119</td>
+<td class="comment-1" rowspan="2">Scenery in room 5, using the layout at <a href="31049.html#31167">31167</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52769"></span>52769</td>
+<td class="instruction">DEFB 50,0,0,240</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52773"></span>52773</td>
+<td class="instruction">DEFB 6,2,191,121,100,100,120,100</td>
+<td class="comment-1" rowspan="2">Scenery in room 6, using the layout at <a href="31049.html#31167">31167</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52781"></span>52781</td>
+<td class="instruction">DEFB 50,0,0,240</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52785"></span>52785</td>
+<td class="instruction">DEFB 0,1,240,132,102,101,123,131</td>
+<td class="comment-1" rowspan="2">Open autograph book, using the layout at <a href="34032.html">GraphicLayout_OpenBook</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52793"></span>52793</td>
+<td class="instruction">DEFB 30,0,0,0</td>
+</tr>
+<tr>
+<td class="asm-label">StateData_Wig</td>
+<td class="address-1"><span id="52797"></span>52797</td>
+<td class="instruction">DEFB 2,2,34,216,104,108,106,111</td>
+<td class="comment-1" rowspan="2">Wig in room 2, using the layout at <a href="55236.html#55330">55330</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52805"></span>52805</td>
+<td class="instruction">DEFB 30,0,128,192</td>
+</tr>
+<tr>
+<td class="asm-label">StateData_Diana</td>
+<td class="address-1"><span id="52809"></span>52809</td>
+<td class="instruction">DEFB 6,2,34,213,109,115,120,118</td>
+<td class="comment-1" rowspan="2">Diana in room 6, using the layout at <a href="54562.html">GraphicLayout_Diana</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52817"></span>52817</td>
+<td class="instruction">DEFB 30,0,128,240</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52821"></span>52821</td>
+<td class="instruction">DEFB 6,2,110,121,116,112,120,120</td>
+<td class="comment-1" rowspan="2">Scenery in room 6, using the layout at <a href="31049.html#31086">31086</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52829"></span>52829</td>
+<td class="instruction">DEFB 50,0,128,240</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52833"></span>52833</td>
+<td class="instruction">DEFB 6,2,229,121,116,112,120,120</td>
+<td class="comment-1" rowspan="2">Table in front of Diana in room 6, using the layout at <a href="31049.html#31205">31205</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52841"></span>52841</td>
+<td class="instruction">DEFB 30,16,192,240</td>
+</tr>
+<tr>
+<td class="asm-label">StateData_Charles</td>
+<td class="address-1"><span id="52845"></span>52845</td>
+<td class="instruction">DEFB 2,4,152,208,114,119,118,131</td>
+<td class="comment-1" rowspan="2">Charles in room 2, using the layout at <a href="53358.html#53400">53400</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52853"></span>52853</td>
+<td class="instruction">DEFB 30,0,128,240</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52857"></span>52857</td>
+<td class="instruction">DEFB 1,1,184,113,106,117,115,120</td>
+<td class="comment-1" rowspan="2">Flunky in room 1, using the layout at <a href="28231.html#29112">29112</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52865"></span>52865</td>
+<td class="instruction">DEFB 31,0,128,192</td>
+</tr>
+<tr>
+<td class="asm-label">StateData_Guard_LevelFour</td>
+<td class="address-1"><span id="52869"></span>52869</td>
+<td class="instruction">DEFB 1,4,232,169,101,123,112,126</td>
+<td class="comment-1" rowspan="2">Guard in room 1, using the layout at <a href="43494.html#43496">43496</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52877"></span>52877</td>
+<td class="instruction">DEFB 34,0,128,240</td>
+</tr>
+<tr>
+<td class="asm-label">StateData_Bat</td>
+<td class="address-1"><span id="52881"></span>52881</td>
+<td class="instruction">DEFB 2,1,111,121,121,110,121,113</td>
+<td class="comment-1" rowspan="2">Bat for the polo balls in room 2, using the layout at <a href="31049.html#31087">31087</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52889"></span>52889</td>
+<td class="instruction">DEFB 13,0,160,192</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52893"></span>52893</td>
+<td class="instruction">DEFB 2,5,198,121,111,113,111,116</td>
+<td class="comment-1" rowspan="2">Clock that shows the time left in room 2, using the layout at <a href="31049.html#31174">31174</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52901"></span>52901</td>
+<td class="instruction">DEFB 15,0,160,192</td>
+</tr>
+<tr>
+<td class="asm-label">StateData_Gun</td>
+<td class="address-1"><span id="52905"></span>52905</td>
+<td class="instruction">DEFB 6,2,120,121,115,113,115,114</td>
+<td class="comment-1" rowspan="2">Gun in room 6, using the layout at <a href="31049.html#31096">31096</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52913"></span>52913</td>
+<td class="instruction">DEFB 16,0,168,192</td>
+</tr>
+<tr>
+<td class="asm-label">StateData_FirstPoloBall</td>
+<td class="address-1"><span id="52917"></span>52917</td>
+<td class="instruction">DEFB 3,2,167,121,122,110,122,110</td>
+<td class="comment-1" rowspan="2">First polo ball in room 3, using the layout at <a href="31049.html#31143">31143</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52925"></span>52925</td>
+<td class="instruction">DEFB 30,0,128,192</td>
+</tr>
+<tr>
+<td class="asm-label">StateData_SecondPoloBall</td>
+<td class="address-1"><span id="52929"></span>52929</td>
+<td class="instruction">DEFB 4,2,179,121,122,112,122,112</td>
+<td class="comment-1" rowspan="2">Second polo ball in room 4, using the layout at <a href="31049.html#31155">31155</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52937"></span>52937</td>
+<td class="instruction">DEFB 30,0,128,192</td>
+</tr>
+<tr>
+<td class="asm-label">StateData_ThirdPoloBall</td>
+<td class="address-1"><span id="52941"></span>52941</td>
+<td class="instruction">DEFB 5,2,173,121,122,116,122,116</td>
+<td class="comment-1" rowspan="2">Third polo ball in room 5, using the layout at <a href="31049.html#31149">31149</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52949"></span>52949</td>
+<td class="instruction">DEFB 30,0,128,192</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52953"></span>52953</td>
+<td class="instruction">DEFB 0,0,220,121,123,120,123,121</td>
+<td class="comment-1" rowspan="2">Matches, using the layout at <a href="31049.html#31196">31196</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52961"></span>52961</td>
+<td class="instruction">DEFB 1,0,176,192</td>
+</tr>
+<tr>
+<td class="asm-label">StateData_AutographBook_LevelFour</td>
+<td class="address-1"><span id="52965"></span>52965</td>
+<td class="instruction">DEFB 0,0,211,121,122,124,123,124</td>
+<td class="comment-1" rowspan="2">Autograph book, using the layout at <a href="31049.html#31187">31187</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52973"></span>52973</td>
+<td class="instruction">DEFB 2,0,176,192</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52977"></span>52977</td>
+<td class="instruction">DEFB 0,1,80,127,0,0,0,0</td>
+<td class="comment-1" rowspan="2">Mark of a polo ball's blow, using the layout at <a href="31049.html#32592">32592</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52985"></span>52985</td>
+<td class="instruction">DEFB 46,0,128,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52989"></span>52989</td>
+<td class="instruction">DEFB 1,1,255,124,103,106,115,115</td>
+<td class="comment-1" rowspan="2">Door at the front back to room 3 of level 1, in room 1 using the layout at <a href="31049.html#31999">31999</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52997"></span>52997</td>
+<td class="instruction">DEFB 128,131,64,64</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53001"></span>53001</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="52556.html">52556</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#52665">Map</a></td>
+<td class="next">
+Next: <a href="53002.html">53002</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../../asm/CDB9.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Routine at 9EB8</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Routine at 9EB8. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Routine at 9EB8" />
+<meta property="og:description" content="Flunky: Routine at 9EB8. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/9EB8.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/9EB8.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Routine at 9EB8",
+"name": "Flunky: Routine at 9EB8",
+"description": "Flunky: Routine at 9EB8. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/9EB8.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 9EB8"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/9EB8.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="9EA7.html">9EA7</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#9eb8">Map</a></td>
+<td class="next">
+Next: <a href="9ED2.html">9ED2</a>
+</td>
+</tr>
+</table>
+<div class="description">9EB8: Move Left</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="A828.html">Script_MoveGuardLeft</a> and <a href="CBCD.html">Script_MoveCorgiLeft</a>.
+</div>
+<div class="paragraph">
+Script instruction 02: moves the entity one character to the left, with any object that it is carrying.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">IX</td>
+<td class="register-desc">Address of complex state data for an entity</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Script_MoveLeft</td>
+<td class="address-2"><span id="9eb8"></span>9EB8</td>
+<td class="instruction">DEC (IX+$05)</td>
+<td class="comment-1" rowspan="2">Move the entity left by one character.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ebb"></span>9EBB</td>
+<td class="instruction">DEC (IX+$07)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ebe"></span>9EBE</td>
+<td class="instruction">BIT 4,(IX+$09)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="9CCE.html">AdvanceScriptInstruction</a> if it isn't carrying anything.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ec2"></span>9EC2</td>
+<td class="instruction">JP Z,<a href="9CCE.html">AdvanceScriptInstruction</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ec5"></span>9EC5</td>
+<td class="instruction">LD IY,($6DC0)</td>
+<td class="comment-1" rowspan="3">Move the object at *<a href="6DB0.html#6dc0">ObjectCarried</a> left by one character.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ec9"></span>9EC9</td>
+<td class="instruction">DEC (IY+$05)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ecc"></span>9ECC</td>
+<td class="instruction">DEC (IY+$07)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ecf"></span>9ECF</td>
+<td class="instruction">JP <a href="9CCE.html">AdvanceScriptInstruction</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="9CCE.html">AdvanceScriptInstruction</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="9EA7.html">9EA7</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#9eb8">Map</a></td>
+<td class="next">
+Next: <a href="9ED2.html">9ED2</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../dec/asm/40632.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

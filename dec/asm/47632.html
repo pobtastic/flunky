@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Routine at 47632</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Routine at 47632. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Routine at 47632" />
+<meta property="og:description" content="Flunky: Routine at 47632. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/47632.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/47632.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Routine at 47632",
+"name": "Flunky: Routine at 47632",
+"description": "Flunky: Routine at 47632. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/47632.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 47632"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/47632.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="47625.html">47625</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#47632">Map</a></td>
+<td class="next">
+Next: <a href="47741.html">47741</a>
+</td>
+</tr>
+</table>
+<div class="description">47632: Update Fergie</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Script instruction 51: lets Fergie react to Flunky. She asks for freckles, waits for the paint to hit her face, and then signs the book.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Script_UpdateFergie</td>
+<td class="address-2"><span id="47632"></span>47632</td>
+<td class="instruction">LD A,(IX+9)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="40142.html">AdvanceScriptInstruction</a> if Fergie has nothing more to do.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47635"></span>47635</td>
+<td class="instruction">BIT 3,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47637"></span>47637</td>
+<td class="instruction">JP NZ,<a href="40142.html">AdvanceScriptInstruction</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47640"></span>47640</td>
+<td class="instruction">BIT 2,A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="47632.html#47692">Script_UpdateFergie_Waiting</a> if she has already asked for freckles.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47642"></span>47642</td>
+<td class="instruction">JR NZ,<a href="47632.html#47692">Script_UpdateFergie_Waiting</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47644"></span>47644</td>
+<td class="instruction">LD A,(28042)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="40142.html">AdvanceScriptInstruction</a> if Flunky isn't in room 14.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47647"></span>47647</td>
+<td class="instruction">CP 14</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47649"></span>47649</td>
+<td class="instruction">JP NZ,<a href="40142.html">AdvanceScriptInstruction</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47652"></span>47652</td>
+<td class="instruction">BIT 0,(IX+9)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="47632.html#47668">Script_UpdateFergie_Ask</a> if she has already noticed him.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47656"></span>47656</td>
+<td class="instruction">JR NZ,<a href="47632.html#47668">Script_UpdateFergie_Ask</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47658"></span>47658</td>
+<td class="instruction">SET 0,(IX+9)</td>
+<td class="comment-1" rowspan="1">Show that she has noticed Flunky.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47662"></span>47662</td>
+<td class="instruction">LD HL,47535</td>
+<td class="comment-1" rowspan="2">Switch to the script at <a href="47535.html">ScriptData_Fergie</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47665"></span>47665</td>
+<td class="instruction">JP <a href="40142.html#40144">ScriptInstruction</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47668"></span>
+<div class="comments">
+<div class="paragraph">
+Fergie can only ask if Flunky isn't already doing a task for somebody else.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Script_UpdateFergie_Ask</td>
+<td class="address-2"><span id="47668"></span>47668</td>
+<td class="instruction">LD DE,401</td>
+<td class="comment-1" rowspan="2">Start the timer with 401 using <a href="37497.html">Start_Timer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47671"></span>47671</td>
+<td class="instruction">CALL <a href="37497.html">Start_Timer</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47674"></span>47674</td>
+<td class="instruction">JP NZ,<a href="40142.html">AdvanceScriptInstruction</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="40142.html">AdvanceScriptInstruction</a> if another task has already been started.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47677"></span>47677</td>
+<td class="instruction">LD B,6</td>
+<td class="comment-1" rowspan="2">Print message 6 ("Flunky, I want some freckles") using <a href="55932.html">SetMessagingArea</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47679"></span>47679</td>
+<td class="instruction">CALL <a href="55932.html">SetMessagingArea</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47682"></span>47682</td>
+<td class="instruction">SET 2,(IX+9)</td>
+<td class="comment-1" rowspan="1">Show that she has asked for freckles.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47686"></span>47686</td>
+<td class="instruction">LD HL,47561</td>
+<td class="comment-1" rowspan="2">Switch to the script at <a href="47535.html#47561">47561</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47689"></span>47689</td>
+<td class="instruction">JP <a href="40142.html#40144">ScriptInstruction</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47692"></span>
+<div class="comments">
+<div class="paragraph">
+Fergie has already asked for freckles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Script_UpdateFergie_Waiting</td>
+<td class="address-2"><span id="47692"></span>47692</td>
+<td class="instruction">LD A,(28035)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="47632.html#47705">Script_UpdateFergie_TestFreckles</a> if the timer is still running.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47695"></span>47695</td>
+<td class="instruction">BIT 4,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47697"></span>47697</td>
+<td class="instruction">JR NZ,<a href="47632.html#47705">Script_UpdateFergie_TestFreckles</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47699"></span>47699</td>
+<td class="instruction">SET 3,(IX+9)</td>
+<td class="comment-1" rowspan="1">Show that she has nothing more to do, because it is too late.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47703"></span>47703</td>
+<td class="instruction">JR <a href="47632.html#47735">Script_UpdateFergie_Finish</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="47632.html#47735">Script_UpdateFergie_Finish</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47705"></span>
+<div class="comments">
+<div class="paragraph">
+There is still time, so see whether Fergie has her freckles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Script_UpdateFergie_TestFreckles</td>
+<td class="address-2"><span id="47705"></span>47705</td>
+<td class="instruction">BIT 4,(IX+9)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="40142.html">AdvanceScriptInstruction</a> if the paint hasn't hit her face yet.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47709"></span>47709</td>
+<td class="instruction">JP Z,<a href="40142.html">AdvanceScriptInstruction</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47712"></span>47712</td>
+<td class="instruction">LD A,(45101)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="40142.html">AdvanceScriptInstruction</a> if the autograph book (2) isn't on the table in front of her.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47715"></span>47715</td>
+<td class="instruction">CP 2</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47717"></span>47717</td>
+<td class="instruction">JP NZ,<a href="40142.html">AdvanceScriptInstruction</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47720"></span>47720</td>
+<td class="instruction">SET 3,(IX+9)</td>
+<td class="comment-1" rowspan="1">Show that she has nothing more to do.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47724"></span>47724</td>
+<td class="instruction">CALL <a href="37517.html">Add_TimeBonus</a></td>
+<td class="comment-1" rowspan="1">Call <a href="37517.html">Add_TimeBonus</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47727"></span>47727</td>
+<td class="instruction">LD A,2</td>
+<td class="comment-1" rowspan="3">Sign autograph 2 using <a href="32771.html">Sign_AutographBook</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47729"></span>47729</td>
+<td class="instruction">LD (28076),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47732"></span>47732</td>
+<td class="instruction">CALL <a href="32771.html">Sign_AutographBook</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47735"></span>
+<div class="comments">
+<div class="paragraph">
+Fergie won't react to Flunky again.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Script_UpdateFergie_Finish</td>
+<td class="address-2"><span id="47735"></span>47735</td>
+<td class="instruction">LD HL,47587</td>
+<td class="comment-1" rowspan="2">Switch to the script at <a href="47535.html#47587">47587</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47738"></span>47738</td>
+<td class="instruction">JP <a href="40142.html#40144">ScriptInstruction</a></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="47625.html">47625</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#47632">Map</a></td>
+<td class="next">
+Next: <a href="47741.html">47741</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../../asm/BA10.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

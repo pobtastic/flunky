@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Data at 6DEF</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Data at 6DEF. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Data at 6DEF" />
+<meta property="og:description" content="Flunky: Data at 6DEF. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/6DEF.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/6DEF.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Data at 6DEF",
+"name": "Flunky: Data at 6DEF",
+"description": "Flunky: Data at 6DEF. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/6DEF.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at 6DEF"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/6DEF.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-w">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="6DE0.html">6DE0</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#6def">Map</a></td>
+<td class="next">
+Next: <a href="6E47.html">6E47</a>
+</td>
+</tr>
+</table>
+<div class="description">6DEF: Table: Level Addresses</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Eleven addresses for each of the four levels, copied to <a href="6D6D.html">RoomData</a> by <a href="89A2.html">SetUp_Level</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Table_LevelAddresses</td>
+<td class="address-1"><span id="6def"></span>6DEF</td>
+<td class="instruction">DEFW <a href="A3E6.html">RoomData_Level1</a>,$A2FA,$A33D,$A3B5,$A3CD,$A3C1,$A3CD,$A404,$A40C,$A39D,$0000</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6e05"></span>6E05</td>
+<td class="instruction">DEFW <a href="B169.html">RoomData_Level2</a>,$ADE9,$AEA4,$AF4C,$AF94,$AF88,$B150,$B1B4,$B1C6,$AF58,$AEF8</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6e1b"></span>6E1B</td>
+<td class="instruction">DEFW <a href="BFD6.html">RoomData_Level3</a>,$BD82,$BE25,$BF09,$BF45,$BF39,$BF51,$C017,$C023,$BEFD,$0000</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="6e31"></span>6E31</td>
+<td class="instruction">DEFW <a href="CF0A.html">RoomData_Level4</a>,$CD4C,$CDB9,$CE79,$CEE5,$CED9,$CEF1,$CF2D,$CF3B,$CE85,$0000</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="6DE0.html">6DE0</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#6def">Map</a></td>
+<td class="next">
+Next: <a href="6E47.html">6E47</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../dec/asm/28143.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

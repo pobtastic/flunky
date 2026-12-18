@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Routine at CBB0</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Routine at CBB0. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Routine at CBB0" />
+<meta property="og:description" content="Flunky: Routine at CBB0. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/CBB0.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/CBB0.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Routine at CBB0",
+"name": "Flunky: Routine at CBB0",
+"description": "Flunky: Routine at CBB0. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/CBB0.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at CBB0"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/CBB0.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="CB7E.html">CB7E</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#cbb0">Map</a></td>
+<td class="next">
+Next: <a href="CBCD.html">CBCD</a>
+</td>
+</tr>
+</table>
+<div class="description">CBB0: Make Corgi Bark</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Script instruction 3D: makes a corgi that has noticed the meat bark, one time in four. Otherwise it skips the next two words of the script, which hold the bark.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Script_MakeCorgiBark</td>
+<td class="address-2"><span id="cbb0"></span>CBB0</td>
+<td class="instruction">LD A,($6D8D)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="CBB0.html#cbc6">Script_MakeCorgiBark_Skip</a> if the corgi isn't interested in the meat.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbb3"></span>CBB3</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbb4"></span>CBB4</td>
+<td class="instruction">JR Z,<a href="CBB0.html#cbc6">Script_MakeCorgiBark_Skip</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbb6"></span>CBB6</td>
+<td class="instruction">LD A,$04</td>
+<td class="comment-1" rowspan="2">Pick a random number from 00 to 03 using <a href="955A.html">Get_RandomNumber</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbb8"></span>CBB8</td>
+<td class="instruction">CALL <a href="955A.html">Get_RandomNumber</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbbb"></span>CBBB</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="CBB0.html#cbc6">Script_MakeCorgiBark_Skip</a> unless it is 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbbc"></span>CBBC</td>
+<td class="instruction">JR NZ,<a href="CBB0.html#cbc6">Script_MakeCorgiBark_Skip</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cbbe"></span>
+<div class="comments">
+<div class="paragraph">
+<audio controls="" src="../audio/bark.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/bark.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbbe"></span>CBBE</td>
+<td class="instruction">LD A,$0E</td>
+<td class="comment-1" rowspan="2">Request sound 0E using <a href="D899.html">Set_PendingSound</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbc0"></span>CBC0</td>
+<td class="instruction">CALL <a href="D899.html">Set_PendingSound</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbc3"></span>CBC3</td>
+<td class="instruction">JP <a href="9CCE.html">AdvanceScriptInstruction</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="9CCE.html">AdvanceScriptInstruction</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cbc6"></span>
+<div class="comments">
+<div class="paragraph">
+The corgi stays quiet this time.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Script_MakeCorgiBark_Skip</td>
+<td class="address-2"><span id="cbc6"></span>CBC6</td>
+<td class="instruction">LD BC,$0004</td>
+<td class="comment-1" rowspan="2">Skip the next two words of the script.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbc9"></span>CBC9</td>
+<td class="instruction">ADD HL,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbca"></span>CBCA</td>
+<td class="instruction">JP <a href="9CCE.html">AdvanceScriptInstruction</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="9CCE.html">AdvanceScriptInstruction</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="CB7E.html">CB7E</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#cbb0">Map</a></td>
+<td class="next">
+Next: <a href="CBCD.html">CBCD</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../dec/asm/52144.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

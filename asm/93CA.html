@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Routine at 93CA</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Routine at 93CA. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Routine at 93CA" />
+<meta property="og:description" content="Flunky: Routine at 93CA. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/93CA.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/93CA.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Routine at 93CA",
+"name": "Flunky: Routine at 93CA",
+"description": "Flunky: Routine at 93CA. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/93CA.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 93CA"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/93CA.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="9394.html">9394</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#93ca">Map</a></td>
+<td class="next">
+Next: <a href="9418.html">9418</a>
+</td>
+</tr>
+</table>
+<div class="description">93CA: Set Up Room Display</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="809F.html">Draw_CurrentRoom</a>, <a href="882B.html">GameStart</a>, <a href="9328.html">StartRoom_Again</a>, <a href="97B6.html">Set_EntityOnFloor</a> and <a href="A0CF.html">Place_EntityAtDoor</a>.
+</div>
+<div class="paragraph">
+Clears both display buffers, and marks every cell that is outside the room so that nothing is drawn there.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">SetUp_RoomDisplay</td>
+<td class="address-2"><span id="93ca"></span>93CA</td>
+<td class="instruction">PUSH IX</td>
+<td class="comment-1" rowspan="1">Stash <span class="register">IX</span> on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93cc"></span>93CC</td>
+<td class="instruction">CALL <a href="9366.html">Clear_DisplayBuffers</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9366.html">Clear_DisplayBuffers</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93cf"></span>93CF</td>
+<td class="instruction">EXX</td>
+<td class="comment-1" rowspan="1">Switch to the shadow registers.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93d0"></span>93D0</td>
+<td class="instruction">LD HL,$5B00</td>
+<td class="comment-1" rowspan="2">Point <span class="register">HL'</span> at the first display buffer (<a href="5B00.html">DisplayBuffer_First</a>), and <span class="register">DE'</span> at the second one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93d3"></span>93D3</td>
+<td class="instruction">LD DE,$6400</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93d6"></span>93D6</td>
+<td class="instruction">EXX</td>
+<td class="comment-1" rowspan="1">Switch back to the normal registers.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93d7"></span>93D7</td>
+<td class="instruction">LD HL,($6DA0)</td>
+<td class="comment-1" rowspan="1">Fetch the left and right edges of the room.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93da"></span>93DA</td>
+<td class="instruction">LD DE,($6DA2)</td>
+<td class="comment-1" rowspan="1">Fetch the top and bottom edges of the room.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93de"></span>93DE</td>
+<td class="instruction">LD IX,$5800</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at 5800 (attribute buffer).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93e2"></span>93E2</td>
+<td class="instruction">LD B,$00</td>
+<td class="comment-1" rowspan="1">Start from row 00.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="93e4"></span>
+<div class="comments">
+<div class="paragraph">
+Rows above or below the room are hidden completely.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">SetUp_RoomDisplay_Row_Loop</td>
+<td class="address-2"><span id="93e4"></span>93E4</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="3">Jump to <a href="93CA.html#9406">SetUp_RoomDisplay_OutsideRow</a> if this row is above the room.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93e5"></span>93E5</td>
+<td class="instruction">CP E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93e6"></span>93E6</td>
+<td class="instruction">JR C,<a href="93CA.html#9406">SetUp_RoomDisplay_OutsideRow</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93e8"></span>93E8</td>
+<td class="instruction">LD A,D</td>
+<td class="comment-1" rowspan="3">Jump to <a href="93CA.html#9406">SetUp_RoomDisplay_OutsideRow</a> if this row is below the room.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93e9"></span>93E9</td>
+<td class="instruction">CP B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93ea"></span>93EA</td>
+<td class="instruction">JR C,<a href="93CA.html#9406">SetUp_RoomDisplay_OutsideRow</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93ec"></span>93EC</td>
+<td class="instruction">LD C,$00</td>
+<td class="comment-1" rowspan="1">Start from column 00.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="93ee"></span>
+<div class="comments">
+<div class="paragraph">
+The other rows are only hidden on either side of the room.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">SetUp_RoomDisplay_Column_Loop</td>
+<td class="address-2"><span id="93ee"></span>93EE</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="3">Jump to <a href="93CA.html#93fc">SetUp_RoomDisplay_Outside</a> if this column is to the left of the room.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93ef"></span>93EF</td>
+<td class="instruction">CP L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93f0"></span>93F0</td>
+<td class="instruction">JR C,<a href="93CA.html#93fc">SetUp_RoomDisplay_Outside</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93f2"></span>93F2</td>
+<td class="instruction">LD A,H</td>
+<td class="comment-1" rowspan="3">Jump to <a href="93CA.html#93fc">SetUp_RoomDisplay_Outside</a> if this column is to the right of the room.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93f3"></span>93F3</td>
+<td class="instruction">CP C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93f4"></span>93F4</td>
+<td class="instruction">JR C,<a href="93CA.html#93fc">SetUp_RoomDisplay_Outside</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93f6"></span>93F6</td>
+<td class="instruction">EXX</td>
+<td class="comment-1" rowspan="1">Switch to the shadow registers.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93f7"></span>93F7</td>
+<td class="instruction">CALL <a href="9418.html#9421">Mark_CellOutsideRoom_Next</a></td>
+<td class="comment-1" rowspan="1">Leave this cell alone, and move on to the next one using <a href="9418.html#9421">Mark_CellOutsideRoom_Next</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93fa"></span>93FA</td>
+<td class="instruction">JR <a href="93CA.html#93ff">SetUp_RoomDisplay_NextColumn</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="93CA.html#93ff">SetUp_RoomDisplay_NextColumn</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="93fc"></span>
+<div class="comments">
+<div class="paragraph">
+This cell is outside the room, so hide it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">SetUp_RoomDisplay_Outside</td>
+<td class="address-2"><span id="93fc"></span>93FC</td>
+<td class="instruction">CALL <a href="9418.html">Mark_CellOutsideRoom</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9418.html">Mark_CellOutsideRoom</a>.</td>
+</tr>
+<tr>
+<td class="asm-label">SetUp_RoomDisplay_NextColumn</td>
+<td class="address-2"><span id="93ff"></span>93FF</td>
+<td class="instruction">INC C</td>
+<td class="comment-1" rowspan="1">Move on to the next column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9400"></span>9400</td>
+<td class="instruction">BIT 5,C</td>
+<td class="comment-1" rowspan="2">Jump to <a href="93CA.html#93ee">SetUp_RoomDisplay_Column_Loop</a> until all 20 columns have been done.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9402"></span>9402</td>
+<td class="instruction">JR Z,<a href="93CA.html#93ee">SetUp_RoomDisplay_Column_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9404"></span>9404</td>
+<td class="instruction">JR <a href="93CA.html#940f">SetUp_RoomDisplay_NextRow</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="93CA.html#940f">SetUp_RoomDisplay_NextRow</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9406"></span>
+<div class="comments">
+<div class="paragraph">
+Hide the whole row.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">SetUp_RoomDisplay_OutsideRow</td>
+<td class="address-2"><span id="9406"></span>9406</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Stash the row and the column on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9407"></span>9407</td>
+<td class="instruction">LD B,$20</td>
+<td class="comment-1" rowspan="1">There are 20 cells in the row.</td>
+</tr>
+<tr>
+<td class="asm-label">SetUp_RoomDisplay_OutsideRow_Loop</td>
+<td class="address-2"><span id="9409"></span>9409</td>
+<td class="instruction">CALL <a href="9418.html">Mark_CellOutsideRoom</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9418.html">Mark_CellOutsideRoom</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="940c"></span>940C</td>
+<td class="instruction">DJNZ <a href="93CA.html#9409">SetUp_RoomDisplay_OutsideRow_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the cell counter by one and loop back to <a href="93CA.html#9409">SetUp_RoomDisplay_OutsideRow_Loop</a> until the whole row has been marked.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="940e"></span>940E</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the column and the row from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label">SetUp_RoomDisplay_NextRow</td>
+<td class="address-2"><span id="940f"></span>940F</td>
+<td class="instruction">INC B</td>
+<td class="comment-1" rowspan="1">Move on to the next row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9410"></span>9410</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="3">Jump to <a href="93CA.html#93e4">SetUp_RoomDisplay_Row_Loop</a> until all 18 rows have been done.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9411"></span>9411</td>
+<td class="instruction">CP $18</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9413"></span>9413</td>
+<td class="instruction">JR NZ,<a href="93CA.html#93e4">SetUp_RoomDisplay_Row_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9415"></span>9415</td>
+<td class="instruction">POP IX</td>
+<td class="comment-1" rowspan="1">Restore <span class="register">IX</span> from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9417"></span>9417</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="9394.html">9394</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#93ca">Map</a></td>
+<td class="next">
+Next: <a href="9418.html">9418</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../dec/asm/37834.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

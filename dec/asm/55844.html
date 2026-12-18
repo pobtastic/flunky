@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Routine at 55844</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Routine at 55844. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Routine at 55844" />
+<meta property="og:description" content="Flunky: Routine at 55844. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/55844.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/55844.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Routine at 55844",
+"name": "Flunky: Routine at 55844",
+"description": "Flunky: Routine at 55844. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/55844.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 55844"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/55844.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="55804.html">55804</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#55844">Map</a></td>
+<td class="next">
+Next: <a href="55917.html">55917</a>
+</td>
+</tr>
+</table>
+<div class="description">55844: Read Controls</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="34859.html">GameStart</a>.
+</div>
+<div class="paragraph">
+Works out which controls are being pressed, from the joystick or the keyboard, and writes them to *<a href="28041.html">Controls</a>. It also prints the menu when it is needed.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Read_Controls</td>
+<td class="address-2"><span id="55844"></span>55844</td>
+<td class="instruction">LD HL,28035</td>
+<td class="comment-1" rowspan="3">Jump to <a href="55844.html#55856">Read_Controls_Joystick</a> if the menu doesn't need to be printed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55847"></span>55847</td>
+<td class="instruction">BIT 3,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55849"></span>55849</td>
+<td class="instruction">JR Z,<a href="55844.html#55856">Read_Controls_Joystick</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55851"></span>55851</td>
+<td class="instruction">RES 3,(HL)</td>
+<td class="comment-1" rowspan="1">Show that it has been printed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55853"></span>55853</td>
+<td class="instruction">CALL <a href="34425.html">PrintMenuItems</a></td>
+<td class="comment-1" rowspan="1">Call <a href="34425.html">PrintMenuItems</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="55856"></span>
+<div class="comments">
+<div class="paragraph">
+See whether the joystick is being used.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Read_Controls_Joystick</td>
+<td class="address-2"><span id="55856"></span>55856</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Clear *<a href="28041.html">Controls</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55857"></span>55857</td>
+<td class="instruction">LD (28041),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55860"></span>55860</td>
+<td class="instruction">LD A,(28125)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="55844.html#55872">Read_Controls_Keyboard</a> if the joystick isn't in use.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55863"></span>55863</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55864"></span>55864</td>
+<td class="instruction">JR Z,<a href="55844.html#55872">Read_Controls_Keyboard</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55866"></span>55866</td>
+<td class="instruction">IN A,(31)</td>
+<td class="comment-1" rowspan="1">Read the Kempston joystick port.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55868"></span>55868</td>
+<td class="instruction">AND %00011111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-4.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55870"></span>55870</td>
+<td class="instruction">JR NZ,<a href="55844.html#55900">Read_Controls_Write</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="55844.html#55900">Read_Controls_Write</a> if the joystick is being used.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="55872"></span>
+<div class="comments">
+<div class="paragraph">
+The joystick isn't being used, so try the keyboard.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Read_Controls_Keyboard</td>
+<td class="address-2"><span id="55872"></span>55872</td>
+<td class="instruction">CALL <a href="55739.html">Read_Keyboard</a></td>
+<td class="comment-1" rowspan="1">Call <a href="55739.html">Read_Keyboard</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55875"></span>55875</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="2">Return if no keys are being pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55876"></span>55876</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55877"></span>55877</td>
+<td class="instruction">LD E,1</td>
+<td class="comment-1" rowspan="1">Start with bit 0, for right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55879"></span>55879</td>
+<td class="instruction">LD B,5</td>
+<td class="comment-1" rowspan="1">There are 5 keys to check.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55881"></span>55881</td>
+<td class="instruction">LD HL,55734</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="55734.html">KeyDefinitions</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="55884"></span>
+<div class="comments">
+<div class="paragraph">
+Compare the key with the one for each control.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Read_Controls_Loop</td>
+<td class="address-2"><span id="55884"></span>55884</td>
+<td class="instruction">CP (HL)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="55844.html#55895">Read_Controls_Found</a> if this is the key that is being pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55885"></span>55885</td>
+<td class="instruction">JR Z,<a href="55844.html#55895">Read_Controls_Found</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55887"></span>55887</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="2">Move on to the next key, and the next bit.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55888"></span>55888</td>
+<td class="instruction">SLA E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55890"></span>55890</td>
+<td class="instruction">DJNZ <a href="55844.html#55884">Read_Controls_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the key counter by one and loop back to <a href="55844.html#55884">Read_Controls_Loop</a> until all of them have been checked.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55892"></span>55892</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1">The key isn't used, so there are no controls to write.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55893"></span>55893</td>
+<td class="instruction">JR <a href="55844.html#55900">Read_Controls_Write</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="55844.html#55900">Read_Controls_Write</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="55895"></span>
+<div class="comments">
+<div class="paragraph">
+The bit for the control is in <span class="register">E</span>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Read_Controls_Found</td>
+<td class="address-2"><span id="55895"></span>55895</td>
+<td class="instruction">LD A,E</td>
+<td class="comment-1" rowspan="3">Jump to <a href="55844.html#55904">Read_Controls_Pause</a> if this is the sixth key. There are only five, so this never happens.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55896"></span>55896</td>
+<td class="instruction">BIT 5,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55898"></span>55898</td>
+<td class="instruction">JR NZ,<a href="55844.html#55904">Read_Controls_Pause</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="55900"></span>
+<div class="comments">
+<div class="paragraph">
+The joystick uses the same bits as the keyboard.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Read_Controls_Write</td>
+<td class="address-2"><span id="55900"></span>55900</td>
+<td class="instruction">LD (28041),A</td>
+<td class="comment-1" rowspan="1">Write the controls to *<a href="28041.html">Controls</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55903"></span>55903</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="55904"></span>
+<div class="comments">
+<div class="paragraph">
+This unused code pauses the game until another key is pressed.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Read_Controls_Pause</td>
+<td class="address-2"><span id="55904"></span>55904</td>
+<td class="instruction">CALL <a href="55739.html">Read_Keyboard</a></td>
+<td class="comment-1" rowspan="3">Jump to <a href="55844.html#55904">Read_Controls_Pause</a> until <a href="55739.html">Read_Keyboard</a> finds that the key has been released.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55907"></span>55907</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55908"></span>55908</td>
+<td class="instruction">JR NZ,<a href="55844.html#55904">Read_Controls_Pause</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="55910"></span>
+<div class="comments">
+<div class="paragraph">
+The pause ends when another key is pressed.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Read_Controls_WaitForKey</td>
+<td class="address-2"><span id="55910"></span>55910</td>
+<td class="instruction">CALL <a href="55739.html">Read_Keyboard</a></td>
+<td class="comment-1" rowspan="3">Jump to <a href="55844.html#55910">Read_Controls_WaitForKey</a> until <a href="55739.html">Read_Keyboard</a> finds another key.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55913"></span>55913</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55914"></span>55914</td>
+<td class="instruction">JR Z,<a href="55844.html#55910">Read_Controls_WaitForKey</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55916"></span>55916</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="55804.html">55804</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#55844">Map</a></td>
+<td class="next">
+Next: <a href="55917.html">55917</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../../asm/DA24.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

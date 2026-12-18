@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Routine at 34161</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Routine at 34161. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Routine at 34161" />
+<meta property="og:description" content="Flunky: Routine at 34161. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/34161.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/34161.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Routine at 34161",
+"name": "Flunky: Routine at 34161",
+"description": "Flunky: Routine at 34161. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/34161.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 34161"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/34161.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="34032.html">34032</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#34161">Map</a></td>
+<td class="next">
+Next: <a href="34266.html">34266</a>
+</td>
+</tr>
+</table>
+<div class="description">34161: Wipe Room</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="32771.html">Sign_AutographBook</a>, <a href="34284.html">UseMenuOption</a>, <a href="35325.html">End_Game</a> and <a href="37672.html">StartRoom_Again</a>.
+</div>
+<div class="paragraph">
+Clears the picture of the room in a spiral, working in from the edges.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Wipe_Room</td>
+<td class="address-2"><span id="34161"></span>34161</td>
+<td class="instruction">CALL <a href="37780.html">Get_CurrentRoom</a></td>
+<td class="comment-1" rowspan="1">Call <a href="37780.html">Get_CurrentRoom</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34164"></span>34164</td>
+<td class="instruction">LD HL,(28066)</td>
+<td class="comment-1" rowspan="8">Find the attribute buffer address of the top-left corner of the room.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34167"></span>34167</td>
+<td class="instruction">LD H,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34169"></span>34169</td>
+<td class="instruction">LD DE,(28064)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34173"></span>34173</td>
+<td class="instruction">LD D,88</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34175"></span>34175</td>
+<td class="instruction">LD B,5</td>
+</tr>
+<tr>
+<td class="asm-label">Wipe_Room_0</td>
+<td class="address-2"><span id="34177"></span>34177</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34178"></span>34178</td>
+<td class="instruction">DJNZ <a href="34161.html#34177">Wipe_Room_0</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34180"></span>34180</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34181"></span>34181</td>
+<td class="instruction">LD A,(28069)</td>
+<td class="comment-1" rowspan="1">Load <span class="register">A</span> with the current text attribute.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34184"></span>34184</td>
+<td class="instruction">LD DE,32</td>
+<td class="comment-1" rowspan="1">Each row of the attribute buffer uses 0032 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34187"></span>34187</td>
+<td class="instruction">LD C,0</td>
+<td class="comment-1" rowspan="1">No cells have been cleared yet on this turn of the spiral.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="34189"></span>
+<div class="comments">
+<div class="paragraph">
+Cells that are still part of the picture have bit 6 of their attribute set.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Wipe_Room_Right_Loop</td>
+<td class="address-2"><span id="34189"></span>34189</td>
+<td class="instruction">CALL <a href="34266.html">Clear_Cell</a></td>
+<td class="comment-1" rowspan="1">Call <a href="34266.html">Clear_Cell</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="34192"></span>
+<div class="comments">
+<div class="paragraph">
+Clear cells to the right until reaching one that has been cleared already, or the edge of the screen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Wipe_Room_Right</td>
+<td class="address-2"><span id="34192"></span>34192</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move right by one cell.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34193"></span>34193</td>
+<td class="instruction">LD A,L</td>
+<td class="comment-1" rowspan="1">Find which column this is.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34194"></span>34194</td>
+<td class="instruction">AND %00011111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-4.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34196"></span>34196</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="34161.html#34203">Wipe_Room_TurnDown</a> if this is past the edge of the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34197"></span>34197</td>
+<td class="instruction">JR Z,<a href="34161.html#34203">Wipe_Room_TurnDown</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34199"></span>34199</td>
+<td class="instruction">BIT 6,(HL)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="34161.html#34189">Wipe_Room_Right_Loop</a> if this cell hasn't been cleared.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34201"></span>34201</td>
+<td class="instruction">JR NZ,<a href="34161.html#34189">Wipe_Room_Right_Loop</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="34203"></span>
+<div class="comments">
+<div class="paragraph">
+The top edge is finished, so turn the corner.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Wipe_Room_TurnDown</td>
+<td class="address-2"><span id="34203"></span>34203</td>
+<td class="instruction">DEC HL</td>
+<td class="comment-1" rowspan="1">Move back by one cell.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34204"></span>34204</td>
+<td class="instruction">JR <a href="34161.html#34209">Wipe_Room_Down</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="34161.html#34209">Wipe_Room_Down</a>.</td>
+</tr>
+<tr>
+<td class="asm-label">Wipe_Room_Down_Loop</td>
+<td class="address-2"><span id="34206"></span>34206</td>
+<td class="instruction">CALL <a href="34266.html">Clear_Cell</a></td>
+<td class="comment-1" rowspan="1">Call <a href="34266.html">Clear_Cell</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="34209"></span>
+<div class="comments">
+<div class="paragraph">
+Clear cells down the right-hand side.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Wipe_Room_Down</td>
+<td class="address-2"><span id="34209"></span>34209</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">Move down by one cell.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34210"></span>34210</td>
+<td class="instruction">LD A,H</td>
+<td class="comment-1" rowspan="3">Jump to <a href="34161.html#34219">Wipe_Room_TurnLeft</a> if this is past the bottom of the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34211"></span>34211</td>
+<td class="instruction">CP 91</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34213"></span>34213</td>
+<td class="instruction">JR Z,<a href="34161.html#34219">Wipe_Room_TurnLeft</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34215"></span>34215</td>
+<td class="instruction">BIT 6,(HL)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="34161.html#34206">Wipe_Room_Down_Loop</a> if this cell hasn't been cleared.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34217"></span>34217</td>
+<td class="instruction">JR NZ,<a href="34161.html#34206">Wipe_Room_Down_Loop</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="34219"></span>
+<div class="comments">
+<div class="paragraph">
+The right-hand side is finished, so turn the corner.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Wipe_Room_TurnLeft</td>
+<td class="address-2"><span id="34219"></span>34219</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="2">Move back up by one cell.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34220"></span>34220</td>
+<td class="instruction">SBC HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34222"></span>34222</td>
+<td class="instruction">JR <a href="34161.html#34227">Wipe_Room_Left</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="34161.html#34227">Wipe_Room_Left</a>.</td>
+</tr>
+<tr>
+<td class="asm-label">Wipe_Room_Left_Loop</td>
+<td class="address-2"><span id="34224"></span>34224</td>
+<td class="instruction">CALL <a href="34266.html">Clear_Cell</a></td>
+<td class="comment-1" rowspan="1">Call <a href="34266.html">Clear_Cell</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="34227"></span>
+<div class="comments">
+<div class="paragraph">
+Clear cells to the left along the bottom.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Wipe_Room_Left</td>
+<td class="address-2"><span id="34227"></span>34227</td>
+<td class="instruction">DEC HL</td>
+<td class="comment-1" rowspan="1">Move left by one cell.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34228"></span>34228</td>
+<td class="instruction">LD A,L</td>
+<td class="comment-1" rowspan="1">Find which column this is.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34229"></span>34229</td>
+<td class="instruction">AND %00011111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-4.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34231"></span>34231</td>
+<td class="instruction">CP 31</td>
+<td class="comment-1" rowspan="2">Jump to <a href="34161.html#34239">Wipe_Room_TurnUp</a> if this is past the edge of the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34233"></span>34233</td>
+<td class="instruction">JR Z,<a href="34161.html#34239">Wipe_Room_TurnUp</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34235"></span>34235</td>
+<td class="instruction">BIT 6,(HL)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="34161.html#34224">Wipe_Room_Left_Loop</a> if this cell hasn't been cleared.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34237"></span>34237</td>
+<td class="instruction">JR NZ,<a href="34161.html#34224">Wipe_Room_Left_Loop</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="34239"></span>
+<div class="comments">
+<div class="paragraph">
+The bottom edge is finished, so turn the corner.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Wipe_Room_TurnUp</td>
+<td class="address-2"><span id="34239"></span>34239</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move back by one cell.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34240"></span>34240</td>
+<td class="instruction">JR <a href="34161.html#34245">Wipe_Room_Up</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="34161.html#34245">Wipe_Room_Up</a>.</td>
+</tr>
+<tr>
+<td class="asm-label">Wipe_Room_Up_Loop</td>
+<td class="address-2"><span id="34242"></span>34242</td>
+<td class="instruction">CALL <a href="34266.html">Clear_Cell</a></td>
+<td class="comment-1" rowspan="1">Call <a href="34266.html">Clear_Cell</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="34245"></span>
+<div class="comments">
+<div class="paragraph">
+Clear cells up the left-hand side.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Wipe_Room_Up</td>
+<td class="address-2"><span id="34245"></span>34245</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="2">Move up by one cell.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34246"></span>34246</td>
+<td class="instruction">SBC HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34248"></span>34248</td>
+<td class="instruction">LD A,H</td>
+<td class="comment-1" rowspan="3">Jump to <a href="34161.html#34257">Wipe_Room_TestFinished</a> if this is past the top of the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34249"></span>34249</td>
+<td class="instruction">CP 88</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34251"></span>34251</td>
+<td class="instruction">JR C,<a href="34161.html#34257">Wipe_Room_TestFinished</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34253"></span>34253</td>
+<td class="instruction">BIT 6,(HL)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="34161.html#34242">Wipe_Room_Up_Loop</a> if this cell hasn't been cleared.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34255"></span>34255</td>
+<td class="instruction">JR NZ,<a href="34161.html#34242">Wipe_Room_Up_Loop</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="34257"></span>
+<div class="comments">
+<div class="paragraph">
+That is one full turn of the spiral. The room is clear once a turn finds nothing left to do.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Wipe_Room_TestFinished</td>
+<td class="address-2"><span id="34257"></span>34257</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">Move back down by one cell.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34258"></span>34258</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="3">Return if this turn of the spiral didn't clear anything.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34259"></span>34259</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34260"></span>34260</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34261"></span>34261</td>
+<td class="instruction">LD C,0</td>
+<td class="comment-1" rowspan="1">Start the next turn.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34263"></span>34263</td>
+<td class="instruction">JP <a href="34161.html#34192">Wipe_Room_Right</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="34161.html#34192">Wipe_Room_Right</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="34032.html">34032</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#34161">Map</a></td>
+<td class="next">
+Next: <a href="34266.html">34266</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../../asm/8571.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

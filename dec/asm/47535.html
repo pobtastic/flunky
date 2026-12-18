@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Data at 47535</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Data at 47535. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Data at 47535" />
+<meta property="og:description" content="Flunky: Data at 47535. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/47535.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/47535.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Data at 47535",
+"name": "Flunky: Data at 47535",
+"description": "Flunky: Data at 47535. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/47535.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at 47535"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/47535.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="47533.html">47533</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#47535">Map</a></td>
+<td class="next">
+Next: <a href="47595.html">47595</a>
+</td>
+</tr>
+</table>
+<div class="description">47535: Script Data: Fergie</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Fergie, who asks for freckles. See <a href="39980.html">TableScriptHandlers</a> for the instructions.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47535"></span>
+<div class="comments">
+<div class="paragraph">
+Look in the mirror, lowering it from time to time.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ScriptData_Fergie</td>
+<td class="address-1"><span id="47535"></span>47535</td>
+<td class="instruction">DEFW 52</td>
+<td class="comment-1" rowspan="1">Cover the face with the mirror.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47537"></span>47537</td>
+<td class="instruction">DEFW 32,35</td>
+<td class="comment-1" rowspan="1">Start a loop with 35 repeats.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47541"></span>47541</td>
+<td class="instruction">DEFW <a href="47946.html">GraphicLayout_Fergie</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="47946.html">GraphicLayout_Fergie</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47543"></span>47543</td>
+<td class="instruction">DEFW 33</td>
+<td class="comment-1" rowspan="1">End the loop.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47545"></span>47545</td>
+<td class="instruction">DEFW 51</td>
+<td class="comment-1" rowspan="1">Decide whether to react.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47547"></span>47547</td>
+<td class="instruction">DEFW 53</td>
+<td class="comment-1" rowspan="1">Uncover the face.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47549"></span>47549</td>
+<td class="instruction">DEFW 32,15</td>
+<td class="comment-1" rowspan="1">Start a loop with 15 repeats.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47553"></span>47553</td>
+<td class="instruction">DEFW <a href="47946.html#47955">47955</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="47946.html#47955">47955</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47555"></span>47555</td>
+<td class="instruction">DEFW 33</td>
+<td class="comment-1" rowspan="1">End the loop.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47557"></span>47557</td>
+<td class="instruction">DEFW 1,47535</td>
+<td class="comment-1" rowspan="1">Jump to <a href="47535.html">ScriptData_Fergie</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47561"></span>
+<div class="comments">
+<div class="paragraph">
+Ask for freckles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47561"></span>47561</td>
+<td class="instruction">DEFW 32,30</td>
+<td class="comment-1" rowspan="1">Start a loop with 30 repeats.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47565"></span>47565</td>
+<td class="instruction">DEFW <a href="47946.html#47964">47964</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="47946.html#47964">47964</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47567"></span>47567</td>
+<td class="instruction">DEFW 33</td>
+<td class="comment-1" rowspan="1">End the loop.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47569"></span>47569</td>
+<td class="instruction">DEFW 1,47535</td>
+<td class="comment-1" rowspan="1">Jump to <a href="47535.html">ScriptData_Fergie</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47573"></span>
+<div class="comments">
+<div class="paragraph">
+Admire the freckles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47573"></span>47573</td>
+<td class="instruction">DEFW 51</td>
+<td class="comment-1" rowspan="1">Decide whether to react.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47575"></span>47575</td>
+<td class="instruction">DEFW 32,8</td>
+<td class="comment-1" rowspan="1">Start a loop with 8 repeats.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47579"></span>47579</td>
+<td class="instruction">DEFW <a href="47946.html#47973">47973</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="47946.html#47973">47973</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47581"></span>47581</td>
+<td class="instruction">DEFW 33</td>
+<td class="comment-1" rowspan="1">End the loop.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47583"></span>47583</td>
+<td class="instruction">DEFW 1,47573</td>
+<td class="comment-1" rowspan="1">Jump to <a href="47535.html#47573">47573</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47587"></span>
+<div class="comments">
+<div class="paragraph">
+Hide behind the mirror.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47587"></span>47587</td>
+<td class="instruction">DEFW <a href="47946.html">GraphicLayout_Fergie</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="47946.html">GraphicLayout_Fergie</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47589"></span>47589</td>
+<td class="instruction">DEFW 51</td>
+<td class="comment-1" rowspan="1">Decide whether to react.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47591"></span>47591</td>
+<td class="instruction">DEFW 1,47587</td>
+<td class="comment-1" rowspan="1">Jump to <a href="47535.html#47587">47587</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="47533.html">47533</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#47535">Map</a></td>
+<td class="next">
+Next: <a href="47595.html">47595</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../../asm/B9AF.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

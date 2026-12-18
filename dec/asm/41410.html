@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Routine at 41410</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Routine at 41410. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Routine at 41410" />
+<meta property="og:description" content="Flunky: Routine at 41410. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/41410.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/41410.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Routine at 41410",
+"name": "Flunky: Routine at 41410",
+"description": "Flunky: Routine at 41410. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/41410.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 41410"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/41410.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="41319.html">41319</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#41410">Map</a></td>
+<td class="next">
+Next: <a href="41440.html">41440</a>
+</td>
+</tr>
+</table>
+<div class="description">41410: Find Entity Type In Room</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="42664.html">Update_Guard</a> and <a href="51675.html">Update_Corgi</a>.
+</div>
+<div class="paragraph">
+Looks for an entity of a given type in the same room as another.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">B</td>
+<td class="register-desc">Type to look for</td>
+</tr>
+<tr>
+<td class="register">IX</td>
+<td class="register-desc">Address of the state data for the entity that is looking</td>
+</tr>
+</table>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">F</td>
+<td class="register-desc">Zero flag set if one was found</td>
+</tr>
+<tr>
+<td class="register">IY</td>
+<td class="register-desc">Address of the state data for the entity that was found</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Find_EntityTypeInRoom</td>
+<td class="address-2"><span id="41410"></span>41410</td>
+<td class="instruction">LD IY,(28017)</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IY</span> at the first complex entity.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41414"></span>41414</td>
+<td class="instruction">LD DE,12</td>
+<td class="comment-1" rowspan="1">Each entity uses 0012 bytes.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="41417"></span>
+<div class="comments">
+<div class="paragraph">
+Check every complex entity in turn.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Find_EntityTypeInRoom_Loop</td>
+<td class="address-2"><span id="41417"></span>41417</td>
+<td class="instruction">LD A,(IY+0)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="41410.html#41438">Find_EntityTypeInRoom_Fail</a> if every entity has been checked.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41420"></span>41420</td>
+<td class="instruction">CP 255</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41422"></span>41422</td>
+<td class="instruction">JR Z,<a href="41410.html#41438">Find_EntityTypeInRoom_Fail</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41424"></span>41424</td>
+<td class="instruction">CP (IX+0)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="41410.html#41434">Find_EntityTypeInRoom_Next</a> if this one is in a different room.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41427"></span>41427</td>
+<td class="instruction">JR NZ,<a href="41410.html#41434">Find_EntityTypeInRoom_Next</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41429"></span>41429</td>
+<td class="instruction">LD A,(IY+8)</td>
+<td class="comment-1" rowspan="3">Return if it is the type to look for.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41432"></span>41432</td>
+<td class="instruction">CP B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41433"></span>41433</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label">Find_EntityTypeInRoom_Next</td>
+<td class="address-2"><span id="41434"></span>41434</td>
+<td class="instruction">ADD IY,DE</td>
+<td class="comment-1" rowspan="1">Move on to the next entity.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41436"></span>41436</td>
+<td class="instruction">JR <a href="41410.html#41417">Find_EntityTypeInRoom_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="41410.html#41417">Find_EntityTypeInRoom_Loop</a>.</td>
+</tr>
+<tr>
+<td class="asm-label">Find_EntityTypeInRoom_Fail</td>
+<td class="address-2"><span id="41438"></span>41438</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="1">Reset the zero flag to show that nothing was found.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41439"></span>41439</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="41319.html">41319</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#41410">Map</a></td>
+<td class="next">
+Next: <a href="41440.html">41440</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../../asm/A1C2.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

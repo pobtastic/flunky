@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Routine at 51675</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Routine at 51675. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Routine at 51675" />
+<meta property="og:description" content="Flunky: Routine at 51675. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/51675.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/51675.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Routine at 51675",
+"name": "Flunky: Routine at 51675",
+"description": "Flunky: Routine at 51675. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/51675.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 51675"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/51675.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="51598.html">51598</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#51675">Map</a></td>
+<td class="next">
+Next: <a href="51906.html">51906</a>
+</td>
+</tr>
+</table>
+<div class="description">51675: Update Corgi</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="51598.html">Run_Script_Corgis</a>.
+</div>
+<div class="paragraph">
+Decides what a corgi does next. It wanders between rooms chosen at random, until it finds the meat lying in the same room. It then follows the meat for a while, even when Flunky carries it away.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">IX</td>
+<td class="register-desc">Address of the state data for the corgi</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Update_Corgi</td>
+<td class="address-2"><span id="51675"></span>51675</td>
+<td class="instruction">BIT 0,(IX+9)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="40142.html">AdvanceScriptInstruction</a> if the corgi is busy.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51679"></span>51679</td>
+<td class="instruction">JP NZ,<a href="40142.html">AdvanceScriptInstruction</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51682"></span>51682</td>
+<td class="instruction">BIT 1,(IX+9)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="51675.html#51694">Update_Corgi_TestInterest</a> if it hasn't been fed in the Queen's room.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51686"></span>51686</td>
+<td class="instruction">JR Z,<a href="51675.html#51694">Update_Corgi_TestInterest</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51688"></span>51688</td>
+<td class="instruction">LD HL,51564</td>
+<td class="comment-1" rowspan="2">Switch to the script at <a href="51372.html#51564">51564</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51691"></span>51691</td>
+<td class="instruction">JP <a href="40142.html#40144">ScriptInstruction</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51694"></span>
+<div class="comments">
+<div class="paragraph">
+The corgi hasn't been fed yet, so see whether it can find the meat.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Update_Corgi_TestInterest</td>
+<td class="address-2"><span id="51694"></span>51694</td>
+<td class="instruction">LD IY,48977</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IY</span> at <a href="48677.html#48977">StateData_Meat</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51698"></span>51698</td>
+<td class="instruction">LD A,(28045)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="51675.html#51738">Update_Corgi_LookForMeat</a> if the corgi isn't interested in the meat.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51701"></span>51701</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51702"></span>51702</td>
+<td class="instruction">JR Z,<a href="51675.html#51738">Update_Corgi_LookForMeat</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51704"></span>51704</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="2">Decrease its interest by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51705"></span>51705</td>
+<td class="instruction">LD (28045),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51708"></span>51708</td>
+<td class="instruction">LD A,(IY+0)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="51675.html#51826">Update_Corgi_Wander</a> if the meat is in the kitchen (room 12).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51711"></span>51711</td>
+<td class="instruction">CP 12</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51713"></span>51713</td>
+<td class="instruction">JP Z,<a href="51675.html#51826">Update_Corgi_Wander</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51716"></span>51716</td>
+<td class="instruction">CP (IX+0)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="51675.html#51852">Update_Corgi_Travel</a> if the meat is in a different room, to follow it.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51719"></span>51719</td>
+<td class="instruction">JP NZ,<a href="51675.html#51852">Update_Corgi_Travel</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51722"></span>51722</td>
+<td class="instruction">LD A,(IY+1)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="51675.html#51826">Update_Corgi_Wander</a> if the meat has been eaten.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51725"></span>51725</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51726"></span>51726</td>
+<td class="instruction">JP Z,<a href="51675.html#51826">Update_Corgi_Wander</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51729"></span>51729</td>
+<td class="instruction">BIT 4,(IY+10)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="51675.html#51768">Update_Corgi_NoticeMeat</a> if Flunky isn't carrying the meat.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51733"></span>51733</td>
+<td class="instruction">JP Z,<a href="51675.html#51768">Update_Corgi_NoticeMeat</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51736"></span>51736</td>
+<td class="instruction">JR <a href="51675.html#51782">Update_Corgi_GoToMeat</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="51675.html#51782">Update_Corgi_GoToMeat</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51738"></span>
+<div class="comments">
+<div class="paragraph">
+The corgi can only notice meat that is lying in the same room.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Update_Corgi_LookForMeat</td>
+<td class="address-2"><span id="51738"></span>51738</td>
+<td class="instruction">LD A,(IY+1)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="51675.html#51826">Update_Corgi_Wander</a> if the meat has been eaten.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51741"></span>51741</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51742"></span>51742</td>
+<td class="instruction">JP Z,<a href="51675.html#51826">Update_Corgi_Wander</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51745"></span>51745</td>
+<td class="instruction">LD A,(IY+0)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="51675.html#51826">Update_Corgi_Wander</a> if it is in the kitchen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51748"></span>51748</td>
+<td class="instruction">CP 12</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51750"></span>51750</td>
+<td class="instruction">JP Z,<a href="51675.html#51826">Update_Corgi_Wander</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51753"></span>51753</td>
+<td class="instruction">BIT 4,(IY+10)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="51675.html#51826">Update_Corgi_Wander</a> if Flunky is carrying it.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51757"></span>51757</td>
+<td class="instruction">JR NZ,<a href="51675.html#51826">Update_Corgi_Wander</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51759"></span>51759</td>
+<td class="instruction">LD A,(IY+0)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="51675.html#51826">Update_Corgi_Wander</a> if it is in a different room.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51762"></span>51762</td>
+<td class="instruction">CP (IX+0)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51765"></span>51765</td>
+<td class="instruction">JP NZ,<a href="51675.html#51826">Update_Corgi_Wander</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51768"></span>
+<div class="comments">
+<div class="paragraph">
+The meat is on the floor.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Update_Corgi_NoticeMeat</td>
+<td class="address-2"><span id="51768"></span>51768</td>
+<td class="instruction">LD A,80</td>
+<td class="comment-1" rowspan="2">Keep the corgi interested for 80 more goes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51770"></span>51770</td>
+<td class="instruction">LD (28045),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51773"></span>51773</td>
+<td class="instruction">LD A,(IY+0)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="51675.html#51852">Update_Corgi_Travel</a> if the meat is in a different room.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51776"></span>51776</td>
+<td class="instruction">CP (IX+0)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51779"></span>51779</td>
+<td class="instruction">JP NZ,<a href="51675.html#51852">Update_Corgi_Travel</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51782"></span>
+<div class="comments">
+<div class="paragraph">
+Line the corgi up with the meat first.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Update_Corgi_GoToMeat</td>
+<td class="address-2"><span id="51782"></span>51782</td>
+<td class="instruction">LD A,(IY+5)</td>
+<td class="comment-1" rowspan="2">Compare the position of the meat with that of the corgi.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51785"></span>51785</td>
+<td class="instruction">CP (IX+5)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51788"></span>51788</td>
+<td class="instruction">JR Z,<a href="51675.html#51796">Update_Corgi_TestMeatDepth</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="51675.html#51796">Update_Corgi_TestMeatDepth</a> if they line up.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51790"></span>51790</td>
+<td class="instruction">JP C,<a href="52053.html">Walk_CorgiLeft</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="52053.html">Walk_CorgiLeft</a> if the meat is to the left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51793"></span>51793</td>
+<td class="instruction">JP <a href="52008.html">Walk_CorgiRight</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="52008.html">Walk_CorgiRight</a> to walk right.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51796"></span>
+<div class="comments">
+<div class="paragraph">
+The corgi is in line with the meat, so see how deep in the room it is.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Update_Corgi_TestMeatDepth</td>
+<td class="address-2"><span id="51796"></span>51796</td>
+<td class="instruction">LD A,(IX+1)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="51675.html#51820">Update_Corgi_EatMeat</a> if they are at the same depth.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51799"></span>51799</td>
+<td class="instruction">CP (IY+1)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51802"></span>51802</td>
+<td class="instruction">JR Z,<a href="51675.html#51820">Update_Corgi_EatMeat</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51804"></span>51804</td>
+<td class="instruction">JP NC,<a href="51953.html">Walk_CorgiCloser</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="51953.html">Walk_CorgiCloser</a> if the meat is closer to the front.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51807"></span>51807</td>
+<td class="instruction">INC A</td>
+<td class="comment-1" rowspan="3">Jump to <a href="51906.html">Walk_CorgiAway</a> if the meat is more than one step behind.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51808"></span>51808</td>
+<td class="instruction">CP (IY+1)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51811"></span>51811</td>
+<td class="instruction">JP NZ,<a href="51906.html">Walk_CorgiAway</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51814"></span>51814</td>
+<td class="instruction">LD HL,51542</td>
+<td class="comment-1" rowspan="2">Switch to the script at <a href="51372.html#51542">51542</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51817"></span>51817</td>
+<td class="instruction">JP <a href="40142.html#40144">ScriptInstruction</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51820"></span>
+<div class="comments">
+<div class="paragraph">
+The corgi has reached the meat.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Update_Corgi_EatMeat</td>
+<td class="address-2"><span id="51820"></span>51820</td>
+<td class="instruction">LD HL,51520</td>
+<td class="comment-1" rowspan="2">Switch to the script at <a href="51372.html#51520">51520</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51823"></span>51823</td>
+<td class="instruction">JP <a href="40142.html#40144">ScriptInstruction</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51826"></span>
+<div class="comments">
+<div class="paragraph">
+Wander from room to room.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Update_Corgi_Wander</td>
+<td class="address-2"><span id="51826"></span>51826</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Clear the corgi's interest in the meat.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51827"></span>51827</td>
+<td class="instruction">LD (28045),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51830"></span>51830</td>
+<td class="instruction">LD A,(28044)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="51675.html#51841">Update_Corgi_ChooseRoom</a> if it has no room to go to.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51833"></span>51833</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51834"></span>51834</td>
+<td class="instruction">JR Z,<a href="51675.html#51841">Update_Corgi_ChooseRoom</a></td>
+</tr>
+<tr>
+<td class="asm-label">Update_Corgi_0</td>
+<td class="address-2"><span id="51836"></span>51836</td>
+<td class="instruction">CP (IX+0)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="51675.html#51852">Update_Corgi_Travel</a> if it isn't there yet.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51839"></span>51839</td>
+<td class="instruction">JR NZ,<a href="51675.html#51852">Update_Corgi_Travel</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51841"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routines at <a href="51906.html">Walk_CorgiAway</a> and <a href="51953.html">Walk_CorgiCloser</a>.
+</div>
+<div class="paragraph">
+The corgi also comes here when it finds that something is in the way.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Update_Corgi_ChooseRoom</td>
+<td class="address-2"><span id="51841"></span>51841</td>
+<td class="instruction">LD A,9</td>
+<td class="comment-1" rowspan="4">Pick a room at random, from 1 to 9, using <a href="38234.html">Get_RandomNumber</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51843"></span>51843</td>
+<td class="instruction">CALL <a href="38234.html">Get_RandomNumber</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51846"></span>51846</td>
+<td class="instruction">INC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51847"></span>51847</td>
+<td class="instruction">LD (28044),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51850"></span>51850</td>
+<td class="instruction">JR <a href="51675.html#51836">Update_Corgi_0</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="51675.html#51836">Update_Corgi_0</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51852"></span>
+<div class="comments">
+<div class="paragraph">
+Head for the room in <span class="register">A</span>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Update_Corgi_Travel</td>
+<td class="address-2"><span id="51852"></span>51852</td>
+<td class="instruction">CALL <a href="41505.html">Find_RouteToRoom</a></td>
+<td class="comment-1" rowspan="1">Call <a href="41505.html">Find_RouteToRoom</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51855"></span>51855</td>
+<td class="instruction">SRL A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="52008.html">Walk_CorgiRight</a> if the route is to the right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51857"></span>51857</td>
+<td class="instruction">JP C,<a href="52008.html">Walk_CorgiRight</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51860"></span>51860</td>
+<td class="instruction">SRL A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="52053.html">Walk_CorgiLeft</a> if the route is to the left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51862"></span>51862</td>
+<td class="instruction">JP C,<a href="52053.html">Walk_CorgiLeft</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51865"></span>51865</td>
+<td class="instruction">SRL A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="51675.html#51873">Update_Corgi_TravelFrontDoor</a> if the route is through a door at the front.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51867"></span>51867</td>
+<td class="instruction">JR C,<a href="51675.html#51873">Update_Corgi_TravelFrontDoor</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51869"></span>51869</td>
+<td class="instruction">LD B,129</td>
+<td class="comment-1" rowspan="1">Look for a door at the back (129).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51871"></span>51871</td>
+<td class="instruction">JR <a href="51675.html#51875">Update_Corgi_FindDoor</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="51675.html#51875">Update_Corgi_FindDoor</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51873"></span>
+<div class="comments">
+<div class="paragraph">
+The route is through a door at the front.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Update_Corgi_TravelFrontDoor</td>
+<td class="address-2"><span id="51873"></span>51873</td>
+<td class="instruction">LD B,128</td>
+<td class="comment-1" rowspan="1">Look for a door at the front (128).</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51875"></span>
+<div class="comments">
+<div class="paragraph">
+Line the corgi up with the door before it goes through.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Update_Corgi_FindDoor</td>
+<td class="address-2"><span id="51875"></span>51875</td>
+<td class="instruction">CALL <a href="41410.html">Find_EntityTypeInRoom</a></td>
+<td class="comment-1" rowspan="1">Call <a href="41410.html">Find_EntityTypeInRoom</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51878"></span>51878</td>
+<td class="instruction">LD A,(IY+5)</td>
+<td class="comment-1" rowspan="5">Jump to <a href="52053.html">Walk_CorgiLeft</a> if the middle of the door is to the left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51881"></span>51881</td>
+<td class="instruction">ADD A,4</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51883"></span>51883</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51884"></span>51884</td>
+<td class="instruction">CP (IX+5)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51887"></span>51887</td>
+<td class="instruction">JP C,<a href="52053.html">Walk_CorgiLeft</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51890"></span>51890</td>
+<td class="instruction">LD A,(IX+7)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="52008.html">Walk_CorgiRight</a> if it is to the right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51893"></span>51893</td>
+<td class="instruction">CP E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51894"></span>51894</td>
+<td class="instruction">JP C,<a href="52008.html">Walk_CorgiRight</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51897"></span>51897</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="3">Jump to <a href="51953.html">Walk_CorgiCloser</a> if the door is at the front.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51898"></span>51898</td>
+<td class="instruction">CP 128</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51900"></span>51900</td>
+<td class="instruction">JP Z,<a href="51953.html">Walk_CorgiCloser</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51903"></span>51903</td>
+<td class="instruction">JP <a href="51906.html">Walk_CorgiAway</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="51906.html">Walk_CorgiAway</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="51598.html">51598</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#51675">Map</a></td>
+<td class="next">
+Next: <a href="51906.html">51906</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../../asm/C9DB.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Routine at 37834</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Routine at 37834. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Routine at 37834" />
+<meta property="og:description" content="Flunky: Routine at 37834. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/37834.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/37834.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Routine at 37834",
+"name": "Flunky: Routine at 37834",
+"description": "Flunky: Routine at 37834. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/37834.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 37834"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/37834.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="37780.html">37780</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#37834">Map</a></td>
+<td class="next">
+Next: <a href="37912.html">37912</a>
+</td>
+</tr>
+</table>
+<div class="description">37834: Set Up Room Display</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="32927.html">Draw_CurrentRoom</a>, <a href="34859.html">GameStart</a>, <a href="37672.html">StartRoom_Again</a>, <a href="38838.html">Set_EntityOnFloor</a> and <a href="41167.html">Place_EntityAtDoor</a>.
+</div>
+<div class="paragraph">
+Clears both display buffers, and marks every cell that is outside the room so that nothing is drawn there.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">SetUp_RoomDisplay</td>
+<td class="address-2"><span id="37834"></span>37834</td>
+<td class="instruction">PUSH IX</td>
+<td class="comment-1" rowspan="1">Stash <span class="register">IX</span> on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37836"></span>37836</td>
+<td class="instruction">CALL <a href="37734.html">Clear_DisplayBuffers</a></td>
+<td class="comment-1" rowspan="1">Call <a href="37734.html">Clear_DisplayBuffers</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37839"></span>37839</td>
+<td class="instruction">EXX</td>
+<td class="comment-1" rowspan="1">Switch to the shadow registers.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37840"></span>37840</td>
+<td class="instruction">LD HL,23296</td>
+<td class="comment-1" rowspan="2">Point <span class="register">HL'</span> at the first display buffer (<a href="23296.html">DisplayBuffer_First</a>), and <span class="register">DE'</span> at the second one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37843"></span>37843</td>
+<td class="instruction">LD DE,25600</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37846"></span>37846</td>
+<td class="instruction">EXX</td>
+<td class="comment-1" rowspan="1">Switch back to the normal registers.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37847"></span>37847</td>
+<td class="instruction">LD HL,(28064)</td>
+<td class="comment-1" rowspan="1">Fetch the left and right edges of the room.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37850"></span>37850</td>
+<td class="instruction">LD DE,(28066)</td>
+<td class="comment-1" rowspan="1">Fetch the top and bottom edges of the room.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37854"></span>37854</td>
+<td class="instruction">LD IX,22528</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at 22528 (attribute buffer).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37858"></span>37858</td>
+<td class="instruction">LD B,0</td>
+<td class="comment-1" rowspan="1">Start from row 0.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="37860"></span>
+<div class="comments">
+<div class="paragraph">
+Rows above or below the room are hidden completely.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">SetUp_RoomDisplay_Row_Loop</td>
+<td class="address-2"><span id="37860"></span>37860</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="3">Jump to <a href="37834.html#37894">SetUp_RoomDisplay_OutsideRow</a> if this row is above the room.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37861"></span>37861</td>
+<td class="instruction">CP E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37862"></span>37862</td>
+<td class="instruction">JR C,<a href="37834.html#37894">SetUp_RoomDisplay_OutsideRow</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37864"></span>37864</td>
+<td class="instruction">LD A,D</td>
+<td class="comment-1" rowspan="3">Jump to <a href="37834.html#37894">SetUp_RoomDisplay_OutsideRow</a> if this row is below the room.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37865"></span>37865</td>
+<td class="instruction">CP B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37866"></span>37866</td>
+<td class="instruction">JR C,<a href="37834.html#37894">SetUp_RoomDisplay_OutsideRow</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37868"></span>37868</td>
+<td class="instruction">LD C,0</td>
+<td class="comment-1" rowspan="1">Start from column 0.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="37870"></span>
+<div class="comments">
+<div class="paragraph">
+The other rows are only hidden on either side of the room.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">SetUp_RoomDisplay_Column_Loop</td>
+<td class="address-2"><span id="37870"></span>37870</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="3">Jump to <a href="37834.html#37884">SetUp_RoomDisplay_Outside</a> if this column is to the left of the room.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37871"></span>37871</td>
+<td class="instruction">CP L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37872"></span>37872</td>
+<td class="instruction">JR C,<a href="37834.html#37884">SetUp_RoomDisplay_Outside</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37874"></span>37874</td>
+<td class="instruction">LD A,H</td>
+<td class="comment-1" rowspan="3">Jump to <a href="37834.html#37884">SetUp_RoomDisplay_Outside</a> if this column is to the right of the room.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37875"></span>37875</td>
+<td class="instruction">CP C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37876"></span>37876</td>
+<td class="instruction">JR C,<a href="37834.html#37884">SetUp_RoomDisplay_Outside</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37878"></span>37878</td>
+<td class="instruction">EXX</td>
+<td class="comment-1" rowspan="1">Switch to the shadow registers.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37879"></span>37879</td>
+<td class="instruction">CALL <a href="37912.html#37921">Mark_CellOutsideRoom_Next</a></td>
+<td class="comment-1" rowspan="1">Leave this cell alone, and move on to the next one using <a href="37912.html#37921">Mark_CellOutsideRoom_Next</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37882"></span>37882</td>
+<td class="instruction">JR <a href="37834.html#37887">SetUp_RoomDisplay_NextColumn</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="37834.html#37887">SetUp_RoomDisplay_NextColumn</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="37884"></span>
+<div class="comments">
+<div class="paragraph">
+This cell is outside the room, so hide it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">SetUp_RoomDisplay_Outside</td>
+<td class="address-2"><span id="37884"></span>37884</td>
+<td class="instruction">CALL <a href="37912.html">Mark_CellOutsideRoom</a></td>
+<td class="comment-1" rowspan="1">Call <a href="37912.html">Mark_CellOutsideRoom</a>.</td>
+</tr>
+<tr>
+<td class="asm-label">SetUp_RoomDisplay_NextColumn</td>
+<td class="address-2"><span id="37887"></span>37887</td>
+<td class="instruction">INC C</td>
+<td class="comment-1" rowspan="1">Move on to the next column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37888"></span>37888</td>
+<td class="instruction">BIT 5,C</td>
+<td class="comment-1" rowspan="2">Jump to <a href="37834.html#37870">SetUp_RoomDisplay_Column_Loop</a> until all 32 columns have been done.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37890"></span>37890</td>
+<td class="instruction">JR Z,<a href="37834.html#37870">SetUp_RoomDisplay_Column_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37892"></span>37892</td>
+<td class="instruction">JR <a href="37834.html#37903">SetUp_RoomDisplay_NextRow</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="37834.html#37903">SetUp_RoomDisplay_NextRow</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="37894"></span>
+<div class="comments">
+<div class="paragraph">
+Hide the whole row.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">SetUp_RoomDisplay_OutsideRow</td>
+<td class="address-2"><span id="37894"></span>37894</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Stash the row and the column on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37895"></span>37895</td>
+<td class="instruction">LD B,32</td>
+<td class="comment-1" rowspan="1">There are 32 cells in the row.</td>
+</tr>
+<tr>
+<td class="asm-label">SetUp_RoomDisplay_OutsideRow_Loop</td>
+<td class="address-2"><span id="37897"></span>37897</td>
+<td class="instruction">CALL <a href="37912.html">Mark_CellOutsideRoom</a></td>
+<td class="comment-1" rowspan="1">Call <a href="37912.html">Mark_CellOutsideRoom</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37900"></span>37900</td>
+<td class="instruction">DJNZ <a href="37834.html#37897">SetUp_RoomDisplay_OutsideRow_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the cell counter by one and loop back to <a href="37834.html#37897">SetUp_RoomDisplay_OutsideRow_Loop</a> until the whole row has been marked.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37902"></span>37902</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the column and the row from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label">SetUp_RoomDisplay_NextRow</td>
+<td class="address-2"><span id="37903"></span>37903</td>
+<td class="instruction">INC B</td>
+<td class="comment-1" rowspan="1">Move on to the next row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37904"></span>37904</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="3">Jump to <a href="37834.html#37860">SetUp_RoomDisplay_Row_Loop</a> until all 24 rows have been done.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37905"></span>37905</td>
+<td class="instruction">CP 24</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37907"></span>37907</td>
+<td class="instruction">JR NZ,<a href="37834.html#37860">SetUp_RoomDisplay_Row_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37909"></span>37909</td>
+<td class="instruction">POP IX</td>
+<td class="comment-1" rowspan="1">Restore <span class="register">IX</span> from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37911"></span>37911</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="37780.html">37780</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#37834">Map</a></td>
+<td class="next">
+Next: <a href="37912.html">37912</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../../asm/93CA.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

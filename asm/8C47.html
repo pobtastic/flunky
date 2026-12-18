@@ -1,0 +1,2104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Routine at 8C47</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Routine at 8C47. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Routine at 8C47" />
+<meta property="og:description" content="Flunky: Routine at 8C47. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/8C47.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/8C47.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Routine at 8C47",
+"name": "Flunky: Routine at 8C47",
+"description": "Flunky: Routine at 8C47. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/8C47.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 8C47"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/8C47.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="8C45.html">8C45</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#8c47">Map</a></td>
+<td class="next">
+Next: <a href="8F62.html">8F62</a>
+</td>
+</tr>
+</table>
+<div class="description">8C47: Run Script: Flunky</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="882B.html">GameStart</a>.
+</div>
+<div class="paragraph">
+Processes the script up to the next layout, using the position at <a href="8A35.html">ScriptPosition_Flunky</a>. Unless the entity is busy, this may first switch to a different script.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Run_Script_Flunky</td>
+<td class="address-2"><span id="8c47"></span>8C47</td>
+<td class="instruction">CALL <a href="9394.html">Get_CurrentRoom</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9394.html">Get_CurrentRoom</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8c4a"></span>8C4A</td>
+<td class="instruction">CALL <a href="8FEA.html">Protect_FinalDoor</a></td>
+<td class="comment-1" rowspan="1">Call <a href="8FEA.html">Protect_FinalDoor</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8c4d"></span>8C4D</td>
+<td class="instruction">LD HL,($8A35)</td>
+<td class="comment-1" rowspan="2">Continue from the position at <a href="8A35.html">ScriptPosition_Flunky</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8c50"></span>8C50</td>
+<td class="instruction">LD ($6DC4),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8c53"></span>8C53</td>
+<td class="instruction">CALL <a href="8C47.html#8c5d">Choose_FlunkyScript</a></td>
+<td class="comment-1" rowspan="1">Call <a href="8C47.html#8c5d">Choose_FlunkyScript</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8c56"></span>8C56</td>
+<td class="instruction">LD HL,($6DC4)</td>
+<td class="comment-1" rowspan="2">Save the new position at <a href="8A35.html">ScriptPosition_Flunky</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8c59"></span>8C59</td>
+<td class="instruction">LD ($8A35),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8c5c"></span>8C5C</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8c5d"></span>
+<div class="comments">
+<div class="paragraph">
+Choose a script, or carry on with the current one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Choose_FlunkyScript</td>
+<td class="address-2"><span id="8c5d"></span>8C5D</td>
+<td class="instruction">BIT 6,(IX+$09)</td>
+<td class="comment-1" rowspan="2">Return if the player is flying the helicopter, so Flunky has to wait.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8c61"></span>8C61</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8c62"></span>8C62</td>
+<td class="instruction">BIT 0,(IX+$09)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="9CCE.html">AdvanceScriptInstruction</a> if Flunky is busy.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8c66"></span>8C66</td>
+<td class="instruction">JP NZ,<a href="9CCE.html">AdvanceScriptInstruction</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8c69"></span>8C69</td>
+<td class="instruction">LD A,($6D89)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="9075.html">Walk_Right</a> if "right" is being pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8c6c"></span>8C6C</td>
+<td class="instruction">BIT 0,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8c6e"></span>8C6E</td>
+<td class="instruction">JP NZ,<a href="9075.html">Walk_Right</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8c71"></span>8C71</td>
+<td class="instruction">BIT 1,A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="903A.html">Walk_Left</a> if "left" is being pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8c73"></span>8C73</td>
+<td class="instruction">JP NZ,<a href="903A.html">Walk_Left</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8c76"></span>8C76</td>
+<td class="instruction">CALL <a href="901D.html">Bring_FlunkyIntoRoom</a></td>
+<td class="comment-1" rowspan="1">Call <a href="901D.html">Bring_FlunkyIntoRoom</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8c79"></span>8C79</td>
+<td class="instruction">LD A,($6D89)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="8C47.html#8ca8">Control_Down</a> if "down" is being pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8c7c"></span>8C7C</td>
+<td class="instruction">BIT 2,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8c7e"></span>8C7E</td>
+<td class="instruction">JP NZ,<a href="8C47.html#8ca8">Control_Down</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8c81"></span>8C81</td>
+<td class="instruction">BIT 3,A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="8C47.html#8dd8">Control_Up</a> if "up" is being pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8c83"></span>8C83</td>
+<td class="instruction">JP NZ,<a href="8C47.html#8dd8">Control_Up</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8c86"></span>8C86</td>
+<td class="instruction">BIT 4,A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="90C2.html">Use_Hands</a> if "fire" is being pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8c88"></span>8C88</td>
+<td class="instruction">JP NZ,<a href="90C2.html">Use_Hands</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8c8b"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routines at <a href="8F8A.html">Test_GuardedDoor</a>, <a href="903A.html">Walk_Left</a>, <a href="9075.html">Walk_Right</a>, <a href="90C2.html">Use_Hands</a> and <a href="91DD.html">Script_PullSkeleton</a>.
+</div>
+<div class="paragraph">
+Flunky has nothing to do, or can't do what the player wants.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Stop_Flunky</td>
+<td class="address-2"><span id="8c8b"></span>8C8B</td>
+<td class="instruction">RES 2,(IX+$09)</td>
+<td class="comment-1" rowspan="1">Reset bit 2 of *<span class="register">IX</span>+09, so that the gun can be fired again.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8c8f"></span>8C8F</td>
+<td class="instruction">BIT 1,(IX+$09)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="8C47.html#8ca2">Stop_FacingCloser</a> if Flunky is facing out of the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8c93"></span>8C93</td>
+<td class="instruction">JR Z,<a href="8C47.html#8ca2">Stop_FacingCloser</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8c95"></span>8C95</td>
+<td class="instruction">BIT 3,(IX+$0B)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="9CCE.html">AdvanceScriptInstruction</a> if he isn't walking into the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8c99"></span>8C99</td>
+<td class="instruction">JP Z,<a href="9CCE.html">AdvanceScriptInstruction</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8c9c"></span>8C9C</td>
+<td class="instruction">LD HL,$8A5B</td>
+<td class="comment-1" rowspan="2">Switch to the script at <a href="8A37.html#8a5b">8A5B</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8c9f"></span>8C9F</td>
+<td class="instruction">JP <a href="9CCE.html#9cd0">ScriptInstruction</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8ca2"></span>
+<div class="comments">
+<div class="paragraph">
+Flunky is already facing the player, so he can just stand still.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Stop_FacingCloser</td>
+<td class="address-2"><span id="8ca2"></span>8CA2</td>
+<td class="instruction">LD HL,$8A7F</td>
+<td class="comment-1" rowspan="2">Switch to the script at <a href="8A37.html#8a7f">8A7F</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ca5"></span>8CA5</td>
+<td class="instruction">JP <a href="9CCE.html#9cd0">ScriptInstruction</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8ca8"></span>
+<div class="comments">
+<div class="paragraph">
+"Down" is being pressed: come out of the screen, or use what is in front.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Control_Down</td>
+<td class="address-2"><span id="8ca8"></span>8CA8</td>
+<td class="instruction">BIT 1,(IX+$09)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="8C47.html#8cb4">Control_Down_Stairs</a> if Flunky is already facing out of the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8cac"></span>8CAC</td>
+<td class="instruction">JR Z,<a href="8C47.html#8cb4">Control_Down_Stairs</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8cae"></span>8CAE</td>
+<td class="instruction">LD HL,$8A73</td>
+<td class="comment-1" rowspan="2">Switch to the script at <a href="8A37.html#8a73">8A73</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8cb1"></span>8CB1</td>
+<td class="instruction">JP <a href="9CCE.html#9cd0">ScriptInstruction</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8cb4"></span>
+<div class="comments">
+<div class="paragraph">
+On the stairs, Flunky has to line up with the middle of them before he can walk down.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Control_Down_Stairs</td>
+<td class="address-2"><span id="8cb4"></span>8CB4</td>
+<td class="instruction">BIT 5,(IX+$09)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="8C47.html#8cc6">Control_Down_TestEntity</a> if Flunky isn't on the stairs.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8cb8"></span>8CB8</td>
+<td class="instruction">JR Z,<a href="8C47.html#8cc6">Control_Down_TestEntity</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8cba"></span>8CBA</td>
+<td class="instruction">CALL <a href="9763.html">Compare_WithMiddleOfEntity</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9763.html">Compare_WithMiddleOfEntity</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8cbd"></span>8CBD</td>
+<td class="instruction">JP Z,<a href="8C47.html#8d4d">Walk_Closer</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="8C47.html#8d4d">Walk_Closer</a> if he is in the middle of the stairs.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8cc0"></span>8CC0</td>
+<td class="instruction">JP NC,<a href="9075.html#90b5">Walk_Right_SetScript</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="9075.html#90b5">Walk_Right_SetScript</a> if the middle is further to the right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8cc3"></span>8CC3</td>
+<td class="instruction">JP <a href="903A.html#9068">Walk_Left_SetScript</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="903A.html#9068">Walk_Left_SetScript</a> to walk left towards the middle.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8cc6"></span>
+<div class="comments">
+<div class="paragraph">
+See whether there is anything in front of him to use.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Control_Down_TestEntity</td>
+<td class="address-2"><span id="8cc6"></span>8CC6</td>
+<td class="instruction">CALL <a href="968A.html">Find_EntityInFront</a></td>
+<td class="comment-1" rowspan="1">Call <a href="968A.html">Find_EntityInFront</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8cc9"></span>8CC9</td>
+<td class="instruction">JP C,<a href="8C47.html#8d45">Control_Down_Walk</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="8C47.html#8d45">Control_Down_Walk</a> if there is nothing in front of him.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8ccc"></span>
+<div class="comments">
+<div class="paragraph">
+What happens next depends on the type of entity. The bomb can only be dropped in the tin of paint once it is lit.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Control_Down_UseEntity</td>
+<td class="address-2"><span id="8ccc"></span>8CCC</td>
+<td class="instruction">CP $22</td>
+<td class="comment-1" rowspan="2">Jump to <a href="913E.html">Walk_IntoGuard</a> if it is the guard (22).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8cce"></span>8CCE</td>
+<td class="instruction">JP Z,<a href="913E.html">Walk_IntoGuard</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8cd1"></span>8CD1</td>
+<td class="instruction">CP $14</td>
+<td class="comment-1" rowspan="2">Jump to <a href="8C47.html#8d27">Control_Down_Door</a> if it isn't an object that he can carry.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8cd3"></span>8CD3</td>
+<td class="instruction">JR NC,<a href="8C47.html#8d27">Control_Down_Door</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8cd5"></span>8CD5</td>
+<td class="instruction">CP $0A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="8C47.html#8d03">Control_Down_PickUp</a> if it isn't the tin of paint (0A).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8cd7"></span>8CD7</td>
+<td class="instruction">JR NZ,<a href="8C47.html#8d03">Control_Down_PickUp</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8cd9"></span>8CD9</td>
+<td class="instruction">BIT 4,(IX+$09)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="8C47.html#8d0a">Control_Down_PickUpObject</a> if his hands are empty.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8cdd"></span>8CDD</td>
+<td class="instruction">JR Z,<a href="8C47.html#8d0a">Control_Down_PickUpObject</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8cdf"></span>8CDF</td>
+<td class="instruction">LD A,($6D92)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="8C47.html#8c8b">Stop_Flunky</a> if he isn't carrying the bomb (09).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ce2"></span>8CE2</td>
+<td class="instruction">CP $09</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ce4"></span>8CE4</td>
+<td class="instruction">JP NZ,<a href="8C47.html#8c8b">Stop_Flunky</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ce7"></span>8CE7</td>
+<td class="instruction">LD ($8C45),IY</td>
+<td class="comment-1" rowspan="1">Keep the address of the tin at <a href="8C45.html">TemporaryStore</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ceb"></span>8CEB</td>
+<td class="instruction">LD IY,($6DC0)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="8C47.html#8c8b">Stop_Flunky</a> if the bomb isn't lit.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8cef"></span>8CEF</td>
+<td class="instruction">BIT 2,(IY+$09)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8cf3"></span>8CF3</td>
+<td class="instruction">JP Z,<a href="8C47.html#8c8b">Stop_Flunky</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8cf6"></span>8CF6</td>
+<td class="instruction">LD IY,($8C45)</td>
+<td class="comment-1" rowspan="1">Restore the address of the tin.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8cfa"></span>8CFA</td>
+<td class="instruction">CALL <a href="9006.html">LineUp_WithEntity</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9006.html">LineUp_WithEntity</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8cfd"></span>8CFD</td>
+<td class="instruction">LD HL,$8BAB</td>
+<td class="comment-1" rowspan="2">Switch to the script at <a href="8A37.html#8bab">8BAB</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8d00"></span>8D00</td>
+<td class="instruction">JP <a href="9CCE.html#9cd0">ScriptInstruction</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8d03"></span>
+<div class="comments">
+<div class="paragraph">
+Pick up an object.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Control_Down_PickUp</td>
+<td class="address-2"><span id="8d03"></span>8D03</td>
+<td class="instruction">BIT 4,(IX+$09)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="8C47.html#8c8b">Stop_Flunky</a> if Flunky is already carrying something.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8d07"></span>8D07</td>
+<td class="instruction">JP NZ,<a href="8C47.html#8c8b">Stop_Flunky</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8d0a"></span>
+<div class="comments">
+<div class="paragraph">
+Line Flunky up with the object, and then pick it up.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Control_Down_PickUpObject</td>
+<td class="address-2"><span id="8d0a"></span>8D0A</td>
+<td class="instruction">CALL <a href="9006.html">LineUp_WithEntity</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9006.html">LineUp_WithEntity</a>.</td>
+</tr>
+<tr>
+<td class="asm-label">Run_Script_Flunky_0</td>
+<td class="address-2"><span id="8d0d"></span>8D0D</td>
+<td class="instruction">LD ($6D65),IY</td>
+<td class="comment-1" rowspan="1">Write the address of the object to *<a href="6D65.html">EntitiesInUse</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8d11"></span>8D11</td>
+<td class="instruction">LD A,(IX+$06)</td>
+<td class="comment-1" rowspan="4">Jump to <a href="8C47.html#8d21">Control_Down_PickUpFromFloor</a> if the object is near the height of his feet.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8d14"></span>8D14</td>
+<td class="instruction">SUB (IY+$06)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8d17"></span>8D17</td>
+<td class="instruction">CP $02</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8d19"></span>8D19</td>
+<td class="instruction">JR C,<a href="8C47.html#8d21">Control_Down_PickUpFromFloor</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8d1b"></span>8D1B</td>
+<td class="instruction">LD HL,$8B73</td>
+<td class="comment-1" rowspan="2">Switch to the script at <a href="8A37.html#8b73">8B73</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8d1e"></span>8D1E</td>
+<td class="instruction">JP <a href="9CCE.html#9cd0">ScriptInstruction</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8d21"></span>
+<div class="comments">
+<div class="paragraph">
+The object is on the floor, so Flunky has to bend down for it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Control_Down_PickUpFromFloor</td>
+<td class="address-2"><span id="8d21"></span>8D21</td>
+<td class="instruction">LD HL,$8B65</td>
+<td class="comment-1" rowspan="2">Switch to the script at <a href="8A37.html#8b65">8B65</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8d24"></span>8D24</td>
+<td class="instruction">JP <a href="9CCE.html#9cd0">ScriptInstruction</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8d27"></span>
+<div class="comments">
+<div class="paragraph">
+Go through a door at the front of the room.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Control_Down_Door</td>
+<td class="address-2"><span id="8d27"></span>8D27</td>
+<td class="instruction">CP $80</td>
+<td class="comment-1" rowspan="2">Jump to <a href="8C47.html#8d5a">Control_Down_Opening</a> if it isn't a door (80).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8d29"></span>8D29</td>
+<td class="instruction">JR NZ,<a href="8C47.html#8d5a">Control_Down_Opening</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8d2b"></span>8D2B</td>
+<td class="instruction">CALL <a href="9006.html">LineUp_WithEntity</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9006.html">LineUp_WithEntity</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8d2e"></span>8D2E</td>
+<td class="instruction">CALL <a href="8F8A.html">Test_GuardedDoor</a></td>
+<td class="comment-1" rowspan="1">Call <a href="8F8A.html">Test_GuardedDoor</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8d31"></span>8D31</td>
+<td class="instruction">SET 0,(IX+$09)</td>
+<td class="comment-1" rowspan="1">Set the busy flag, which makes the script use the door.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8d35"></span>8D35</td>
+<td class="instruction">LD ($6D65),IY</td>
+<td class="comment-1" rowspan="1">Write the address of the door to *<a href="6D65.html">EntitiesInUse</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8d39"></span>8D39</td>
+<td class="instruction">BIT 6,(IY+$0A)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="8C47.html#8d4d">Walk_Closer</a> if the door is an open doorway.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8d3d"></span>8D3D</td>
+<td class="instruction">JR Z,<a href="8C47.html#8d4d">Walk_Closer</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8d3f"></span>8D3F</td>
+<td class="instruction">LD HL,$8AE9</td>
+<td class="comment-1" rowspan="2">Switch to the script at <a href="8A37.html#8ae9">8AE9</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8d42"></span>8D42</td>
+<td class="instruction">JP <a href="9CCE.html#9cd0">ScriptInstruction</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8d45"></span>
+<div class="comments">
+<div class="paragraph">
+Walk out of the screen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Control_Down_Walk</td>
+<td class="address-2"><span id="8d45"></span>8D45</td>
+<td class="instruction">LD A,(IX+$01)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="8C47.html#8c8b">Stop_Flunky</a> if Flunky is already at the front of the room.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8d48"></span>8D48</td>
+<td class="instruction">CP $01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8d4a"></span>8D4A</td>
+<td class="instruction">JP Z,<a href="8C47.html#8c8b">Stop_Flunky</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8d4d"></span>
+<div class="comments">
+<div class="paragraph">
+This is also used for the stairs and for open doorways.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Walk_Closer</td>
+<td class="address-2"><span id="8d4d"></span>8D4D</td>
+<td class="instruction">BIT 2,(IX+$0B)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="9CCE.html">AdvanceScriptInstruction</a> if he is already walking out of the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8d51"></span>8D51</td>
+<td class="instruction">JP NZ,<a href="9CCE.html">AdvanceScriptInstruction</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8d54"></span>8D54</td>
+<td class="instruction">LD HL,$8B0D</td>
+<td class="comment-1" rowspan="2">Switch to the script at <a href="8A37.html#8b0d">8B0D</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8d57"></span>8D57</td>
+<td class="instruction">JP <a href="9CCE.html#9cd0">ScriptInstruction</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8d5a"></span>
+<div class="comments">
+<div class="paragraph">
+Anything else is either a wide opening or a surface.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Control_Down_Opening</td>
+<td class="address-2"><span id="8d5a"></span>8D5A</td>
+<td class="instruction">CP $7F</td>
+<td class="comment-1" rowspan="2">Jump to <a href="8C47.html#8d69">Control_Down_Surface</a> if it isn't an opening (7F).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8d5c"></span>8D5C</td>
+<td class="instruction">JR NZ,<a href="8C47.html#8d69">Control_Down_Surface</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8d5e"></span>8D5E</td>
+<td class="instruction">CALL <a href="9006.html">LineUp_WithEntity</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9006.html">LineUp_WithEntity</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8d61"></span>8D61</td>
+<td class="instruction">CALL <a href="968A.html#96eb">Find_EntityInFront_Continue</a></td>
+<td class="comment-1" rowspan="1">Call <a href="968A.html#96eb">Find_EntityInFront_Continue</a> to look for something else in front of him.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8d64"></span>8D64</td>
+<td class="instruction">JP NC,<a href="8C47.html#8ccc">Control_Down_UseEntity</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="8C47.html#8ccc">Control_Down_UseEntity</a> if there is something.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8d67"></span>8D67</td>
+<td class="instruction">JR <a href="8C47.html#8d4d">Walk_Closer</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="8C47.html#8d4d">Walk_Closer</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8d69"></span>
+<div class="comments">
+<div class="paragraph">
+Use a surface, such as a table.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Control_Down_Surface</td>
+<td class="address-2"><span id="8d69"></span>8D69</td>
+<td class="instruction">BIT 6,(IY+$0A)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="8C47.html#8c8b">Stop_Flunky</a> if objects can't be put on it.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8d6d"></span>8D6D</td>
+<td class="instruction">JP Z,<a href="8C47.html#8c8b">Stop_Flunky</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8d70"></span>8D70</td>
+<td class="instruction">BIT 4,(IX+$09)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="8C47.html#8d96">Control_Down_PutOnSurface</a> if Flunky is carrying something.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8d74"></span>8D74</td>
+<td class="instruction">JR NZ,<a href="8C47.html#8d96">Control_Down_PutOnSurface</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8d76"></span>8D76</td>
+<td class="instruction">LD A,(IY+$09)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="8C47.html#8c8b">Stop_Flunky</a> if there is nothing on the surface.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8d79"></span>8D79</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8d7a"></span>8D7A</td>
+<td class="instruction">JP Z,<a href="8C47.html#8c8b">Stop_Flunky</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8d7d"></span>8D7D</td>
+<td class="instruction">LD ($8C45),IY</td>
+<td class="comment-1" rowspan="1">Keep the address of the surface at <a href="8C45.html">TemporaryStore</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8d81"></span>8D81</td>
+<td class="instruction">CALL <a href="9466.html">Find_EntityByType</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9466.html">Find_EntityByType</a> to find the object on it.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8d84"></span>8D84</td>
+<td class="instruction">CALL <a href="9006.html">LineUp_WithEntity</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9006.html">LineUp_WithEntity</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8d87"></span>8D87</td>
+<td class="instruction">PUSH IY</td>
+<td class="comment-1" rowspan="1">Stash the address of the object on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8d89"></span>8D89</td>
+<td class="instruction">LD IY,($8C45)</td>
+<td class="comment-1" rowspan="2">Show that the surface is now empty.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8d8d"></span>8D8D</td>
+<td class="instruction">LD (IY+$09),$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8d91"></span>8D91</td>
+<td class="instruction">POP IY</td>
+<td class="comment-1" rowspan="1">Restore the address of the object from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8d93"></span>8D93</td>
+<td class="instruction">JP <a href="8C47.html#8d0d">Run_Script_Flunky_0</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="8C47.html#8d0d">Run_Script_Flunky_0</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8d96"></span>
+<div class="comments">
+<div class="paragraph">
+Put the object that Flunky is carrying on the surface, as long as all of it fits.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Control_Down_PutOnSurface</td>
+<td class="address-2"><span id="8d96"></span>8D96</td>
+<td class="instruction">LD A,(IY+$09)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="8C47.html#8c8b">Stop_Flunky</a> if there is already something on the surface.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8d99"></span>8D99</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8d9a"></span>8D9A</td>
+<td class="instruction">JP NZ,<a href="8C47.html#8c8b">Stop_Flunky</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8d9d"></span>8D9D</td>
+<td class="instruction">PUSH IX</td>
+<td class="comment-1" rowspan="1">Stash the address of Flunky's state data on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8d9f"></span>8D9F</td>
+<td class="instruction">LD IX,($6DC0)</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the object being carried.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8da3"></span>8DA3</td>
+<td class="instruction">LD A,(IY+$07)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="8C47.html#8dd3">Control_Down_NoRoom</a> if the object overhangs the right-hand side of the surface.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8da6"></span>8DA6</td>
+<td class="instruction">CP (IX+$07)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8da9"></span>8DA9</td>
+<td class="instruction">JR C,<a href="8C47.html#8dd3">Control_Down_NoRoom</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8dab"></span>8DAB</td>
+<td class="instruction">LD A,(IX+$05)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="8C47.html#8dd3">Control_Down_NoRoom</a> if the object overhangs the left-hand side.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8dae"></span>8DAE</td>
+<td class="instruction">CP (IY+$05)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8db1"></span>8DB1</td>
+<td class="instruction">JR C,<a href="8C47.html#8dd3">Control_Down_NoRoom</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8db3"></span>8DB3</td>
+<td class="instruction">LD A,(IX+$08)</td>
+<td class="comment-1" rowspan="1">Find out which object it is.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8db6"></span>8DB6</td>
+<td class="instruction">POP IX</td>
+<td class="comment-1" rowspan="1">Restore the address of Flunky's state data from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8db8"></span>8DB8</td>
+<td class="instruction">LD (IY+$09),A</td>
+<td class="comment-1" rowspan="1">Record which object is on the surface.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8dbb"></span>8DBB</td>
+<td class="instruction">LD A,(IY+$04)</td>
+<td class="comment-1" rowspan="3">Write the height of the surface to *<a href="6D9D.html#6d9e">SurfaceHeight</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8dbe"></span>8DBE</td>
+<td class="instruction">DEC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8dbf"></span>8DBF</td>
+<td class="instruction">LD ($6D9E),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8dc2"></span>8DC2</td>
+<td class="instruction">CP (IX+$04)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="8C47.html#8dcd">Run_Script_Flunky_1</a> if the surface is no higher than the top of Flunky's head.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8dc5"></span>8DC5</td>
+<td class="instruction">JR NC,<a href="8C47.html#8dcd">Run_Script_Flunky_1</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8dc7"></span>8DC7</td>
+<td class="instruction">LD HL,$8BFB</td>
+<td class="comment-1" rowspan="2">Switch to the script at <a href="8A37.html#8bfb">8BFB</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8dca"></span>8DCA</td>
+<td class="instruction">JP <a href="9CCE.html#9cd0">ScriptInstruction</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8dcd"></span>
+<div class="comments">
+<div class="paragraph">
+This does the same thing as the code above.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Run_Script_Flunky_1</td>
+<td class="address-2"><span id="8dcd"></span>8DCD</td>
+<td class="instruction">LD HL,$8BFB</td>
+<td class="comment-1" rowspan="2">Switch to the script at <a href="8A37.html#8bfb">8BFB</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8dd0"></span>8DD0</td>
+<td class="instruction">JP <a href="9CCE.html#9cd0">ScriptInstruction</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8dd3"></span>
+<div class="comments">
+<div class="paragraph">
+The object would hang over the edge, so Flunky keeps hold of it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Control_Down_NoRoom</td>
+<td class="address-2"><span id="8dd3"></span>8DD3</td>
+<td class="instruction">POP IX</td>
+<td class="comment-1" rowspan="1">Restore the address of Flunky's state data from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8dd5"></span>8DD5</td>
+<td class="instruction">JP <a href="8C47.html#8c8b">Stop_Flunky</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="8C47.html#8c8b">Stop_Flunky</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8dd8"></span>
+<div class="comments">
+<div class="paragraph">
+"Up" is being pressed: go into the screen, or use what is behind.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Control_Up</td>
+<td class="address-2"><span id="8dd8"></span>8DD8</td>
+<td class="instruction">BIT 5,(IX+$09)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="8C47.html#8dee">Walk_Away</a> if Flunky is on the stairs.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ddc"></span>8DDC</td>
+<td class="instruction">JP NZ,<a href="8C47.html#8dee">Walk_Away</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ddf"></span>8DDF</td>
+<td class="instruction">CALL <a href="96F2.html#96f6">Find_EntityOneStepBehind</a></td>
+<td class="comment-1" rowspan="1">Call <a href="96F2.html#96f6">Find_EntityOneStepBehind</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8de2"></span>8DE2</td>
+<td class="instruction">JR NC,<a href="8C47.html#8dfe">Control_Up_UseEntity</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="8C47.html#8dfe">Control_Up_UseEntity</a> if there is something behind him.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8de4"></span>8DE4</td>
+<td class="instruction">LD A,($6D9F)</td>
+<td class="comment-1" rowspan="4">Jump to <a href="8C47.html#8c8b">Stop_Flunky</a> if he is already at the back of the room.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8de7"></span>8DE7</td>
+<td class="instruction">DEC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8de8"></span>8DE8</td>
+<td class="instruction">CP (IX+$01)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8deb"></span>8DEB</td>
+<td class="instruction">JP Z,<a href="8C47.html#8c8b">Stop_Flunky</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8dee"></span>
+<div class="comments">
+<div class="paragraph">
+This is also used for the stairs and for openings.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Walk_Away</td>
+<td class="address-2"><span id="8dee"></span>8DEE</td>
+<td class="instruction">CALL <a href="8F78.html">Turn_FlunkyAway</a></td>
+<td class="comment-1" rowspan="1">Call <a href="8F78.html">Turn_FlunkyAway</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8df1"></span>8DF1</td>
+<td class="instruction">BIT 3,(IX+$0B)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="9CCE.html">AdvanceScriptInstruction</a> if he is already walking into the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8df5"></span>8DF5</td>
+<td class="instruction">JP NZ,<a href="9CCE.html">AdvanceScriptInstruction</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8df8"></span>8DF8</td>
+<td class="instruction">LD HL,$8ACD</td>
+<td class="comment-1" rowspan="2">Switch to the script at <a href="8A37.html#8acd">8ACD</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8dfb"></span>8DFB</td>
+<td class="instruction">JP <a href="9CCE.html#9cd0">ScriptInstruction</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8dfe"></span>
+<div class="comments">
+<div class="paragraph">
+What happens next depends on the type of entity.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Control_Up_UseEntity</td>
+<td class="address-2"><span id="8dfe"></span>8DFE</td>
+<td class="instruction">CP $22</td>
+<td class="comment-1" rowspan="2">Jump to <a href="913E.html">Walk_IntoGuard</a> if it is the guard (22).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e00"></span>8E00</td>
+<td class="instruction">JP Z,<a href="913E.html">Walk_IntoGuard</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e03"></span>8E03</td>
+<td class="instruction">CP $29</td>
+<td class="comment-1" rowspan="2">Jump to <a href="8C47.html#8e0c">Control_Up_Bomb</a> if it isn't a staircase (29).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e05"></span>8E05</td>
+<td class="instruction">JR NZ,<a href="8C47.html#8e0c">Control_Up_Bomb</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e07"></span>8E07</td>
+<td class="instruction">CALL <a href="9006.html">LineUp_WithEntity</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9006.html">LineUp_WithEntity</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e0a"></span>8E0A</td>
+<td class="instruction">JR <a href="8C47.html#8dee">Walk_Away</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="8C47.html#8dee">Walk_Away</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8e0c"></span>
+<div class="comments">
+<div class="paragraph">
+A bomb can be lit if it has dried out by the fire.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Control_Up_Bomb</td>
+<td class="address-2"><span id="8e0c"></span>8E0C</td>
+<td class="instruction">CP $09</td>
+<td class="comment-1" rowspan="2">Jump to <a href="8C47.html#8e24">Control_Up_PickUp</a> if it isn't the bomb (09).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e0e"></span>8E0E</td>
+<td class="instruction">JR NZ,<a href="8C47.html#8e24">Control_Up_PickUp</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e10"></span>8E10</td>
+<td class="instruction">BIT 3,(IY+$09)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="8C47.html#8e28">Control_Up_PickUpObject</a> if the bomb is still wet.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e14"></span>8E14</td>
+<td class="instruction">JR Z,<a href="8C47.html#8e28">Control_Up_PickUpObject</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e16"></span>8E16</td>
+<td class="instruction">BIT 2,(IY+$09)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="8C47.html#8e28">Control_Up_PickUpObject</a> if the bomb is already lit.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e1a"></span>8E1A</td>
+<td class="instruction">JR NZ,<a href="8C47.html#8e28">Control_Up_PickUpObject</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e1c"></span>8E1C</td>
+<td class="instruction">CALL <a href="8F62.html">Test_Matches</a></td>
+<td class="comment-1" rowspan="1">Call <a href="8F62.html">Test_Matches</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e1f"></span>8E1F</td>
+<td class="instruction">JP C,<a href="8C47.html#8f52">Control_Up_LightEntity</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="8C47.html#8f52">Control_Up_LightEntity</a> if Flunky can light it.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e22"></span>8E22</td>
+<td class="instruction">JR <a href="8C47.html#8e28">Control_Up_PickUpObject</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="8C47.html#8e28">Control_Up_PickUpObject</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8e24"></span>
+<div class="comments">
+<div class="paragraph">
+Pick up any object that is behind him.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Control_Up_PickUp</td>
+<td class="address-2"><span id="8e24"></span>8E24</td>
+<td class="instruction">CP $14</td>
+<td class="comment-1" rowspan="2">Jump to <a href="8C47.html#8e59">Control_Up_Door</a> if it isn't an object that he can carry.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e26"></span>8E26</td>
+<td class="instruction">JR NC,<a href="8C47.html#8e59">Control_Up_Door</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8e28"></span>
+<div class="comments">
+<div class="paragraph">
+Flunky needs an empty pair of hands.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Control_Up_PickUpObject</td>
+<td class="address-2"><span id="8e28"></span>8E28</td>
+<td class="instruction">BIT 4,(IX+$09)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="8C47.html#8c8b">Stop_Flunky</a> if Flunky is already carrying something.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e2c"></span>8E2C</td>
+<td class="instruction">JP NZ,<a href="8C47.html#8c8b">Stop_Flunky</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e2f"></span>8E2F</td>
+<td class="instruction">CALL <a href="9006.html">LineUp_WithEntity</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9006.html">LineUp_WithEntity</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e32"></span>8E32</td>
+<td class="instruction">CALL <a href="8F78.html">Turn_FlunkyAway</a></td>
+<td class="comment-1" rowspan="1">Call <a href="8F78.html">Turn_FlunkyAway</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8e35"></span>
+<div class="comments">
+<div class="paragraph">
+The script depends on how high up the object is.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Control_Up_TakeObject</td>
+<td class="address-2"><span id="8e35"></span>8E35</td>
+<td class="instruction">LD ($6D65),IY</td>
+<td class="comment-1" rowspan="1">Write the address of the object to *<a href="6D65.html">EntitiesInUse</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e39"></span>8E39</td>
+<td class="instruction">LD A,(IX+$06)</td>
+<td class="comment-1" rowspan="2">Find how far the object is above Flunky's feet.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e3c"></span>8E3C</td>
+<td class="instruction">SUB (IY+$06)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e3f"></span>8E3F</td>
+<td class="instruction">CP $02</td>
+<td class="comment-1" rowspan="2">Jump to <a href="8C47.html#8e53">Control_Up_PickUpFromFloor</a> if it is on the floor.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e41"></span>8E41</td>
+<td class="instruction">JR C,<a href="8C47.html#8e53">Control_Up_PickUpFromFloor</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e43"></span>8E43</td>
+<td class="instruction">CP $07</td>
+<td class="comment-1" rowspan="2">Jump to <a href="8C47.html#8e4d">Control_Up_PickUpFromSurface</a> if it is at table height.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e45"></span>8E45</td>
+<td class="instruction">JR C,<a href="8C47.html#8e4d">Control_Up_PickUpFromSurface</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e47"></span>8E47</td>
+<td class="instruction">LD HL,$8B8D</td>
+<td class="comment-1" rowspan="2">Switch to the script at <a href="8A37.html#8b8d">8B8D</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e4a"></span>8E4A</td>
+<td class="instruction">JP <a href="9CCE.html#9cd0">ScriptInstruction</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8e4d"></span>
+<div class="comments">
+<div class="paragraph">
+The object is at table height.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Control_Up_PickUpFromSurface</td>
+<td class="address-2"><span id="8e4d"></span>8E4D</td>
+<td class="instruction">LD HL,$8B9B</td>
+<td class="comment-1" rowspan="2">Switch to the script at <a href="8A37.html#8b9b">8B9B</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e50"></span>8E50</td>
+<td class="instruction">JP <a href="9CCE.html#9cd0">ScriptInstruction</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8e53"></span>
+<div class="comments">
+<div class="paragraph">
+The object is on the floor.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Control_Up_PickUpFromFloor</td>
+<td class="address-2"><span id="8e53"></span>8E53</td>
+<td class="instruction">LD HL,$8B81</td>
+<td class="comment-1" rowspan="2">Switch to the script at <a href="8A37.html#8b81">8B81</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e56"></span>8E56</td>
+<td class="instruction">JP <a href="9CCE.html#9cd0">ScriptInstruction</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8e59"></span>
+<div class="comments">
+<div class="paragraph">
+Go through a door at the back of the room.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Control_Up_Door</td>
+<td class="address-2"><span id="8e59"></span>8E59</td>
+<td class="instruction">CP $81</td>
+<td class="comment-1" rowspan="2">Jump to <a href="8C47.html#8e81">Control_Up_Opening</a> if it isn't a door (81).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e5b"></span>8E5B</td>
+<td class="instruction">JP NZ,<a href="8C47.html#8e81">Control_Up_Opening</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e5e"></span>8E5E</td>
+<td class="instruction">CALL <a href="9006.html">LineUp_WithEntity</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9006.html">LineUp_WithEntity</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e61"></span>8E61</td>
+<td class="instruction">CALL <a href="8F78.html">Turn_FlunkyAway</a></td>
+<td class="comment-1" rowspan="1">Call <a href="8F78.html">Turn_FlunkyAway</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e64"></span>8E64</td>
+<td class="instruction">CALL <a href="8F8A.html">Test_GuardedDoor</a></td>
+<td class="comment-1" rowspan="1">Call <a href="8F8A.html">Test_GuardedDoor</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e67"></span>8E67</td>
+<td class="instruction">SET 0,(IX+$09)</td>
+<td class="comment-1" rowspan="1">Set the busy flag, which makes the script use the door.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e6b"></span>8E6B</td>
+<td class="instruction">LD ($6D65),IY</td>
+<td class="comment-1" rowspan="1">Write the address of the door to *<a href="6D65.html">EntitiesInUse</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e6f"></span>8E6F</td>
+<td class="instruction">BIT 6,(IY+$0A)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="8C47.html#8e7b">Control_Up_OpenDoor</a> if the door has to be opened first.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e73"></span>8E73</td>
+<td class="instruction">JR NZ,<a href="8C47.html#8e7b">Control_Up_OpenDoor</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e75"></span>8E75</td>
+<td class="instruction">LD HL,$8ACD</td>
+<td class="comment-1" rowspan="2">Switch to the script at <a href="8A37.html#8acd">8ACD</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e78"></span>8E78</td>
+<td class="instruction">JP <a href="9CCE.html#9cd0">ScriptInstruction</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8e7b"></span>
+<div class="comments">
+<div class="paragraph">
+The door is closed, so Flunky opens it before he walks through.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Control_Up_OpenDoor</td>
+<td class="address-2"><span id="8e7b"></span>8E7B</td>
+<td class="instruction">LD HL,$8AAB</td>
+<td class="comment-1" rowspan="2">Switch to the script at <a href="8A37.html#8aab">8AAB</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e7e"></span>8E7E</td>
+<td class="instruction">JP <a href="9CCE.html#9cd0">ScriptInstruction</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8e81"></span>
+<div class="comments">
+<div class="paragraph">
+Walk through an opening.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Control_Up_Opening</td>
+<td class="address-2"><span id="8e81"></span>8E81</td>
+<td class="instruction">CP $7F</td>
+<td class="comment-1" rowspan="2">Jump to <a href="8C47.html#8e91">Control_Up_Lever</a> if it isn't an opening (7F).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e83"></span>8E83</td>
+<td class="instruction">JR NZ,<a href="8C47.html#8e91">Control_Up_Lever</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e85"></span>8E85</td>
+<td class="instruction">CALL <a href="9006.html">LineUp_WithEntity</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9006.html">LineUp_WithEntity</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e88"></span>8E88</td>
+<td class="instruction">CALL <a href="96F2.html#9751">Find_EntityBehind_Continue</a></td>
+<td class="comment-1" rowspan="1">Call <a href="96F2.html#9751">Find_EntityBehind_Continue</a> to look for something else behind him.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e8b"></span>8E8B</td>
+<td class="instruction">JP NC,<a href="8C47.html#8dfe">Control_Up_UseEntity</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="8C47.html#8dfe">Control_Up_UseEntity</a> if there is something.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e8e"></span>8E8E</td>
+<td class="instruction">JP <a href="8C47.html#8dee">Walk_Away</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="8C47.html#8dee">Walk_Away</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8e91"></span>
+<div class="comments">
+<div class="paragraph">
+Pull a lever, or the skeleton.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Control_Up_Lever</td>
+<td class="address-2"><span id="8e91"></span>8E91</td>
+<td class="instruction">CP $28</td>
+<td class="comment-1" rowspan="2">Jump to <a href="8C47.html#8ed3">Control_Up_Surface</a> if it isn't a lever (28).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e93"></span>8E93</td>
+<td class="instruction">JP NZ,<a href="8C47.html#8ed3">Control_Up_Surface</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e96"></span>8E96</td>
+<td class="instruction">BIT 4,(IX+$09)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="8C47.html#8c8b">Stop_Flunky</a> if Flunky is carrying something.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e9a"></span>8E9A</td>
+<td class="instruction">JP NZ,<a href="8C47.html#8c8b">Stop_Flunky</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8e9d"></span>8E9D</td>
+<td class="instruction">CALL <a href="9006.html">LineUp_WithEntity</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9006.html">LineUp_WithEntity</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ea0"></span>8EA0</td>
+<td class="instruction">CALL <a href="8F78.html">Turn_FlunkyAway</a></td>
+<td class="comment-1" rowspan="1">Call <a href="8F78.html">Turn_FlunkyAway</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ea3"></span>8EA3</td>
+<td class="instruction">LD ($6D65),IY</td>
+<td class="comment-1" rowspan="1">Write the address of the lever to *<a href="6D65.html">EntitiesInUse</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ea7"></span>8EA7</td>
+<td class="instruction">LD A,($6D8A)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="8C47.html#8ebb">Control_Up_MenuLever</a> if he isn't in the room with the skeleton.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8eaa"></span>8EAA</td>
+<td class="instruction">CP $0B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8eac"></span>8EAC</td>
+<td class="instruction">JR NZ,<a href="8C47.html#8ebb">Control_Up_MenuLever</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8eae"></span>8EAE</td>
+<td class="instruction">LD A,($6D9C)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="8C47.html#8c8b">Stop_Flunky</a> if the portcullis is dropping after being fully raised.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8eb1"></span>8EB1</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8eb2"></span>8EB2</td>
+<td class="instruction">JP NZ,<a href="8C47.html#8c8b">Stop_Flunky</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8eb5"></span>8EB5</td>
+<td class="instruction">LD HL,$8B51</td>
+<td class="comment-1" rowspan="2">Switch to the script at <a href="8A37.html#8b51">8B51</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8eb8"></span>8EB8</td>
+<td class="instruction">JP <a href="9CCE.html#9cd0">ScriptInstruction</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8ebb"></span>
+<div class="comments">
+<div class="paragraph">
+The lever in the menu room moves on to the next option.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Control_Up_MenuLever</td>
+<td class="address-2"><span id="8ebb"></span>8EBB</td>
+<td class="instruction">CP $05</td>
+<td class="comment-1" rowspan="2">Jump to <a href="8C47.html#8ec5">Control_Up_PortcullisLever</a> if he isn't in the menu room.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ebd"></span>8EBD</td>
+<td class="instruction">JR NZ,<a href="8C47.html#8ec5">Control_Up_PortcullisLever</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ebf"></span>8EBF</td>
+<td class="instruction">LD HL,$8B25</td>
+<td class="comment-1" rowspan="2">Switch to the script at <a href="8A37.html#8b25">8B25</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ec2"></span>8EC2</td>
+<td class="instruction">JP <a href="9CCE.html#9cd0">ScriptInstruction</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8ec5"></span>
+<div class="comments">
+<div class="paragraph">
+Any other lever raises the portcullis.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Control_Up_PortcullisLever</td>
+<td class="address-2"><span id="8ec5"></span>8EC5</td>
+<td class="instruction">LD A,($6DA8)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="8C47.html#8c8b">Stop_Flunky</a> if the lever has raised the portcullis as far as it can.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ec8"></span>8EC8</td>
+<td class="instruction">CP $0A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8eca"></span>8ECA</td>
+<td class="instruction">JP NC,<a href="8C47.html#8c8b">Stop_Flunky</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ecd"></span>8ECD</td>
+<td class="instruction">LD HL,$8B39</td>
+<td class="comment-1" rowspan="2">Switch to the script at <a href="8A37.html#8b39">8B39</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ed0"></span>8ED0</td>
+<td class="instruction">JP <a href="9CCE.html#9cd0">ScriptInstruction</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8ed3"></span>
+<div class="comments">
+<div class="paragraph">
+Use a surface, such as a table.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Control_Up_Surface</td>
+<td class="address-2"><span id="8ed3"></span>8ED3</td>
+<td class="instruction">BIT 6,(IY+$0A)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="8C47.html#8f47">Control_Up_Fire</a> if objects can't be put on it.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ed7"></span>8ED7</td>
+<td class="instruction">JR Z,<a href="8C47.html#8f47">Control_Up_Fire</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ed9"></span>8ED9</td>
+<td class="instruction">CALL <a href="8F78.html">Turn_FlunkyAway</a></td>
+<td class="comment-1" rowspan="1">Call <a href="8F78.html">Turn_FlunkyAway</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8edc"></span>8EDC</td>
+<td class="instruction">BIT 4,(IX+$09)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="8C47.html#8f05">Control_Up_PutOnSurface</a> if Flunky is carrying something.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ee0"></span>8EE0</td>
+<td class="instruction">JR NZ,<a href="8C47.html#8f05">Control_Up_PutOnSurface</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ee2"></span>8EE2</td>
+<td class="instruction">LD A,(IY+$09)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="8C47.html#8c8b">Stop_Flunky</a> if there is nothing on the surface.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ee5"></span>8EE5</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ee6"></span>8EE6</td>
+<td class="instruction">JP Z,<a href="8C47.html#8c8b">Stop_Flunky</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ee9"></span>8EE9</td>
+<td class="instruction">LD ($8C45),IY</td>
+<td class="comment-1" rowspan="1">Keep the address of the surface at <a href="8C45.html">TemporaryStore</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8eed"></span>8EED</td>
+<td class="instruction">CALL <a href="9466.html">Find_EntityByType</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9466.html">Find_EntityByType</a> to find the object on it.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ef0"></span>8EF0</td>
+<td class="instruction">CALL <a href="9006.html">LineUp_WithEntity</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9006.html">LineUp_WithEntity</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ef3"></span>8EF3</td>
+<td class="instruction">CALL <a href="8F78.html">Turn_FlunkyAway</a></td>
+<td class="comment-1" rowspan="1">Call <a href="8F78.html">Turn_FlunkyAway</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ef6"></span>8EF6</td>
+<td class="instruction">PUSH IY</td>
+<td class="comment-1" rowspan="1">Stash the address of the object on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8ef8"></span>8EF8</td>
+<td class="instruction">LD IY,($8C45)</td>
+<td class="comment-1" rowspan="2">Show that the surface is now empty.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8efc"></span>8EFC</td>
+<td class="instruction">LD (IY+$09),$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f00"></span>8F00</td>
+<td class="instruction">POP IY</td>
+<td class="comment-1" rowspan="1">Restore the address of the object from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f02"></span>8F02</td>
+<td class="instruction">JP <a href="8C47.html#8e35">Control_Up_TakeObject</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="8C47.html#8e35">Control_Up_TakeObject</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8f05"></span>
+<div class="comments">
+<div class="paragraph">
+Put the object that Flunky is carrying on the surface, as long as all of it fits.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Control_Up_PutOnSurface</td>
+<td class="address-2"><span id="8f05"></span>8F05</td>
+<td class="instruction">LD A,(IY+$09)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="8C47.html#8c8b">Stop_Flunky</a> if there is already something on the surface.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f08"></span>8F08</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f09"></span>8F09</td>
+<td class="instruction">JP NZ,<a href="8C47.html#8c8b">Stop_Flunky</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f0c"></span>8F0C</td>
+<td class="instruction">PUSH IX</td>
+<td class="comment-1" rowspan="1">Stash the address of Flunky's state data on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f0e"></span>8F0E</td>
+<td class="instruction">LD IX,($6DC0)</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the object being carried.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f12"></span>8F12</td>
+<td class="instruction">LD A,(IY+$07)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="8C47.html#8f42">Control_Up_NoRoom</a> if the object overhangs the right-hand side of the surface.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f15"></span>8F15</td>
+<td class="instruction">CP (IX+$07)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f18"></span>8F18</td>
+<td class="instruction">JR C,<a href="8C47.html#8f42">Control_Up_NoRoom</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f1a"></span>8F1A</td>
+<td class="instruction">LD A,(IX+$05)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="8C47.html#8f42">Control_Up_NoRoom</a> if the object overhangs the left-hand side.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f1d"></span>8F1D</td>
+<td class="instruction">CP (IY+$05)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f20"></span>8F20</td>
+<td class="instruction">JR C,<a href="8C47.html#8f42">Control_Up_NoRoom</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f22"></span>8F22</td>
+<td class="instruction">LD A,(IX+$08)</td>
+<td class="comment-1" rowspan="1">Find out which object it is.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f25"></span>8F25</td>
+<td class="instruction">POP IX</td>
+<td class="comment-1" rowspan="1">Restore the address of Flunky's state data from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f27"></span>8F27</td>
+<td class="instruction">LD (IY+$09),A</td>
+<td class="comment-1" rowspan="1">Record which object is on the surface.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f2a"></span>8F2A</td>
+<td class="instruction">LD A,(IY+$04)</td>
+<td class="comment-1" rowspan="3">Write the height of the surface to *<a href="6D9D.html#6d9e">SurfaceHeight</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f2d"></span>8F2D</td>
+<td class="instruction">DEC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f2e"></span>8F2E</td>
+<td class="instruction">LD ($6D9E),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f31"></span>8F31</td>
+<td class="instruction">CP (IX+$04)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="8C47.html#8f3c">Control_Up_PutOnLowSurface</a> if the surface is no higher than the top of Flunky's head.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f34"></span>8F34</td>
+<td class="instruction">JR NC,<a href="8C47.html#8f3c">Control_Up_PutOnLowSurface</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f36"></span>8F36</td>
+<td class="instruction">LD HL,$8BDD</td>
+<td class="comment-1" rowspan="2">Switch to the script at <a href="8A37.html#8bdd">8BDD</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f39"></span>8F39</td>
+<td class="instruction">JP <a href="9CCE.html#9cd0">ScriptInstruction</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8f3c"></span>
+<div class="comments">
+<div class="paragraph">
+The surface isn't above Flunky's head, so he reaches for it differently.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Control_Up_PutOnLowSurface</td>
+<td class="address-2"><span id="8f3c"></span>8F3C</td>
+<td class="instruction">LD HL,$8BEB</td>
+<td class="comment-1" rowspan="2">Switch to the script at <a href="8A37.html#8beb">8BEB</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f3f"></span>8F3F</td>
+<td class="instruction">JP <a href="9CCE.html#9cd0">ScriptInstruction</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8f42"></span>
+<div class="comments">
+<div class="paragraph">
+The object would hang over the edge, so Flunky keeps hold of it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Control_Up_NoRoom</td>
+<td class="address-2"><span id="8f42"></span>8F42</td>
+<td class="instruction">POP IX</td>
+<td class="comment-1" rowspan="1">Restore the address of Flunky's state data from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f44"></span>8F44</td>
+<td class="instruction">JP <a href="8C47.html#8c8b">Stop_Flunky</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="8C47.html#8c8b">Stop_Flunky</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8f47"></span>
+<div class="comments">
+<div class="paragraph">
+Light a fire.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Control_Up_Fire</td>
+<td class="address-2"><span id="8f47"></span>8F47</td>
+<td class="instruction">CP $2A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="8C47.html#8c8b">Stop_Flunky</a> if it isn't an unlit fire (2A).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f49"></span>8F49</td>
+<td class="instruction">JP NZ,<a href="8C47.html#8c8b">Stop_Flunky</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f4c"></span>8F4C</td>
+<td class="instruction">CALL <a href="8F62.html">Test_Matches</a></td>
+<td class="comment-1" rowspan="1">Call <a href="8F62.html">Test_Matches</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f4f"></span>8F4F</td>
+<td class="instruction">JP NC,<a href="8C47.html#8c8b">Stop_Flunky</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="8C47.html#8c8b">Stop_Flunky</a> if Flunky can't light it.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8f52"></span>
+<div class="comments">
+<div class="paragraph">
+Both fires and the bomb are lit in the same way.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Control_Up_LightEntity</td>
+<td class="address-2"><span id="8f52"></span>8F52</td>
+<td class="instruction">CALL <a href="9006.html">LineUp_WithEntity</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9006.html">LineUp_WithEntity</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f55"></span>8F55</td>
+<td class="instruction">CALL <a href="8F78.html">Turn_FlunkyAway</a></td>
+<td class="comment-1" rowspan="1">Call <a href="8F78.html">Turn_FlunkyAway</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f58"></span>8F58</td>
+<td class="instruction">LD ($6D65),IY</td>
+<td class="comment-1" rowspan="1">Write the address of the fire or the bomb to *<a href="6D65.html">EntitiesInUse</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f5c"></span>8F5C</td>
+<td class="instruction">LD HL,$8C19</td>
+<td class="comment-1" rowspan="2">Switch to the script at <a href="8A37.html#8c19">8C19</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8f5f"></span>8F5F</td>
+<td class="instruction">JP <a href="9CCE.html#9cd0">ScriptInstruction</a></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="8C45.html">8C45</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#8c47">Map</a></td>
+<td class="next">
+Next: <a href="8F62.html">8F62</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../dec/asm/35911.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

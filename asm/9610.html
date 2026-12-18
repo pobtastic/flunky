@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Routine at 9610</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Routine at 9610. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Routine at 9610" />
+<meta property="og:description" content="Flunky: Routine at 9610. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/9610.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/9610.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Routine at 9610",
+"name": "Flunky: Routine at 9610",
+"description": "Flunky: Routine at 9610. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/9610.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 9610"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/9610.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="9597.html">9597</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#9610">Map</a></td>
+<td class="next">
+Next: <a href="968A.html">968A</a>
+</td>
+</tr>
+</table>
+<div class="description">9610: Find Obstacle On Left</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="903A.html">Walk_Left</a>, <a href="A880.html">Walk_GuardLeft</a>, <a href="B660.html">Script_FlyHelicopterUpLeft</a> and <a href="B694.html">Script_FlyHelicopterDownLeft</a>.
+</div>
+<div class="paragraph">
+Looks for an entity that stops the one at <span class="register">IX</span> from moving to the left.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">IX</td>
+<td class="register-desc">Address of the state data for the entity that is moving</td>
+</tr>
+</table>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">F</td>
+<td class="register-desc">Carry flag set if there is nothing in the way</td>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">Type of the obstacle</td>
+</tr>
+<tr>
+<td class="register">IY</td>
+<td class="register-desc">Address of the state data for the obstacle</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Find_ObstacleOnLeft</td>
+<td class="address-2"><span id="9610"></span>9610</td>
+<td class="instruction">LD DE,$000C</td>
+<td class="comment-1" rowspan="1">Each entity uses 000C bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9613"></span>9613</td>
+<td class="instruction">LD IY,($6D71)</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IY</span> at the first complex entity.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9617"></span>
+<div class="comments">
+<div class="paragraph">
+Check every complex entity in turn.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Find_ObstacleOnLeft_Loop</td>
+<td class="address-2"><span id="9617"></span>9617</td>
+<td class="instruction">LD A,(IY+$00)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="9610.html#9620">Find_ObstacleOnLeft_Test</a> if there are more entities to check.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="961a"></span>961A</td>
+<td class="instruction">CP $FF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="961c"></span>961C</td>
+<td class="instruction">JR NZ,<a href="9610.html#9620">Find_ObstacleOnLeft_Test</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="961e"></span>961E</td>
+<td class="instruction">SCF</td>
+<td class="comment-1" rowspan="1">Set the carry flag to show that nothing was found.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="961f"></span>961F</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9620"></span>
+<div class="comments">
+<div class="paragraph">
+Rule out any entity that can't be in the way.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Find_ObstacleOnLeft_Test</td>
+<td class="address-2"><span id="9620"></span>9620</td>
+<td class="instruction">LD A,(IX+$00)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="9610.html#9686">Find_ObstacleOnLeft_Next</a> if it is in a different room.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9623"></span>9623</td>
+<td class="instruction">CP (IY+$00)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9626"></span>9626</td>
+<td class="instruction">JR NZ,<a href="9610.html#9686">Find_ObstacleOnLeft_Next</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9628"></span>9628</td>
+<td class="instruction">LD A,(IX+$05)</td>
+<td class="comment-1" rowspan="4">Jump to <a href="9610.html#9686">Find_ObstacleOnLeft_Next</a> if its right edge isn't right next to the moving entity.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="962b"></span>962B</td>
+<td class="instruction">DEC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="962c"></span>962C</td>
+<td class="instruction">CP (IY+$07)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="962f"></span>962F</td>
+<td class="instruction">JR NZ,<a href="9610.html#9686">Find_ObstacleOnLeft_Next</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9631"></span>9631</td>
+<td class="instruction">LD A,(IY+$0A)</td>
+<td class="comment-1" rowspan="1">Load <span class="register">A</span> with the second set of flags.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9634"></span>9634</td>
+<td class="instruction">AND %00011000</td>
+<td class="comment-1" rowspan="1">Keep only bits 3-4.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9636"></span>9636</td>
+<td class="instruction">JP NZ,<a href="9610.html#9686">Find_ObstacleOnLeft_Next</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="9610.html#9686">Find_ObstacleOnLeft_Next</a> if it is being carried, or is on a surface.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9639"></span>9639</td>
+<td class="instruction">LD A,(IY+$0B)</td>
+<td class="comment-1" rowspan="1">Load <span class="register">A</span> with the contact flags.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="963c"></span>963C</td>
+<td class="instruction">AND %00010000</td>
+<td class="comment-1" rowspan="1">Keep only bit 4.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="963e"></span>963E</td>
+<td class="instruction">JP Z,<a href="9610.html#9686">Find_ObstacleOnLeft_Next</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="9610.html#9686">Find_ObstacleOnLeft_Next</a> if it can't be touched from this side.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9641"></span>9641</td>
+<td class="instruction">LD A,(IY+$08)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="9610.html#9686">Find_ObstacleOnLeft_Next</a> if it is the moving entity itself.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9644"></span>9644</td>
+<td class="instruction">CP (IX+$08)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9647"></span>9647</td>
+<td class="instruction">JP Z,<a href="9610.html#9686">Find_ObstacleOnLeft_Next</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="964a"></span>964A</td>
+<td class="instruction">CP $32</td>
+<td class="comment-1" rowspan="2">Jump to <a href="9610.html#9665">Find_ObstacleOnLeft_Depth</a> if it isn't part of the scenery (32).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="964c"></span>964C</td>
+<td class="instruction">JR NZ,<a href="9610.html#9665">Find_ObstacleOnLeft_Depth</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="964e"></span>
+<div class="comments">
+<div class="paragraph">
+Scenery covers a range of depths.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="964e"></span>964E</td>
+<td class="instruction">LD A,(IY+$09)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="9610.html#965b">Find_ObstacleOnLeft_NoMaximum</a> if it has no maximum depth.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9651"></span>9651</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9652"></span>9652</td>
+<td class="instruction">JR Z,<a href="9610.html#965b">Find_ObstacleOnLeft_NoMaximum</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9654"></span>9654</td>
+<td class="instruction">CP (IX+$01)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="9610.html#9686">Find_ObstacleOnLeft_Next</a> if the moving entity is further back than that.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9657"></span>9657</td>
+<td class="instruction">JR C,<a href="9610.html#9686">Find_ObstacleOnLeft_Next</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9659"></span>9659</td>
+<td class="instruction">JR <a href="9610.html#966d">Find_ObstacleOnLeft_Height</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="9610.html#966d">Find_ObstacleOnLeft_Height</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="965b"></span>
+<div class="comments">
+<div class="paragraph">
+Scenery with no maximum depth blocks anything that is level with it or further back.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Find_ObstacleOnLeft_NoMaximum</td>
+<td class="address-2"><span id="965b"></span>965B</td>
+<td class="instruction">LD A,(IX+$01)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="9610.html#9686">Find_ObstacleOnLeft_Next</a> if the moving entity is closer than the scenery.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="965e"></span>965E</td>
+<td class="instruction">CP (IY+$01)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9661"></span>9661</td>
+<td class="instruction">JR C,<a href="9610.html#9686">Find_ObstacleOnLeft_Next</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9663"></span>9663</td>
+<td class="instruction">JR <a href="9610.html#966d">Find_ObstacleOnLeft_Height</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="9610.html#966d">Find_ObstacleOnLeft_Height</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9665"></span>
+<div class="comments">
+<div class="paragraph">
+Any other entity has to be at exactly the same depth.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Find_ObstacleOnLeft_Depth</td>
+<td class="address-2"><span id="9665"></span>9665</td>
+<td class="instruction">LD A,(IY+$01)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="9610.html#9686">Find_ObstacleOnLeft_Next</a> if the two depths are different.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9668"></span>9668</td>
+<td class="instruction">CP (IX+$01)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="966b"></span>966B</td>
+<td class="instruction">JR NZ,<a href="9610.html#9686">Find_ObstacleOnLeft_Next</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="966d"></span>
+<div class="comments">
+<div class="paragraph">
+The depths match, so see whether the heights overlap.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Find_ObstacleOnLeft_Height</td>
+<td class="address-2"><span id="966d"></span>966D</td>
+<td class="instruction">LD A,(IX+$06)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="9610.html#9686">Find_ObstacleOnLeft_Next</a> if it is completely below the moving entity.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9670"></span>9670</td>
+<td class="instruction">CP (IY+$04)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9673"></span>9673</td>
+<td class="instruction">JR C,<a href="9610.html#9686">Find_ObstacleOnLeft_Next</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9675"></span>9675</td>
+<td class="instruction">LD A,(IY+$06)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="9610.html#9686">Find_ObstacleOnLeft_Next</a> if it is completely above the moving entity.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9678"></span>9678</td>
+<td class="instruction">CP (IX+$04)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="967b"></span>967B</td>
+<td class="instruction">JR C,<a href="9610.html#9686">Find_ObstacleOnLeft_Next</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="967d"></span>967D</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1">Reset the carry flag to show that something was found.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="967e"></span>967E</td>
+<td class="instruction">LD ($6DBE),IY</td>
+<td class="comment-1" rowspan="1">Write the address of the obstacle to *<a href="6DB0.html#6dbe">EntityTouched</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9682"></span>9682</td>
+<td class="instruction">LD A,(IY+$08)</td>
+<td class="comment-1" rowspan="1">Return with its type in <span class="register">A</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9685"></span>9685</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="asm-label">Find_ObstacleOnLeft_Next</td>
+<td class="address-2"><span id="9686"></span>9686</td>
+<td class="instruction">ADD IY,DE</td>
+<td class="comment-1" rowspan="1">Move on to the next entity.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9688"></span>9688</td>
+<td class="instruction">JR <a href="9610.html#9617">Find_ObstacleOnLeft_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="9610.html#9617">Find_ObstacleOnLeft_Loop</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="9597.html">9597</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#9610">Map</a></td>
+<td class="next">
+Next: <a href="968A.html">968A</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../dec/asm/38416.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Routine at DA6D</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Routine at DA6D. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Routine at DA6D" />
+<meta property="og:description" content="Flunky: Routine at DA6D. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/DA6D.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/DA6D.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Routine at DA6D",
+"name": "Flunky: Routine at DA6D",
+"description": "Flunky: Routine at DA6D. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/DA6D.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at DA6D"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/DA6D.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="DA24.html">DA24</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#da6d">Map</a></td>
+<td class="next">
+Next: <a href="DA7C.html">DA7C</a>
+</td>
+</tr>
+</table>
+<div class="description">DA6D: Colourise Background</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="89C0.html">Update_MessageTimer</a> and <a href="DA88.html">Handler_Messaging</a>.
+</div>
+<div class="paragraph">
+Clears the two rows of the screen that hold the message.
+</div>
+</div>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">HL</td>
+<td class="register-desc">The attribute buffer address for the messaging area</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ColouriseBackground</td>
+<td class="address-2"><span id="da6d"></span>DA6D</td>
+<td class="instruction">LD HL,($6DC2)</td>
+<td class="comment-1" rowspan="1">Fetch the address of the messaging area from *<a href="6DC2.html">MessagingArea</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="da70"></span>DA70</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash this address on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="da71"></span>DA71</td>
+<td class="instruction">LD B,$40</td>
+<td class="comment-1" rowspan="1">Set a counter of 40 which will set two rows of character blocks (messaging is double-height, so this is a single message).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="da73"></span>DA73</td>
+<td class="instruction">LD A,($6DA5)</td>
+<td class="comment-1" rowspan="1">Fetch the current text attribute from *<a href="6DA5.html">CurrentTextAttribute</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="da76"></span>
+<div class="comments">
+<div class="paragraph">
+Clear one cell at a time.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ColouriseBackground_Loop</td>
+<td class="address-2"><span id="da76"></span>DA76</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Write the attribute to the cell.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="da77"></span>DA77</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move on to the next cell.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="da78"></span>DA78</td>
+<td class="instruction">DJNZ <a href="DA6D.html#da76">ColouriseBackground_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the counter by one and loop back to <a href="DA6D.html#da76">ColouriseBackground_Loop</a> until both rows are clear.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="da7a"></span>DA7A</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore <span class="register">HL</span> from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="da7b"></span>DA7B</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="DA24.html">DA24</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#da6d">Map</a></td>
+<td class="next">
+Next: <a href="DA7C.html">DA7C</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../dec/asm/55917.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

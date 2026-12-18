@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Data at 81E3</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Data at 81E3. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Data at 81E3" />
+<meta property="og:description" content="Flunky: Data at 81E3. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/81E3.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/81E3.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Data at 81E3",
+"name": "Flunky: Data at 81E3",
+"description": "Flunky: Data at 81E3. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/81E3.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at 81E3"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/81E3.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="81D6.html">81D6</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#81e3">Map</a></td>
+<td class="next">
+Next: <a href="82AC.html">82AC</a>
+</td>
+</tr>
+</table>
+<div class="description">81E3: Autograph: Andrew</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Andrew's autograph, which ends with a kiss. See <a href="80B7.html">Draw_Autograph_Instantly</a> for the format.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="81e3"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="autograph-andrew" src="../images/scr/autograph-andrew.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Autograph_Andrew</td>
+<td class="address-1"><span id="81e3"></span>81E3</td>
+<td class="instruction">DEFB $20,$20</td>
+<td class="comment-1" rowspan="1">Origin: 20 down and 20 across.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="81e5"></span>81E5</td>
+<td class="instruction">DEFB $C8</td>
+<td class="comment-1" rowspan="1">Length of the pause for each pen lift.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="81e6"></span>81E6</td>
+<td class="instruction">DEFB $0D,$06</td>
+<td class="comment-1" rowspan="1">Set the pen delay to 06.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="81e8"></span>81E8</td>
+<td class="instruction">DEFB $0E,$13,$03</td>
+<td class="comment-1" rowspan="1">Lift the pen and restart at 33 down and 23 across.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="81eb"></span>81EB</td>
+<td class="instruction">DEFB $88,$88,$18,$88,$88,$88,$18,$88</td>
+<td class="comment-1" rowspan="1">Draw 10 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="81f3"></span>81F3</td>
+<td class="instruction">DEFB $0C,$3C</td>
+<td class="comment-1" rowspan="1">Pause for 3C.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="81f5"></span>81F5</td>
+<td class="instruction">DEFB $15,$45,$45,$44,$14,$41,$44,$14</td>
+<td class="comment-1" rowspan="2">Draw 12 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="81fd"></span>81FD</td>
+<td class="instruction">DEFB $44</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="81fe"></span>81FE</td>
+<td class="instruction">DEFB $0E,$0D,$06</td>
+<td class="comment-1" rowspan="1">Lift the pen and restart at 2D down and 26 across.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8201"></span>8201</td>
+<td class="instruction">DEFB $11,$99,$11,$81</td>
+<td class="comment-1" rowspan="1">Draw 08 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8205"></span>8205</td>
+<td class="instruction">DEFB $0E,$07,$11</td>
+<td class="comment-1" rowspan="1">Lift the pen and restart at 27 down and 31 across.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8208"></span>8208</td>
+<td class="instruction">DEFB $44,$44,$44,$24,$44,$44,$49,$81</td>
+<td class="comment-1" rowspan="3">Draw 2E pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8210"></span>8210</td>
+<td class="instruction">DEFB $88,$18,$18,$81,$88,$18,$81,$89</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8218"></span>8218</td>
+<td class="instruction">DEFB $44,$44,$44,$44,$44,$14,$44</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="821f"></span>821F</td>
+<td class="instruction">DEFB $4E,$0B,$1D</td>
+<td class="comment-1" rowspan="1">Draw 01 pixel, then lift the pen and restart at 2B down and 3D across.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8222"></span>8222</td>
+<td class="instruction">DEFB $42,$44,$44,$41,$41,$18,$19,$88</td>
+<td class="comment-1" rowspan="2">Draw 14 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="822a"></span>822A</td>
+<td class="instruction">DEFB $8A,$A2</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="822c"></span>822C</td>
+<td class="instruction">DEFB $0E,$04,$21</td>
+<td class="comment-1" rowspan="1">Lift the pen and restart at 24 down and 41 across.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="822f"></span>822F</td>
+<td class="instruction">DEFB $44,$44,$44,$44,$44,$44,$44,$44</td>
+<td class="comment-1" rowspan="2">Draw 11 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8237"></span>8237</td>
+<td class="instruction">DEFB $40</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8238"></span>8238</td>
+<td class="instruction">DEFB $0E,$05,$28</td>
+<td class="comment-1" rowspan="1">Lift the pen and restart at 25 down and 48 across.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="823b"></span>823B</td>
+<td class="instruction">DEFB $44,$44,$24,$44,$44,$44</td>
+<td class="comment-1" rowspan="1">Draw 0C pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8241"></span>8241</td>
+<td class="instruction">DEFB $4E,$07,$24</td>
+<td class="comment-1" rowspan="1">Draw 01 pixel, then lift the pen and restart at 27 down and 44 across.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8244"></span>8244</td>
+<td class="instruction">DEFB $18,$11,$11,$11,$14,$14,$44,$24</td>
+<td class="comment-1" rowspan="2">Draw 16 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="824c"></span>824C</td>
+<td class="instruction">DEFB $24,$22,$22</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="824f"></span>824F</td>
+<td class="instruction">DEFB $2E,$0B,$2A</td>
+<td class="comment-1" rowspan="1">Draw 01 pixel, then lift the pen and restart at 2B down and 4A across.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8252"></span>8252</td>
+<td class="instruction">DEFB $45,$44,$14</td>
+<td class="comment-1" rowspan="1">Draw 06 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8255"></span>8255</td>
+<td class="instruction">DEFB $4E,$05,$31</td>
+<td class="comment-1" rowspan="1">Draw 01 pixel, then lift the pen and restart at 25 down and 51 across.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8258"></span>8258</td>
+<td class="instruction">DEFB $44,$44,$41,$44,$44,$44</td>
+<td class="comment-1" rowspan="1">Draw 0C pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="825e"></span>825E</td>
+<td class="instruction">DEFB $0E,$05,$2F</td>
+<td class="comment-1" rowspan="1">Lift the pen and restart at 25 down and 4F across.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8261"></span>8261</td>
+<td class="instruction">DEFB $11,$81,$11</td>
+<td class="comment-1" rowspan="1">Draw 06 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8264"></span>8264</td>
+<td class="instruction">DEFB $0E,$0A,$2F</td>
+<td class="comment-1" rowspan="1">Lift the pen and restart at 2A down and 4F across.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8267"></span>8267</td>
+<td class="instruction">DEFB $11,$11,$11</td>
+<td class="comment-1" rowspan="1">Draw 06 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="826a"></span>826A</td>
+<td class="instruction">DEFB $0E,$10,$32</td>
+<td class="comment-1" rowspan="1">Lift the pen and restart at 30 down and 52 across.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="826d"></span>826D</td>
+<td class="instruction">DEFB $11,$14,$11</td>
+<td class="comment-1" rowspan="1">Draw 06 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8270"></span>8270</td>
+<td class="instruction">DEFB $0E,$06,$38</td>
+<td class="comment-1" rowspan="1">Lift the pen and restart at 26 down and 58 across.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8273"></span>8273</td>
+<td class="instruction">DEFB $44,$14,$41,$44,$41,$44,$41,$49</td>
+<td class="comment-1" rowspan="2">Draw 18 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="827b"></span>827B</td>
+<td class="instruction">DEFB $88,$81,$88,$88</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="827f"></span>827F</td>
+<td class="instruction">DEFB $0C,$3C</td>
+<td class="comment-1" rowspan="1">Pause for 3C.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8281"></span>8281</td>
+<td class="instruction">DEFB $51,$44,$41,$49,$88,$18,$18,$88</td>
+<td class="comment-1" rowspan="2">Draw 14 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8289"></span>8289</td>
+<td class="instruction">DEFB $81,$88</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="828b"></span>828B</td>
+<td class="instruction">DEFB $0E,$15,$33</td>
+<td class="comment-1" rowspan="1">Lift the pen and restart at 35 down and 53 across.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="828e"></span>828E</td>
+<td class="instruction">DEFB $11,$11,$11,$18,$11,$11,$18,$11</td>
+<td class="comment-1" rowspan="1">Draw 10 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8296"></span>8296</td>
+<td class="instruction">DEFB $1D,$00</td>
+<td class="comment-1" rowspan="1">Draw 01 pixel, then set the pen delay to 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8298"></span>8298</td>
+<td class="instruction">DEFB $0E,$0F,$46</td>
+<td class="comment-1" rowspan="1">Lift the pen and restart at 2F down and 66 across.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="829b"></span>829B</td>
+<td class="instruction">DEFB $54,$45,$66,$66</td>
+<td class="comment-1" rowspan="1">Draw 08 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="829f"></span>829F</td>
+<td class="instruction">DEFB $8E,$11,$48</td>
+<td class="comment-1" rowspan="1">Draw 01 pixel, then lift the pen and restart at 31 down and 68 across.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="82a2"></span>82A2</td>
+<td class="instruction">DEFB $94,$19,$64,$55,$14,$28,$AA,$22</td>
+<td class="comment-1" rowspan="2">Draw 12 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="82aa"></span>82AA</td>
+<td class="instruction">DEFB $54</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="82ab"></span>82AB</td>
+<td class="instruction">DEFB $0F</td>
+<td class="comment-1" rowspan="1">Finish.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="81D6.html">81D6</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#81e3">Map</a></td>
+<td class="next">
+Next: <a href="82AC.html">82AC</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../dec/asm/33251.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

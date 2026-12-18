@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Data at CBE4</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Data at CBE4. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Data at CBE4" />
+<meta property="og:description" content="Flunky: Data at CBE4. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/CBE4.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/CBE4.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Data at CBE4",
+"name": "Flunky: Data at CBE4",
+"description": "Flunky: Data at CBE4. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/CBE4.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at CBE4"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/CBE4.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="CBD9.html">CBD9</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#cbe4">Map</a></td>
+<td class="next">
+Next: <a href="CD4C.html">CD4C</a>
+</td>
+</tr>
+</table>
+<div class="description">CBE4: Graphic Layout: Corgis</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+The corgis on wheels, seen from each side (<a href="CBE4.html#cbf5">CBF5</a> and <a href="CBE4.html#cd01">CD01</a>) and end on (<a href="CBE4.html#cc40">CC40</a> and <a href="CBE4.html#cc94">CC94</a>).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cbe4"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="layout-cbe4" src="../images/scr/layout-cbe4.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">GraphicLayout_Corgis</td>
+<td class="address-1"><span id="cbe4"></span>CBE4</td>
+<td class="instruction">DEFB $F4,$04</td>
+<td class="comment-1" rowspan="1">Set the graphic set to <a href="EA9D.html">04</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbe6"></span>CBE6</td>
+<td class="instruction">DEFB $74,$06,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 74 in yellow ink on black paper (06), then move right by 01, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbe9"></span>CBE9</td>
+<td class="instruction">DEFB $75,$46,$1F</td>
+<td class="comment-1" rowspan="1">Draw tile 75 in bright yellow ink on black paper (46), then move left by 01 and down by 01, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbec"></span>CBEC</td>
+<td class="instruction">DEFB $76,$06,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 76 in yellow ink on black paper (06), then move right by 01, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbef"></span>CBEF</td>
+<td class="instruction">DEFB $00,$36,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 00 in yellow ink on yellow paper (36), then move right by 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbf2"></span>CBF2</td>
+<td class="instruction">DEFB $F8,$03,$CC</td>
+<td class="comment-1" rowspan="1">Jump to the layout at <a href="CBE4.html#cc03">CC03</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cbf5"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="layout-cbf5" src="../images/scr/layout-cbf5.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbf5"></span>CBF5</td>
+<td class="instruction">DEFB $F4,$04</td>
+<td class="comment-1" rowspan="1">Set the graphic set to <a href="EA9D.html">04</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbf7"></span>CBF7</td>
+<td class="instruction">DEFB $FA,$00,$01</td>
+<td class="comment-1" rowspan="1">Move the cursor right by 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbfa"></span>CBFA</td>
+<td class="instruction">DEFB $59,$06,$1F</td>
+<td class="comment-1" rowspan="1">Draw tile 59 in yellow ink on black paper (06), then move left by 01 and down by 01, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbfd"></span>CBFD</td>
+<td class="instruction">DEFB $5A,$06,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 5A in yellow ink on black paper (06), then move right by 01, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc00"></span>CC00</td>
+<td class="instruction">DEFB $5B,$06,$A1</td>
+<td class="comment-1" rowspan="1">Draw tile 5B in yellow ink on black paper (06), then move right by 01, keeping black paper.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cc03"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="layout-cc03" src="../images/scr/layout-cc03.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc03"></span>CC03</td>
+<td class="instruction">DEFB $5C,$46,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 5C in bright yellow ink on black paper (46), then move right by 01, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc06"></span>CC06</td>
+<td class="instruction">DEFB $5D,$46,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 5D in bright yellow ink on black paper (46), then move right by 01, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc09"></span>CC09</td>
+<td class="instruction">DEFB $5E,$06,$1D</td>
+<td class="comment-1" rowspan="1">Draw tile 5E in yellow ink on black paper (06), then move left by 03 and down by 01, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc0c"></span>CC0C</td>
+<td class="instruction">DEFB $5F,$46,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 5F in bright yellow ink on black paper (46), then move right by 01, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc0f"></span>CC0F</td>
+<td class="instruction">DEFB $60,$46,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 60 in bright yellow ink on black paper (46), then move right by 01, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc12"></span>CC12</td>
+<td class="instruction">DEFB $61,$46,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 61 in bright yellow ink on black paper (46), then move right by 01, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc15"></span>CC15</td>
+<td class="instruction">DEFB $62,$06,$1D</td>
+<td class="comment-1" rowspan="1">Draw tile 62 in yellow ink on black paper (06), then move left by 03 and down by 01, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc18"></span>CC18</td>
+<td class="instruction">DEFB $63,$02,$23</td>
+<td class="comment-1" rowspan="1">Draw tile 63 in red ink on black paper (02), then move right by 03, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc1b"></span>CC1B</td>
+<td class="instruction">DEFB $63,$02,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 63 in red ink on black paper (02), then move right by 01, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc1e"></span>CC1E</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">Load the stored coordinates and return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cc1f"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="layout-cc1f" src="../images/scr/layout-cc1f.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc1f"></span>CC1F</td>
+<td class="instruction">DEFB $F4,$04</td>
+<td class="comment-1" rowspan="1">Set the graphic set to <a href="EA9D.html">04</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc21"></span>CC21</td>
+<td class="instruction">DEFB $FA,$00,$01</td>
+<td class="comment-1" rowspan="1">Move the cursor right by 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc24"></span>CC24</td>
+<td class="instruction">DEFB $59,$06,$1F</td>
+<td class="comment-1" rowspan="1">Draw tile 59 in yellow ink on black paper (06), then move left by 01 and down by 01, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc27"></span>CC27</td>
+<td class="instruction">DEFB $5A,$06,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 5A in yellow ink on black paper (06), then move right by 01, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc2a"></span>CC2A</td>
+<td class="instruction">DEFB $5B,$06,$A1</td>
+<td class="comment-1" rowspan="1">Draw tile 5B in yellow ink on black paper (06), then move right by 01, keeping black paper.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc2d"></span>CC2D</td>
+<td class="instruction">DEFB $5C,$46,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 5C in bright yellow ink on black paper (46), then move right by 01, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc30"></span>CC30</td>
+<td class="instruction">DEFB $66,$46,$1E</td>
+<td class="comment-1" rowspan="1">Draw tile 66 in bright yellow ink on black paper (46), then move left by 02 and down by 01, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc33"></span>CC33</td>
+<td class="instruction">DEFB $5F,$46,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 5F in bright yellow ink on black paper (46), then move right by 01, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc36"></span>CC36</td>
+<td class="instruction">DEFB $65,$46,$1F</td>
+<td class="comment-1" rowspan="1">Draw tile 65 in bright yellow ink on black paper (46), then move left by 01 and down by 01, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc39"></span>CC39</td>
+<td class="instruction">DEFB $63,$02,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 63 in red ink on black paper (02), then move right by 01, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc3c"></span>CC3C</td>
+<td class="instruction">DEFB $63,$02,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 63 in red ink on black paper (02), then move right by 01, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc3f"></span>CC3F</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">Load the stored coordinates and return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cc40"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="layout-cc40" src="../images/scr/layout-cc40.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc40"></span>CC40</td>
+<td class="instruction">DEFB $F4,$04</td>
+<td class="comment-1" rowspan="1">Set the graphic set to <a href="EA9D.html">04</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc42"></span>CC42</td>
+<td class="instruction">DEFB $67,$06,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 67 in yellow ink on black paper (06), then move right by 01, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc45"></span>CC45</td>
+<td class="instruction">DEFB $68,$06,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 68 in yellow ink on black paper (06), then move right by 01, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc48"></span>CC48</td>
+<td class="instruction">DEFB $67,$86,$1E</td>
+<td class="comment-1" rowspan="1">Draw tile 67 in yellow ink on black paper, mirrored (86), then move left by 02 and down by 01, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc4b"></span>CC4B</td>
+<td class="instruction">DEFB $69,$06,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 69 in yellow ink on black paper (06), then move right by 01, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc4e"></span>CC4E</td>
+<td class="instruction">DEFB $6A,$46,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 6A in bright yellow ink on black paper (46), then move right by 01, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc51"></span>CC51</td>
+<td class="instruction">DEFB $69,$86,$1F</td>
+<td class="comment-1" rowspan="1">Draw tile 69 in yellow ink on black paper, mirrored (86), then move left by 01 and down by 01, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc54"></span>CC54</td>
+<td class="instruction">DEFB $6B,$46,$1F</td>
+<td class="comment-1" rowspan="1">Draw tile 6B in bright yellow ink on black paper (46), then move left by 01 and down by 01, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc57"></span>CC57</td>
+<td class="instruction">DEFB $6C,$02,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 6C in red ink on black paper (02), then move right by 01, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc5a"></span>CC5A</td>
+<td class="instruction">DEFB $72,$06,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 72 in yellow ink on black paper (06), then move right by 01, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc5d"></span>CC5D</td>
+<td class="instruction">DEFB $6C,$82,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 6C in red ink on black paper, mirrored (82), then move right by 01, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc60"></span>CC60</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">Load the stored coordinates and return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cc61"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="layout-cc61" src="../images/scr/layout-cc61.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc61"></span>CC61</td>
+<td class="instruction">DEFB $FA,$FE,$00</td>
+<td class="comment-1" rowspan="1">Move the cursor up by 02.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc64"></span>CC64</td>
+<td class="instruction">DEFB $F8,$6A,$CC</td>
+<td class="comment-1" rowspan="1">Jump to the layout at <a href="CBE4.html#cc6a">CC6A</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cc67"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="layout-cc67" src="../images/scr/layout-cc67.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc67"></span>CC67</td>
+<td class="instruction">DEFB $FA,$FF,$00</td>
+<td class="comment-1" rowspan="1">Move the cursor up by 01.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cc6a"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="layout-cc6a" src="../images/scr/layout-cc6a.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc6a"></span>CC6A</td>
+<td class="instruction">DEFB $F4,$04</td>
+<td class="comment-1" rowspan="1">Set the graphic set to <a href="EA9D.html">04</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc6c"></span>CC6C</td>
+<td class="instruction">DEFB $67,$06,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 67 in yellow ink on black paper (06), then move right by 01, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc6f"></span>CC6F</td>
+<td class="instruction">DEFB $68,$06,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 68 in yellow ink on black paper (06), then move right by 01, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc72"></span>CC72</td>
+<td class="instruction">DEFB $67,$86,$1E</td>
+<td class="comment-1" rowspan="1">Draw tile 67 in yellow ink on black paper, mirrored (86), then move left by 02 and down by 01, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc75"></span>CC75</td>
+<td class="instruction">DEFB $71,$06,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 71 in yellow ink on black paper (06), then move right by 01, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc78"></span>CC78</td>
+<td class="instruction">DEFB $6A,$46,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 6A in bright yellow ink on black paper (46), then move right by 01, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc7b"></span>CC7B</td>
+<td class="instruction">DEFB $71,$86,$1E</td>
+<td class="comment-1" rowspan="1">Draw tile 71 in yellow ink on black paper, mirrored (86), then move left by 02 and down by 01, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc7e"></span>CC7E</td>
+<td class="instruction">DEFB $6F,$06,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 6F in yellow ink on black paper (06), then move right by 01, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc81"></span>CC81</td>
+<td class="instruction">DEFB $00,$36,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 00 in yellow ink on yellow paper (36), then move right by 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc84"></span>CC84</td>
+<td class="instruction">DEFB $6F,$86,$1F</td>
+<td class="comment-1" rowspan="1">Draw tile 6F in yellow ink on black paper, mirrored (86), then move left by 01 and down by 01, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc87"></span>CC87</td>
+<td class="instruction">DEFB $6B,$46,$1F</td>
+<td class="comment-1" rowspan="1">Draw tile 6B in bright yellow ink on black paper (46), then move left by 01 and down by 01, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc8a"></span>CC8A</td>
+<td class="instruction">DEFB $6C,$02,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 6C in red ink on black paper (02), then move right by 01, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc8d"></span>CC8D</td>
+<td class="instruction">DEFB $72,$06,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 72 in yellow ink on black paper (06), then move right by 01, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc90"></span>CC90</td>
+<td class="instruction">DEFB $6C,$82,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 6C in red ink on black paper, mirrored (82), then move right by 01, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc93"></span>CC93</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">Load the stored coordinates and return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cc94"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="layout-cc94" src="../images/scr/layout-cc94.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc94"></span>CC94</td>
+<td class="instruction">DEFB $F4,$04</td>
+<td class="comment-1" rowspan="1">Set the graphic set to <a href="EA9D.html">04</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc96"></span>CC96</td>
+<td class="instruction">DEFB $67,$06,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 67 in yellow ink on black paper (06), then move right by 01, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc99"></span>CC99</td>
+<td class="instruction">DEFB $68,$06,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 68 in yellow ink on black paper (06), then move right by 01, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc9c"></span>CC9C</td>
+<td class="instruction">DEFB $67,$86,$1E</td>
+<td class="comment-1" rowspan="1">Draw tile 67 in yellow ink on black paper, mirrored (86), then move left by 02 and down by 01, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc9f"></span>CC9F</td>
+<td class="instruction">DEFB $6D,$07,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 6D in white ink on black paper (07), then move right by 01, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cca2"></span>CCA2</td>
+<td class="instruction">DEFB $6E,$06,$A1</td>
+<td class="comment-1" rowspan="1">Draw tile 6E in yellow ink on black paper (06), then move right by 01, keeping black paper.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cca5"></span>CCA5</td>
+<td class="instruction">DEFB $6D,$87,$1E</td>
+<td class="comment-1" rowspan="1">Draw tile 6D in white ink on black paper, mirrored (87), then move left by 02 and down by 01, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cca8"></span>CCA8</td>
+<td class="instruction">DEFB $6F,$06,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 6F in yellow ink on black paper (06), then move right by 01, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ccab"></span>CCAB</td>
+<td class="instruction">DEFB $70,$46,$A1</td>
+<td class="comment-1" rowspan="1">Draw tile 70 in bright yellow ink on black paper (46), then move right by 01, keeping black paper.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ccae"></span>CCAE</td>
+<td class="instruction">DEFB $6F,$86,$1E</td>
+<td class="comment-1" rowspan="1">Draw tile 6F in yellow ink on black paper, mirrored (86), then move left by 02 and down by 01, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ccb1"></span>CCB1</td>
+<td class="instruction">DEFB $6C,$02,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 6C in red ink on black paper (02), then move right by 01, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ccb4"></span>CCB4</td>
+<td class="instruction">DEFB $72,$06,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 72 in yellow ink on black paper (06), then move right by 01, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ccb7"></span>CCB7</td>
+<td class="instruction">DEFB $6C,$82,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 6C in red ink on black paper, mirrored (82), then move right by 01, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ccba"></span>CCBA</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">Load the stored coordinates and return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ccbb"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="layout-ccbb" src="../images/scr/layout-ccbb.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ccbb"></span>CCBB</td>
+<td class="instruction">DEFB $FA,$FE,$00</td>
+<td class="comment-1" rowspan="1">Move the cursor up by 02.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ccbe"></span>CCBE</td>
+<td class="instruction">DEFB $F8,$C4,$CC</td>
+<td class="comment-1" rowspan="1">Jump to the layout at <a href="CBE4.html#ccc4">CCC4</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ccc1"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="layout-ccc1" src="../images/scr/layout-ccc1.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ccc1"></span>CCC1</td>
+<td class="instruction">DEFB $FA,$FF,$00</td>
+<td class="comment-1" rowspan="1">Move the cursor up by 01.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ccc4"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="layout-ccc4" src="../images/scr/layout-ccc4.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ccc4"></span>CCC4</td>
+<td class="instruction">DEFB $F4,$04</td>
+<td class="comment-1" rowspan="1">Set the graphic set to <a href="EA9D.html">04</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ccc6"></span>CCC6</td>
+<td class="instruction">DEFB $67,$06,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 67 in yellow ink on black paper (06), then move right by 01, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ccc9"></span>CCC9</td>
+<td class="instruction">DEFB $68,$06,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 68 in yellow ink on black paper (06), then move right by 01, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cccc"></span>CCCC</td>
+<td class="instruction">DEFB $67,$86,$1E</td>
+<td class="comment-1" rowspan="1">Draw tile 67 in yellow ink on black paper, mirrored (86), then move left by 02 and down by 01, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cccf"></span>CCCF</td>
+<td class="instruction">DEFB $6D,$07,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 6D in white ink on black paper (07), then move right by 01, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ccd2"></span>CCD2</td>
+<td class="instruction">DEFB $6E,$06,$A1</td>
+<td class="comment-1" rowspan="1">Draw tile 6E in yellow ink on black paper (06), then move right by 01, keeping black paper.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ccd5"></span>CCD5</td>
+<td class="instruction">DEFB $6D,$87,$1E</td>
+<td class="comment-1" rowspan="1">Draw tile 6D in white ink on black paper, mirrored (87), then move left by 02 and down by 01, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ccd8"></span>CCD8</td>
+<td class="instruction">DEFB $6C,$02,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 6C in red ink on black paper (02), then move right by 01, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ccdb"></span>CCDB</td>
+<td class="instruction">DEFB $70,$46,$A1</td>
+<td class="comment-1" rowspan="1">Draw tile 70 in bright yellow ink on black paper (46), then move right by 01, keeping black paper.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ccde"></span>CCDE</td>
+<td class="instruction">DEFB $6C,$82,$1F</td>
+<td class="comment-1" rowspan="1">Draw tile 6C in red ink on black paper, mirrored (82), then move left by 01 and down by 01, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cce1"></span>CCE1</td>
+<td class="instruction">DEFB $73,$46,$1F</td>
+<td class="comment-1" rowspan="1">Draw tile 73 in bright yellow ink on black paper (46), then move left by 01 and down by 01, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cce4"></span>CCE4</td>
+<td class="instruction">DEFB $6C,$02,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 6C in red ink on black paper (02), then move right by 01, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cce7"></span>CCE7</td>
+<td class="instruction">DEFB $72,$06,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 72 in yellow ink on black paper (06), then move right by 01, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ccea"></span>CCEA</td>
+<td class="instruction">DEFB $6C,$82,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 6C in red ink on black paper, mirrored (82), then move right by 01, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cced"></span>CCED</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">Load the stored coordinates and return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ccee"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="layout-ccee" src="../images/scr/layout-ccee.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ccee"></span>CCEE</td>
+<td class="instruction">DEFB $FB,$01,$CD</td>
+<td class="comment-1" rowspan="1">Process the nested layout at <a href="CBE4.html#cd01">CD01</a>, then return to the base coordinates.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ccf1"></span>CCF1</td>
+<td class="instruction">DEFB $FA,$00,$03</td>
+<td class="comment-1" rowspan="1">Move the cursor right by 03.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ccf4"></span>CCF4</td>
+<td class="instruction">DEFB $75,$C6,$A1</td>
+<td class="comment-1" rowspan="1">Draw tile 75 in bright yellow ink on black paper, mirrored (C6), then move right by 01, keeping black paper.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ccf7"></span>CCF7</td>
+<td class="instruction">DEFB $74,$86,$1F</td>
+<td class="comment-1" rowspan="1">Draw tile 74 in yellow ink on black paper, mirrored (86), then move left by 01 and down by 01, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ccfa"></span>CCFA</td>
+<td class="instruction">DEFB $00,$B6,$A1</td>
+<td class="comment-1" rowspan="1">Draw tile 00 in yellow ink on yellow paper, mirrored (B6), then move right by 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ccfd"></span>CCFD</td>
+<td class="instruction">DEFB $76,$86,$A1</td>
+<td class="comment-1" rowspan="1">Draw tile 76 in yellow ink on black paper, mirrored (86), then move right by 01, keeping black paper.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd00"></span>CD00</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">Load the stored coordinates and return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cd01"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="layout-cd01" src="../images/scr/layout-cd01.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd01"></span>CD01</td>
+<td class="instruction">DEFB $F4,$04</td>
+<td class="comment-1" rowspan="1">Set the graphic set to <a href="EA9D.html">04</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd03"></span>CD03</td>
+<td class="instruction">DEFB $FA,$00,$03</td>
+<td class="comment-1" rowspan="1">Move the cursor right by 03.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd06"></span>CD06</td>
+<td class="instruction">DEFB $59,$86,$1D</td>
+<td class="comment-1" rowspan="1">Draw tile 59 in yellow ink on black paper, mirrored (86), then move left by 03 and down by 01, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd09"></span>CD09</td>
+<td class="instruction">DEFB $5E,$86,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 5E in yellow ink on black paper, mirrored (86), then move right by 01, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd0c"></span>CD0C</td>
+<td class="instruction">DEFB $5D,$C6,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 5D in bright yellow ink on black paper, mirrored (C6), then move right by 01, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd0f"></span>CD0F</td>
+<td class="instruction">DEFB $5C,$C6,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 5C in bright yellow ink on black paper, mirrored (C6), then move right by 01, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd12"></span>CD12</td>
+<td class="instruction">DEFB $5B,$C6,$A1</td>
+<td class="comment-1" rowspan="1">Draw tile 5B in bright yellow ink on black paper, mirrored (C6), then move right by 01, keeping black paper.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd15"></span>CD15</td>
+<td class="instruction">DEFB $5A,$86,$1C</td>
+<td class="comment-1" rowspan="1">Draw tile 5A in yellow ink on black paper, mirrored (86), then move left by 04 and down by 01, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd18"></span>CD18</td>
+<td class="instruction">DEFB $62,$86,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 62 in yellow ink on black paper, mirrored (86), then move right by 01, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd1b"></span>CD1B</td>
+<td class="instruction">DEFB $61,$C6,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 61 in bright yellow ink on black paper, mirrored (C6), then move right by 01, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd1e"></span>CD1E</td>
+<td class="instruction">DEFB $60,$C6,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 60 in bright yellow ink on black paper, mirrored (C6), then move right by 01, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd21"></span>CD21</td>
+<td class="instruction">DEFB $5F,$C6,$1D</td>
+<td class="comment-1" rowspan="1">Draw tile 5F in bright yellow ink on black paper, mirrored (C6), then move left by 03 and down by 01, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd24"></span>CD24</td>
+<td class="instruction">DEFB $63,$02,$23</td>
+<td class="comment-1" rowspan="1">Draw tile 63 in red ink on black paper (02), then move right by 03, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd27"></span>CD27</td>
+<td class="instruction">DEFB $63,$02,$23</td>
+<td class="comment-1" rowspan="1">Draw tile 63 in red ink on black paper (02), then move right by 03, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd2a"></span>CD2A</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">Load the stored coordinates and return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cd2b"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="layout-cd2b" src="../images/scr/layout-cd2b.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd2b"></span>CD2B</td>
+<td class="instruction">DEFB $F4,$04</td>
+<td class="comment-1" rowspan="1">Set the graphic set to <a href="EA9D.html">04</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd2d"></span>CD2D</td>
+<td class="instruction">DEFB $FA,$00,$03</td>
+<td class="comment-1" rowspan="1">Move the cursor right by 03.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd30"></span>CD30</td>
+<td class="instruction">DEFB $59,$86,$1E</td>
+<td class="comment-1" rowspan="1">Draw tile 59 in yellow ink on black paper, mirrored (86), then move left by 02 and down by 01, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd33"></span>CD33</td>
+<td class="instruction">DEFB $66,$86,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 66 in yellow ink on black paper, mirrored (86), then move right by 01, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd36"></span>CD36</td>
+<td class="instruction">DEFB $5C,$C6,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 5C in bright yellow ink on black paper, mirrored (C6), then move right by 01, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd39"></span>CD39</td>
+<td class="instruction">DEFB $5B,$C6,$A1</td>
+<td class="comment-1" rowspan="1">Draw tile 5B in bright yellow ink on black paper, mirrored (C6), then move right by 01, keeping black paper.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd3c"></span>CD3C</td>
+<td class="instruction">DEFB $5A,$86,$1E</td>
+<td class="comment-1" rowspan="1">Draw tile 5A in yellow ink on black paper, mirrored (86), then move left by 02 and down by 01, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd3f"></span>CD3F</td>
+<td class="instruction">DEFB $65,$C6,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 65 in bright yellow ink on black paper, mirrored (C6), then move right by 01, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd42"></span>CD42</td>
+<td class="instruction">DEFB $5F,$C6,$1F</td>
+<td class="comment-1" rowspan="1">Draw tile 5F in bright yellow ink on black paper, mirrored (C6), then move left by 01 and down by 01, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd45"></span>CD45</td>
+<td class="instruction">DEFB $63,$02,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 63 in red ink on black paper (02), then move right by 01, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd48"></span>CD48</td>
+<td class="instruction">DEFB $63,$02,$23</td>
+<td class="comment-1" rowspan="1">Draw tile 63 in red ink on black paper (02), then move right by 03, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd4b"></span>CD4B</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">Load the stored coordinates and return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="CBD9.html">CBD9</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#cbe4">Map</a></td>
+<td class="next">
+Next: <a href="CD4C.html">CD4C</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../dec/asm/52196.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

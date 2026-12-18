@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Data at 33859</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Data at 33859. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Data at 33859" />
+<meta property="og:description" content="Flunky: Data at 33859. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/33859.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/33859.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Data at 33859",
+"name": "Flunky: Data at 33859",
+"description": "Flunky: Data at 33859. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/33859.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at 33859"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/33859.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="33618.html">33618</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#33859">Map</a></td>
+<td class="next">
+Next: <a href="34000.html">34000</a>
+</td>
+</tr>
+</table>
+<div class="description">33859: Autograph: Charles</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Charles's autograph. See <a href="32951.html">Draw_Autograph_Instantly</a> for the format.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="33859"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="autograph-charles" src="../../images/scr/autograph-charles.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Autograph_Charles</td>
+<td class="address-1"><span id="33859"></span>33859</td>
+<td class="instruction">DEFB 136,36</td>
+<td class="comment-1" rowspan="1">Origin: 136 down and 36 across.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33861"></span>33861</td>
+<td class="instruction">DEFB 100</td>
+<td class="comment-1" rowspan="1">Length of the pause for each pen lift.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33862"></span>33862</td>
+<td class="instruction">DEFB 13,3</td>
+<td class="comment-1" rowspan="1">Set the pen delay to 3.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33864"></span>33864</td>
+<td class="instruction">DEFB 34,130,34,66,34,66</td>
+<td class="comment-1" rowspan="1">Draw 12 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33870"></span>33870</td>
+<td class="instruction">DEFB 39,5</td>
+<td class="comment-1" rowspan="1">Draw 1 pixel, then start a loop with 5 repeats.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33872"></span>33872</td>
+<td class="instruction">DEFB 66</td>
+<td class="comment-1" rowspan="1">Draw 2 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33873"></span>33873</td>
+<td class="instruction">DEFB 180</td>
+<td class="comment-1" rowspan="1">Return to <a href="33859.html#33872">33872</a> while any repeats remain, then draw 1 pixel.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33874"></span>33874</td>
+<td class="instruction">DEFB 66,68,66</td>
+<td class="comment-1" rowspan="1">Draw 6 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33877"></span>33877</td>
+<td class="instruction">DEFB 7,6</td>
+<td class="comment-1" rowspan="1">Start a loop with 6 repeats.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33879"></span>33879</td>
+<td class="instruction">DEFB 75</td>
+<td class="comment-1" rowspan="1">Draw 1 pixel, then return to <a href="33859.html#33879">33879</a> while any repeats remain.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33880"></span>33880</td>
+<td class="instruction">DEFB 20</td>
+<td class="comment-1" rowspan="1">Draw 2 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33881"></span>33881</td>
+<td class="instruction">DEFB 7,4</td>
+<td class="comment-1" rowspan="1">Start a loop with 4 repeats.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33883"></span>33883</td>
+<td class="instruction">DEFB 65</td>
+<td class="comment-1" rowspan="1">Draw 2 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33884"></span>33884</td>
+<td class="instruction">DEFB 177</td>
+<td class="comment-1" rowspan="1">Return to <a href="33859.html#33883">33883</a> while any repeats remain, then draw 1 pixel.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33885"></span>33885</td>
+<td class="instruction">DEFB 71,10</td>
+<td class="comment-1" rowspan="1">Draw 1 pixel, then start a loop with 10 repeats.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33887"></span>33887</td>
+<td class="instruction">DEFB 27</td>
+<td class="comment-1" rowspan="1">Draw 1 pixel, then return to <a href="33859.html#33887">33887</a> while any repeats remain.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33888"></span>33888</td>
+<td class="instruction">DEFB 129,129</td>
+<td class="comment-1" rowspan="1">Draw 4 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33890"></span>33890</td>
+<td class="instruction">DEFB 7,9</td>
+<td class="comment-1" rowspan="1">Start a loop with 9 repeats.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33892"></span>33892</td>
+<td class="instruction">DEFB 24</td>
+<td class="comment-1" rowspan="1">Draw 2 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33893"></span>33893</td>
+<td class="instruction">DEFB 183,7</td>
+<td class="comment-1" rowspan="1">Return to <a href="33859.html#33892">33892</a> while any repeats remain, then start a loop with 7 repeats.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33895"></span>33895</td>
+<td class="instruction">DEFB 129</td>
+<td class="comment-1" rowspan="1">Draw 2 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33896"></span>33896</td>
+<td class="instruction">DEFB 139</td>
+<td class="comment-1" rowspan="1">Draw 1 pixel, then return to <a href="33859.html#33895">33895</a> while any repeats remain.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33897"></span>33897</td>
+<td class="instruction">DEFB 135,18</td>
+<td class="comment-1" rowspan="1">Draw 1 pixel, then start a loop with 18 repeats.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33899"></span>33899</td>
+<td class="instruction">DEFB 75</td>
+<td class="comment-1" rowspan="1">Draw 1 pixel, then return to <a href="33859.html#33899">33899</a> while any repeats remain.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33900"></span>33900</td>
+<td class="instruction">DEFB 136,137,137,152,153,153,20</td>
+<td class="comment-1" rowspan="1">Draw 14 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33907"></span>33907</td>
+<td class="instruction">DEFB 23,6</td>
+<td class="comment-1" rowspan="1">Draw 1 pixel, then start a loop with 6 repeats.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33909"></span>33909</td>
+<td class="instruction">DEFB 75</td>
+<td class="comment-1" rowspan="1">Draw 1 pixel, then return to <a href="33859.html#33909">33909</a> while any repeats remain.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33910"></span>33910</td>
+<td class="instruction">DEFB 153,25,153,152,132,68,84,89</td>
+<td class="comment-1" rowspan="4">Draw 56 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33918"></span>33918</td>
+<td class="instruction">DEFB 24,153,136,137,136,68,69,65</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33926"></span>33926</td>
+<td class="instruction">DEFB 17,153,153,137,153,153,150,68</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33934"></span>33934</td>
+<td class="instruction">DEFB 69,65,17,25</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33938"></span>33938</td>
+<td class="instruction">DEFB 23,5</td>
+<td class="comment-1" rowspan="1">Draw 1 pixel, then start a loop with 5 repeats.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33940"></span>33940</td>
+<td class="instruction">DEFB 155</td>
+<td class="comment-1" rowspan="1">Draw 1 pixel, then return to <a href="33859.html#33940">33940</a> while any repeats remain.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33941"></span>33941</td>
+<td class="instruction">DEFB 137,152,152</td>
+<td class="comment-1" rowspan="1">Draw 6 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33944"></span>33944</td>
+<td class="instruction">DEFB 7,4</td>
+<td class="comment-1" rowspan="1">Start a loop with 4 repeats.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33946"></span>33946</td>
+<td class="instruction">DEFB 152</td>
+<td class="comment-1" rowspan="1">Draw 2 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33947"></span>33947</td>
+<td class="instruction">DEFB 139</td>
+<td class="comment-1" rowspan="1">Draw 1 pixel, then return to <a href="33859.html#33946">33946</a> while any repeats remain.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33948"></span>33948</td>
+<td class="instruction">DEFB 136</td>
+<td class="comment-1" rowspan="1">Draw 2 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33949"></span>33949</td>
+<td class="instruction">DEFB 7,7</td>
+<td class="comment-1" rowspan="1">Start a loop with 7 repeats.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33951"></span>33951</td>
+<td class="instruction">DEFB 75</td>
+<td class="comment-1" rowspan="1">Draw 1 pixel, then return to <a href="33859.html#33951">33951</a> while any repeats remain.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33952"></span>33952</td>
+<td class="instruction">DEFB 23,10</td>
+<td class="comment-1" rowspan="1">Draw 1 pixel, then start a loop with 10 repeats.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33954"></span>33954</td>
+<td class="instruction">DEFB 75</td>
+<td class="comment-1" rowspan="1">Draw 1 pixel, then return to <a href="33859.html#33954">33954</a> while any repeats remain.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33955"></span>33955</td>
+<td class="instruction">DEFB 135,3</td>
+<td class="comment-1" rowspan="1">Draw 1 pixel, then start a loop with 3 repeats.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33957"></span>33957</td>
+<td class="instruction">DEFB 152</td>
+<td class="comment-1" rowspan="1">Draw 2 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33958"></span>33958</td>
+<td class="instruction">DEFB 185</td>
+<td class="comment-1" rowspan="1">Return to <a href="33859.html#33957">33957</a> while any repeats remain, then draw 1 pixel.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33959"></span>33959</td>
+<td class="instruction">DEFB 153,152</td>
+<td class="comment-1" rowspan="1">Draw 4 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33961"></span>33961</td>
+<td class="instruction">DEFB 151,5</td>
+<td class="comment-1" rowspan="1">Draw 1 pixel, then start a loop with 5 repeats.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33963"></span>33963</td>
+<td class="instruction">DEFB 27</td>
+<td class="comment-1" rowspan="1">Draw 1 pixel, then return to <a href="33859.html#33963">33963</a> while any repeats remain.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33964"></span>33964</td>
+<td class="instruction">DEFB 85,68,100,102,34,34,170,137</td>
+<td class="comment-1" rowspan="2">Draw 26 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33972"></span>33972</td>
+<td class="instruction">DEFB 17,84,70,68,100</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33977"></span>33977</td>
+<td class="instruction">DEFB 13,2</td>
+<td class="comment-1" rowspan="1">Set the pen delay to 2.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33979"></span>33979</td>
+<td class="instruction">DEFB 7,30</td>
+<td class="comment-1" rowspan="1">Start a loop with 30 repeats.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33981"></span>33981</td>
+<td class="instruction">DEFB 107</td>
+<td class="comment-1" rowspan="1">Draw 1 pixel, then return to <a href="33859.html#33981">33981</a> while any repeats remain.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33982"></span>33982</td>
+<td class="instruction">DEFB 65</td>
+<td class="comment-1" rowspan="1">Draw 2 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33983"></span>33983</td>
+<td class="instruction">DEFB 23,11</td>
+<td class="comment-1" rowspan="1">Draw 1 pixel, then start a loop with 11 repeats.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33985"></span>33985</td>
+<td class="instruction">DEFB 153</td>
+<td class="comment-1" rowspan="1">Draw 2 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33986"></span>33986</td>
+<td class="instruction">DEFB 27</td>
+<td class="comment-1" rowspan="1">Draw 1 pixel, then return to <a href="33859.html#33985">33985</a> while any repeats remain.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33987"></span>33987</td>
+<td class="instruction">DEFB 87,20</td>
+<td class="comment-1" rowspan="1">Draw 1 pixel, then start a loop with 20 repeats.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33989"></span>33989</td>
+<td class="instruction">DEFB 107</td>
+<td class="comment-1" rowspan="1">Draw 1 pixel, then return to <a href="33859.html#33989">33989</a> while any repeats remain.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33990"></span>33990</td>
+<td class="instruction">DEFB 69</td>
+<td class="comment-1" rowspan="1">Draw 2 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33991"></span>33991</td>
+<td class="instruction">DEFB 7,4</td>
+<td class="comment-1" rowspan="1">Start a loop with 4 repeats.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33993"></span>33993</td>
+<td class="instruction">DEFB 145</td>
+<td class="comment-1" rowspan="1">Draw 2 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33994"></span>33994</td>
+<td class="instruction">DEFB 155</td>
+<td class="comment-1" rowspan="1">Draw 1 pixel, then return to <a href="33859.html#33993">33993</a> while any repeats remain.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33995"></span>33995</td>
+<td class="instruction">DEFB 25,17,153,17</td>
+<td class="comment-1" rowspan="1">Draw 8 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33999"></span>33999</td>
+<td class="instruction">DEFB 31</td>
+<td class="comment-1" rowspan="1">Draw 1 pixel, then finish.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="33618.html">33618</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#33859">Map</a></td>
+<td class="next">
+Next: <a href="34000.html">34000</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../../asm/8443.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

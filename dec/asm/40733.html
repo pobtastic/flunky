@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Routine at 40733</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Routine at 40733. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Routine at 40733" />
+<meta property="og:description" content="Flunky: Routine at 40733. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/40733.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/40733.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Routine at 40733",
+"name": "Flunky: Routine at 40733",
+"description": "Flunky: Routine at 40733. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/40733.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 40733"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/40733.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="40684.html">40684</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#40733">Map</a></td>
+<td class="next">
+Next: <a href="40787.html">40787</a>
+</td>
+</tr>
+</table>
+<div class="description">40733: Move Away</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="43036.html">Script_MoveGuardAway</a>.
+</div>
+<div class="paragraph">
+Script instruction 4: moves the entity one step into the screen, with any object that it is carrying. On stairs only the height changes. If the entity is busy it goes through the door that it is touching instead.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Script_MoveAway</td>
+<td class="address-2"><span id="40733"></span>40733</td>
+<td class="instruction">BIT 0,(IX+9)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="40825.html">GoThrough_BackDoor</a> if the entity is busy, because it is using a door.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40737"></span>40737</td>
+<td class="instruction">JP NZ,<a href="40825.html">GoThrough_BackDoor</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40740"></span>40740</td>
+<td class="instruction">BIT 4,(IX+9)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="40733.html#40766">Script_MoveAway_Entity</a> if it isn't carrying anything.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40744"></span>40744</td>
+<td class="instruction">JP Z,<a href="40733.html#40766">Script_MoveAway_Entity</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40747"></span>40747</td>
+<td class="instruction">LD IY,(28096)</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IY</span> at the object being carried.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40751"></span>40751</td>
+<td class="instruction">BIT 5,(IX+9)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="40733.html#40760">Script_MoveAway_Object</a> if the entity is on the stairs.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40755"></span>40755</td>
+<td class="instruction">JR NZ,<a href="40733.html#40760">Script_MoveAway_Object</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40757"></span>40757</td>
+<td class="instruction">INC (IY+1)</td>
+<td class="comment-1" rowspan="1">Increase the depth of the object by one.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="40760"></span>
+<div class="comments">
+<div class="paragraph">
+The object has to follow the entity.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Script_MoveAway_Object</td>
+<td class="address-2"><span id="40760"></span>40760</td>
+<td class="instruction">DEC (IY+4)</td>
+<td class="comment-1" rowspan="2">Move the object up by one character.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40763"></span>40763</td>
+<td class="instruction">DEC (IY+6)</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="40766"></span>
+<div class="comments">
+<div class="paragraph">
+Now move the entity itself.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Script_MoveAway_Entity</td>
+<td class="address-2"><span id="40766"></span>40766</td>
+<td class="instruction">BIT 5,(IX+9)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="40733.html#40775">Script_MoveAway_Height</a> if the entity is on the stairs.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40770"></span>40770</td>
+<td class="instruction">JR NZ,<a href="40733.html#40775">Script_MoveAway_Height</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40772"></span>40772</td>
+<td class="instruction">INC (IX+1)</td>
+<td class="comment-1" rowspan="1">Increase the depth of the entity by one.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="40775"></span>
+<div class="comments">
+<div class="paragraph">
+Moving away also moves the entity up the screen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Script_MoveAway_Height</td>
+<td class="address-2"><span id="40775"></span>40775</td>
+<td class="instruction">DEC (IX+4)</td>
+<td class="comment-1" rowspan="2">Move the entity up by one character.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40778"></span>40778</td>
+<td class="instruction">DEC (IX+6)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40781"></span>40781</td>
+<td class="instruction">CALL <a href="41319.html#41324">Test_Stairs_MovingAway</a></td>
+<td class="comment-1" rowspan="1">Call <a href="41319.html#41324">Test_Stairs_MovingAway</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40784"></span>40784</td>
+<td class="instruction">JP <a href="40142.html">AdvanceScriptInstruction</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="40142.html">AdvanceScriptInstruction</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="40684.html">40684</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#40733">Map</a></td>
+<td class="next">
+Next: <a href="40787.html">40787</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../../asm/9F1D.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

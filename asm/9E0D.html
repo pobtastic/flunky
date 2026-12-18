@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Routine at 9E0D</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Routine at 9E0D. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Routine at 9E0D" />
+<meta property="og:description" content="Flunky: Routine at 9E0D. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/9E0D.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/9E0D.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Routine at 9E0D",
+"name": "Flunky: Routine at 9E0D",
+"description": "Flunky: Routine at 9E0D. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/9E0D.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 9E0D"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/9E0D.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="9E09.html">9E09</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#9e0d">Map</a></td>
+<td class="next">
+Next: <a href="9E2A.html">9E2A</a>
+</td>
+</tr>
+</table>
+<div class="description">9E0D: Set Direction Away</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Script instruction 0D: sets the direction of movement to into the screen (bit 3 of *<span class="register">IX</span>+0B).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Script_SetDirectionAway</td>
+<td class="address-2"><span id="9e0d"></span>9E0D</td>
+<td class="instruction">LD E,$08</td>
+<td class="comment-1" rowspan="1">Use direction 08.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9e0f"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routines at <a href="9E01.html">Script_SetDirectionRight</a>, <a href="9E05.html">Script_SetDirectionLeft</a> and <a href="9E09.html">Script_SetDirectionCloser</a>.
+</div>
+<div class="paragraph">
+The instructions for the other directions carry on from here.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Set_Direction</td>
+<td class="address-2"><span id="9e0f"></span>9E0F</td>
+<td class="instruction">LD A,(IX+$08)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="9E0D.html#9e1e">Set_Direction_Write</a> if the entity isn't Flunky (1F).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9e12"></span>9E12</td>
+<td class="instruction">CP $1F</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9e14"></span>9E14</td>
+<td class="instruction">JR NZ,<a href="9E0D.html#9e1e">Set_Direction_Write</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9e16"></span>9E16</td>
+<td class="instruction">LD A,($6D83)</td>
+<td class="comment-1" rowspan="3">Show that Flunky has moved, with bit 1 of *<a href="6D83.html">GameFlags</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9e19"></span>9E19</td>
+<td class="instruction">SET 1,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9e1b"></span>9E1B</td>
+<td class="instruction">LD ($6D83),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9e1e"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="9DFD.html">Script_SetDirectionNone</a>.
+</div>
+<div class="paragraph">
+The direction shares its byte with the sides that the entity can be touched from, so only replace the low bits.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Set_Direction_Write</td>
+<td class="address-2"><span id="9e1e"></span>9E1E</td>
+<td class="instruction">LD A,(IX+$0B)</td>
+<td class="comment-1" rowspan="1">Fetch the byte that holds the direction.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9e21"></span>9E21</td>
+<td class="instruction">AND %11110000</td>
+<td class="comment-1" rowspan="1">Keep only bits 4-7.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9e23"></span>9E23</td>
+<td class="instruction">ADD A,E</td>
+<td class="comment-1" rowspan="2">Merge in the new direction, and write it back.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9e24"></span>9E24</td>
+<td class="instruction">LD (IX+$0B),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9e27"></span>9E27</td>
+<td class="instruction">JP <a href="9CCE.html">AdvanceScriptInstruction</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="9CCE.html">AdvanceScriptInstruction</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="9E09.html">9E09</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#9e0d">Map</a></td>
+<td class="next">
+Next: <a href="9E2A.html">9E2A</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../dec/asm/40461.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

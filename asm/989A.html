@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Routine at 989A</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Routine at 989A. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Routine at 989A" />
+<meta property="og:description" content="Flunky: Routine at 989A. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/989A.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/989A.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Routine at 989A",
+"name": "Flunky: Routine at 989A",
+"description": "Flunky: Routine at 989A. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/989A.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 989A"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/989A.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="9878.html">9878</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#989a">Map</a></td>
+<td class="next">
+Next: <a href="9945.html">9945</a>
+</td>
+</tr>
+</table>
+<div class="description">989A: Process Layout</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="9A3A.html">Layout_JumpIfFlunkyHit</a>, <a href="9A4A.html">Layout_JumpIfFlunkyCarrying</a>, <a href="9AF9.html">Layout_MovePosition</a>, <a href="9B08.html">Layout_MoveBasePosition</a> and <a href="9B1A.html">Layout_CallLayout</a>.
+</div>
+<div class="paragraph">
+Works through the graphic layout data for an entity. Each entry is either an instruction, or a tile with an attribute and a movement. <a href="989A.html">Process_Layout</a> moves past two bytes first, and <a href="989A.html#989c">Process_Layout_SkipByte</a> moves past one.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">B</td>
+<td class="register-desc">01 if the display buffer address in <span class="register">DE</span> is still right, or 00 if it has to be worked out again</td>
+</tr>
+<tr>
+<td class="register">H</td>
+<td class="register-desc">Column</td>
+</tr>
+<tr>
+<td class="register">IX</td>
+<td class="register-desc">Address of the graphic layout data</td>
+</tr>
+<tr>
+<td class="register">L</td>
+<td class="register-desc">Row</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Process_Layout</td>
+<td class="address-2"><span id="989a"></span>989A</td>
+<td class="instruction">INC IX</td>
+<td class="comment-1" rowspan="1">Move past one byte.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="989c"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routines at <a href="9A6A.html">Layout_SetSound</a>, <a href="9A75.html">Layout_SetAttribute</a> and <a href="9A80.html">Layout_SetGraphicSet</a>.
+</div>
+<div class="paragraph">
+This entry point moves past a single byte.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Process_Layout_SkipByte</td>
+<td class="address-2"><span id="989c"></span>989C</td>
+<td class="instruction">INC IX</td>
+<td class="comment-1" rowspan="1">Move past one byte.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="989e"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routines at <a href="9878.html">Draw_Entity</a>, <a href="9997.html">Layout_ShootRight</a>, <a href="9A5A.html">Layout_SkipRandomEntries</a>, <a href="9A8B.html">Layout_SetRandomTile</a>, <a href="9AA9.html">Layout_ChangeTileAfterDelay</a>, <a href="9AB9.html">Layout_ChangeAttributeAfterDelay</a>, <a href="9B1A.html">Layout_CallLayout</a>, <a href="9B2F.html">Layout_JumpToLayout</a>, <a href="9B3D.html">Layout_JumpToRandomLayoutAfterDelay</a>, <a href="9BA5.html">Layout_StartFirstLoop</a>, <a href="9BB6.html">Layout_EndFirstLoop</a>, <a href="9BC9.html">Layout_StartSecondLoop</a>, <a href="9BDA.html">Layout_EndSecondLoop</a> and <a href="9BED.html">Layout_SkipLostLives</a>.
+</div>
+<div class="paragraph">
+This entry point starts from the current byte.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Process_Layout_Next</td>
+<td class="address-2"><span id="989e"></span>989E</td>
+<td class="instruction">LD A,(IX+$00)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="9945.html">Jump_GraphicLayoutRoutine</a> if this is an instruction (E6 or more).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="98a1"></span>98A1</td>
+<td class="instruction">CP $E6</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="98a3"></span>98A3</td>
+<td class="instruction">JP NC,<a href="9945.html">Jump_GraphicLayoutRoutine</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="98a6"></span>
+<div class="comments">
+<div class="paragraph">
+Only draw the tile if it is on the screen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="98a6"></span>98A6</td>
+<td class="instruction">LD A,H</td>
+<td class="comment-1" rowspan="3">Jump to <a href="989A.html#9932">Process_Layout_SkipTile</a> if the column is outside the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="98a7"></span>98A7</td>
+<td class="instruction">CP $20</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="98a9"></span>98A9</td>
+<td class="instruction">JP NC,<a href="989A.html#9932">Process_Layout_SkipTile</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="98ac"></span>98AC</td>
+<td class="instruction">LD A,L</td>
+<td class="comment-1" rowspan="3">Jump to <a href="989A.html#9932">Process_Layout_SkipTile</a> if the row is outside the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="98ad"></span>98AD</td>
+<td class="instruction">CP $18</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="98af"></span>98AF</td>
+<td class="instruction">JP NC,<a href="989A.html#9932">Process_Layout_SkipTile</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="98b2"></span>98B2</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the column and the row on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="98b3"></span>98B3</td>
+<td class="instruction">DEC B</td>
+<td class="comment-1" rowspan="2">Jump to <a href="989A.html#98ce">Process_Layout_Cell</a> if the display buffer address is still right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="98b4"></span>98B4</td>
+<td class="instruction">JP Z,<a href="989A.html#98ce">Process_Layout_Cell</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="98b7"></span>98B7</td>
+<td class="instruction">LD A,H</td>
+<td class="comment-1" rowspan="4">Multiply the column by three, because each cell uses three bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="98b8"></span>98B8</td>
+<td class="instruction">ADD A,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="98b9"></span>98B9</td>
+<td class="instruction">ADD A,H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="98ba"></span>98BA</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="98bb"></span>98BB</td>
+<td class="instruction">LD A,L</td>
+<td class="comment-1" rowspan="10">Find the offset of the row in the table at <a href="9475.html">Table_DisplayBufferRows</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="98bc"></span>98BC</td>
+<td class="instruction">ADD A,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="98bd"></span>98BD</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="98be"></span>98BE</td>
+<td class="instruction">LD D,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="98c0"></span>98C0</td>
+<td class="instruction">LD B,D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="98c1"></span>98C1</td>
+<td class="instruction">LD HL,$9475</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="98c4"></span>98C4</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="98c5"></span>98C5</td>
+<td class="instruction">LD E,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="98c6"></span>98C6</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="98c7"></span>98C7</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="98c8"></span>
+<div class="comments">
+<div class="paragraph">
+The address in this instruction is set by <a href="9836.html">PopulatePrimaryDisplay_LayoutData</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Process_Layout_BufferAddress</td>
+<td class="address-1"><span id="98c8"></span>98C8</td>
+<td class="instruction">LD HL,$0000</td>
+<td class="comment-1" rowspan="4">Add both offsets to the address of the primary display buffer, and store the result in <span class="register">DE</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="98cb"></span>98CB</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="98cc"></span>98CC</td>
+<td class="instruction">ADD HL,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="98cd"></span>98CD</td>
+<td class="instruction">EX DE,HL</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="98ce"></span>
+<div class="comments">
+<div class="paragraph">
+The display buffer address in <span class="register">DE</span> is right by now.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Process_Layout_Cell</td>
+<td class="address-2"><span id="98ce"></span>98CE</td>
+<td class="instruction">LD A,(DE)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="989A.html#9931">Process_Layout_SkipCell</a> if this cell is outside the room (FF).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="98cf"></span>98CF</td>
+<td class="instruction">INC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="98d0"></span>98D0</td>
+<td class="instruction">JP Z,<a href="989A.html#9931">Process_Layout_SkipCell</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="98d3"></span>98D3</td>
+<td class="instruction">LD A,($6D95)</td>
+<td class="comment-1" rowspan="3">Write the current graphic set to the display buffer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="98d6"></span>98D6</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="98d7"></span>98D7</td>
+<td class="instruction">INC DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="98d8"></span>98D8</td>
+<td class="instruction">LD A,(IX+$00)</td>
+<td class="comment-1" rowspan="3">Write the tile to the display buffer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="98db"></span>98DB</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="98dc"></span>98DC</td>
+<td class="instruction">INC DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="98dd"></span>98DD</td>
+<td class="instruction">LD A,($6D97)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="989A.html#98e8">Process_Layout_Attribute</a> if there is a current attribute.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="98e0"></span>98E0</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="98e1"></span>98E1</td>
+<td class="instruction">JR NZ,<a href="989A.html#98e8">Process_Layout_Attribute</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="98e3"></span>98E3</td>
+<td class="instruction">INC IX</td>
+<td class="comment-1" rowspan="2">Otherwise, load the attribute from the layout data.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="98e5"></span>98E5</td>
+<td class="instruction">LD A,(IX+$00)</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="98e8"></span>
+<div class="comments">
+<div class="paragraph">
+A tile without its own paper colour is drawn over whatever is behind it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Process_Layout_Attribute</td>
+<td class="address-2"><span id="98e8"></span>98E8</td>
+<td class="instruction">BIT 7,(IX+$01)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="989A.html#990a">Process_Layout_WriteAttribute</a> if the tile is to be mirrored, which keeps the attribute as it is.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="98ec"></span>98EC</td>
+<td class="instruction">JP NZ,<a href="989A.html#990a">Process_Layout_WriteAttribute</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="98ef"></span>98EF</td>
+<td class="instruction">LD L,A</td>
+<td class="comment-1" rowspan="1">Store the attribute in <span class="register">L</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="98f0"></span>98F0</td>
+<td class="instruction">AND %00111000</td>
+<td class="comment-1" rowspan="1">Keep only bits 3-5.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="98f2"></span>98F2</td>
+<td class="instruction">LD A,L</td>
+<td class="comment-1" rowspan="1">Restore the attribute.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="98f3"></span>98F3</td>
+<td class="instruction">JP NZ,<a href="989A.html#990a">Process_Layout_WriteAttribute</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="989A.html#990a">Process_Layout_WriteAttribute</a> if it has its own paper colour.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="98f6"></span>
+<div class="comments">
+<div class="paragraph">
+Take the paper colour from whatever has already been drawn in this cell.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="98f6"></span>98F6</td>
+<td class="instruction">AND %11000000</td>
+<td class="comment-1" rowspan="1">Keep only bits 6-7.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="98f8"></span>98F8</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">Store these in <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="98f9"></span>98F9</td>
+<td class="instruction">LD A,L</td>
+<td class="comment-1" rowspan="1">Restore the attribute.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="98fa"></span>98FA</td>
+<td class="instruction">AND %00111111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-5.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="98fc"></span>98FC</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1">Store these in <span class="register">C</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="98fd"></span>98FD</td>
+<td class="instruction">LD A,(DE)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="989A.html#9906">Process_Layout_Paper</a> if the tile that is there already isn't solid ink.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="98fe"></span>98FE</td>
+<td class="instruction">BIT 6,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9900"></span>9900</td>
+<td class="instruction">JP Z,<a href="989A.html#9906">Process_Layout_Paper</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9903"></span>9903</td>
+<td class="instruction">ADD A,A</td>
+<td class="comment-1" rowspan="3">Move its ink colour to the position of the paper colour.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9904"></span>9904</td>
+<td class="instruction">ADD A,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9905"></span>9905</td>
+<td class="instruction">ADD A,A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9906"></span>
+<div class="comments">
+<div class="paragraph">
+Use the paper colour of the tile that is already there.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Process_Layout_Paper</td>
+<td class="address-2"><span id="9906"></span>9906</td>
+<td class="instruction">AND %00111000</td>
+<td class="comment-1" rowspan="1">Keep only bits 3-5.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9908"></span>9908</td>
+<td class="instruction">OR B</td>
+<td class="comment-1" rowspan="2">Merge this with the rest of the attribute.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9909"></span>9909</td>
+<td class="instruction">OR C</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="990a"></span>
+<div class="comments">
+<div class="paragraph">
+The attribute is ready, so finish the cell.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Process_Layout_WriteAttribute</td>
+<td class="address-2"><span id="990a"></span>990A</td>
+<td class="instruction">LD (DE),A</td>
+<td class="comment-1" rowspan="1">Write the attribute to the display buffer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="990b"></span>990B</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the column and the row from the stack.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="990c"></span>
+<div class="comments">
+<div class="paragraph">
+The last byte holds the movement to the next tile.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="990c"></span>990C</td>
+<td class="instruction">LD A,(IX+$01)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="9AF0.html">Layout_End</a> if the layout is complete (FF).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="990f"></span>990F</td>
+<td class="instruction">CP $FF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9911"></span>9911</td>
+<td class="instruction">JP Z,<a href="9AF0.html">Layout_End</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9914"></span>9914</td>
+<td class="instruction">AND %01111111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-6.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9916"></span>9916</td>
+<td class="instruction">SUB $21</td>
+<td class="comment-1" rowspan="1">Work out the movement from the byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9918"></span>9918</td>
+<td class="instruction">JP Z,<a href="989A.html#9927">Process_Layout_MoveRight</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="989A.html#9927">Process_Layout_MoveRight</a> if it is one column to the right.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="991b"></span>
+<div class="comments">
+<div class="paragraph">
+A movement of less than 21 goes down to the next row.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Process_Layout_Move</td>
+<td class="address-2"><span id="991b"></span>991B</td>
+<td class="instruction">JP NC,<a href="989A.html#991f">Process_Layout_MoveColumn</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="989A.html#991f">Process_Layout_MoveColumn</a> if the next tile is on the same row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="991e"></span>991E</td>
+<td class="instruction">INC L</td>
+<td class="comment-1" rowspan="1">Move down by one row.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="991f"></span>
+<div class="comments">
+<div class="paragraph">
+The next tile could be anywhere, so forget the display buffer address.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Process_Layout_MoveColumn</td>
+<td class="address-2"><span id="991f"></span>991F</td>
+<td class="instruction">INC A</td>
+<td class="comment-1" rowspan="3">Add the movement to the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9920"></span>9920</td>
+<td class="instruction">ADD A,H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9921"></span>9921</td>
+<td class="instruction">LD H,A</td>
+</tr>
+<tr>
+<td class="asm-label">Process_Layout_0</td>
+<td class="address-2"><span id="9922"></span>9922</td>
+<td class="instruction">LD B,$00</td>
+<td class="comment-1" rowspan="1">The display buffer address has to be worked out again.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9924"></span>9924</td>
+<td class="instruction">JP <a href="989A.html#989a">Process_Layout</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="989A.html">Process_Layout</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9927"></span>
+<div class="comments">
+<div class="paragraph">
+The next tile is in the next cell along, so there is no need to work out its address.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Process_Layout_MoveRight</td>
+<td class="address-2"><span id="9927"></span>9927</td>
+<td class="instruction">INC DE</td>
+<td class="comment-1" rowspan="1">Move on to the next cell in the display buffer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9928"></span>9928</td>
+<td class="instruction">INC H</td>
+<td class="comment-1" rowspan="1">Move right by one column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9929"></span>9929</td>
+<td class="instruction">JP Z,<a href="989A.html#9922">Process_Layout_0</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="989A.html#9922">Process_Layout_0</a> if the column has reached zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="992c"></span>992C</td>
+<td class="instruction">LD B,$01</td>
+<td class="comment-1" rowspan="1">The display buffer address is still right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="992e"></span>992E</td>
+<td class="instruction">JP <a href="989A.html#989a">Process_Layout</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="989A.html">Process_Layout</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9931"></span>
+<div class="comments">
+<div class="paragraph">
+Nothing is drawn in a cell that is outside the room.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Process_Layout_SkipCell</td>
+<td class="address-2"><span id="9931"></span>9931</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the column and the row from the stack.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9932"></span>
+<div class="comments">
+<div class="paragraph">
+This tile isn't drawn, but its movement still counts.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Process_Layout_SkipTile</td>
+<td class="address-2"><span id="9932"></span>9932</td>
+<td class="instruction">LD A,($6D97)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="989A.html#993b">Process_Layout_SkipMovement</a> if there is a current attribute.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9935"></span>9935</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9936"></span>9936</td>
+<td class="instruction">JP NZ,<a href="989A.html#993b">Process_Layout_SkipMovement</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9939"></span>9939</td>
+<td class="instruction">INC IX</td>
+<td class="comment-1" rowspan="1">Move past the attribute in the layout data.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="993b"></span>
+<div class="comments">
+<div class="paragraph">
+Work out where the next tile goes.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Process_Layout_SkipMovement</td>
+<td class="address-2"><span id="993b"></span>993B</td>
+<td class="instruction">LD A,(IX+$01)</td>
+<td class="comment-1" rowspan="1">Fetch the movement.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="993e"></span>993E</td>
+<td class="instruction">AND %01111111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-6.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9940"></span>9940</td>
+<td class="instruction">SUB $21</td>
+<td class="comment-1" rowspan="1">Work out the movement from the byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9942"></span>9942</td>
+<td class="instruction">JP <a href="989A.html#991b">Process_Layout_Move</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="989A.html#991b">Process_Layout_Move</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="9878.html">9878</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#989a">Map</a></td>
+<td class="next">
+Next: <a href="9945.html">9945</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../dec/asm/39066.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

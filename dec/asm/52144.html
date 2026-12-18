@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Routine at 52144</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Routine at 52144. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Routine at 52144" />
+<meta property="og:description" content="Flunky: Routine at 52144. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/52144.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/52144.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Routine at 52144",
+"name": "Flunky: Routine at 52144",
+"description": "Flunky: Routine at 52144. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/52144.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 52144"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/52144.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="52094.html">52094</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#52144">Map</a></td>
+<td class="next">
+Next: <a href="52173.html">52173</a>
+</td>
+</tr>
+</table>
+<div class="description">52144: Make Corgi Bark</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Script instruction 61: makes a corgi that has noticed the meat bark, one time in four. Otherwise it skips the next two words of the script, which hold the bark.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Script_MakeCorgiBark</td>
+<td class="address-2"><span id="52144"></span>52144</td>
+<td class="instruction">LD A,(28045)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="52144.html#52166">Script_MakeCorgiBark_Skip</a> if the corgi isn't interested in the meat.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52147"></span>52147</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52148"></span>52148</td>
+<td class="instruction">JR Z,<a href="52144.html#52166">Script_MakeCorgiBark_Skip</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52150"></span>52150</td>
+<td class="instruction">LD A,4</td>
+<td class="comment-1" rowspan="2">Pick a random number from 0 to 3 using <a href="38234.html">Get_RandomNumber</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52152"></span>52152</td>
+<td class="instruction">CALL <a href="38234.html">Get_RandomNumber</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52155"></span>52155</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="52144.html#52166">Script_MakeCorgiBark_Skip</a> unless it is 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52156"></span>52156</td>
+<td class="instruction">JR NZ,<a href="52144.html#52166">Script_MakeCorgiBark_Skip</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="52158"></span>
+<div class="comments">
+<div class="paragraph">
+<audio controls="" src="../../audio/bark.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../../audio/bark.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52158"></span>52158</td>
+<td class="instruction">LD A,14</td>
+<td class="comment-1" rowspan="2">Request sound 14 using <a href="55449.html">Set_PendingSound</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52160"></span>52160</td>
+<td class="instruction">CALL <a href="55449.html">Set_PendingSound</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52163"></span>52163</td>
+<td class="instruction">JP <a href="40142.html">AdvanceScriptInstruction</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="40142.html">AdvanceScriptInstruction</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="52166"></span>
+<div class="comments">
+<div class="paragraph">
+The corgi stays quiet this time.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Script_MakeCorgiBark_Skip</td>
+<td class="address-2"><span id="52166"></span>52166</td>
+<td class="instruction">LD BC,4</td>
+<td class="comment-1" rowspan="2">Skip the next two words of the script.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52169"></span>52169</td>
+<td class="instruction">ADD HL,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52170"></span>52170</td>
+<td class="instruction">JP <a href="40142.html">AdvanceScriptInstruction</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="40142.html">AdvanceScriptInstruction</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="52094.html">52094</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#52144">Map</a></td>
+<td class="next">
+Next: <a href="52173.html">52173</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../../asm/CBB0.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

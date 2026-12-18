@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Routine at 89FD</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Routine at 89FD. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Routine at 89FD" />
+<meta property="og:description" content="Flunky: Routine at 89FD. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/89FD.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/89FD.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Routine at 89FD",
+"name": "Flunky: Routine at 89FD",
+"description": "Flunky: Routine at 89FD. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/89FD.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 89FD"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/89FD.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="89F5.html">89F5</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#89fd">Map</a></td>
+<td class="next">
+Next: <a href="8A27.html">8A27</a>
+</td>
+</tr>
+</table>
+<div class="description">89FD: End Game</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="A6A8.html">Update_Guard</a>.
+</div>
+<div class="paragraph">
+Prints the last message, and then starts a new game. <a href="89FD.html">End_Game</a> is for when Flunky has run out of lives, and <a href="89FD.html#8a01">End_Game_TimeUp</a> is for when the time is up.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">End_Game</td>
+<td class="address-2"><span id="89fd"></span>89FD</td>
+<td class="instruction">LD B,$0A</td>
+<td class="comment-1" rowspan="1">Use message 0A ("A lifeless Flunky").</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="89ff"></span>89FF</td>
+<td class="instruction">JR <a href="89FD.html#8a03">End_Game_Message</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="89FD.html#8a03">End_Game_Message</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8a01"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="89D3.html">Update_Timer</a>.
+</div>
+<div class="paragraph">
+Flunky has run out of time.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">End_Game_TimeUp</td>
+<td class="address-2"><span id="8a01"></span>8A01</td>
+<td class="instruction">LD B,$02</td>
+<td class="comment-1" rowspan="1">Use message 02 ("Time up, Flunky").</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8a03"></span>
+<div class="comments">
+<div class="paragraph">
+Wipe the room, and then show the message for a while.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">End_Game_Message</td>
+<td class="address-2"><span id="8a03"></span>8A03</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Stash the message on the stack.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8a04"></span>
+<div class="comments">
+<div class="paragraph">
+<audio controls="" src="../audio/room-wipe.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/room-wipe.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8a04"></span>8A04</td>
+<td class="instruction">LD A,$03</td>
+<td class="comment-1" rowspan="3">Play sound 03 using <a href="D899.html">Set_PendingSound</a> and <a href="D956.html">Play_PendingSound</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8a06"></span>8A06</td>
+<td class="instruction">CALL <a href="D899.html">Set_PendingSound</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8a09"></span>8A09</td>
+<td class="instruction">CALL <a href="D956.html">Play_PendingSound</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8a0c"></span>8A0C</td>
+<td class="instruction">CALL <a href="8571.html">Wipe_Room</a></td>
+<td class="comment-1" rowspan="1">Call <a href="8571.html">Wipe_Room</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8a0f"></span>8A0F</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the message from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8a10"></span>8A10</td>
+<td class="instruction">LD HL,$5960</td>
+<td class="comment-1" rowspan="3">Print the message at 5960 (attribute buffer) using <a href="DA88.html">Handler_Messaging</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8a13"></span>8A13</td>
+<td class="instruction">LD ($6DC2),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8a16"></span>8A16</td>
+<td class="instruction">CALL <a href="DA88.html">Handler_Messaging</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8a19"></span>8A19</td>
+<td class="instruction">CALL <a href="92B5.html">Update_HighScore</a></td>
+<td class="comment-1" rowspan="1">Call <a href="92B5.html">Update_HighScore</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8a1c"></span>8A1C</td>
+<td class="instruction">LD B,$0A</td>
+<td class="comment-1" rowspan="2">Wait for a while using <a href="88C6.html">Pause_Game</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8a1e"></span>8A1E</td>
+<td class="instruction">CALL <a href="88C6.html">Pause_Game</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8a21"></span>8A21</td>
+<td class="instruction">CALL <a href="8916.html">Reset_Game</a></td>
+<td class="comment-1" rowspan="1">Call <a href="8916.html">Reset_Game</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8a24"></span>8A24</td>
+<td class="instruction">JP <a href="882B.html#8832">Start_NewGame</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="882B.html#8832">Start_NewGame</a> to start a new game.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="89F5.html">89F5</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#89fd">Map</a></td>
+<td class="next">
+Next: <a href="8A27.html">8A27</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../dec/asm/35325.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

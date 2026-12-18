@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Routine at 39593</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Routine at 39593. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Routine at 39593" />
+<meta property="og:description" content="Flunky: Routine at 39593. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/39593.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/39593.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Routine at 39593",
+"name": "Flunky: Routine at 39593",
+"description": "Flunky: Routine at 39593. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/39593.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 39593"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/39593.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="39563.html">39563</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#39593">Map</a></td>
+<td class="next">
+Next: <a href="39609.html">39609</a>
+</td>
+</tr>
+</table>
+<div class="description">39593: Change Tile After Delay</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Layout instruction 245: when the timer in the next byte runs out, this picks a value at random from a list and writes it over the tile of the next entry. The other two bytes are the starting value for the timer and the length of the list.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">IX</td>
+<td class="register-desc">Address of first parameter in current graphic layout data instruction</td>
+</tr>
+</table>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">B</td>
+<td class="register-desc">Do-not-recalculate-display-buffer-address flag (0)</td>
+</tr>
+<tr>
+<td class="register">IX</td>
+<td class="register-desc">Address of next graphic layout data instruction to process</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Layout_ChangeTileAfterDelay</td>
+<td class="address-2"><span id="39593"></span>39593</td>
+<td class="instruction">LD B,0</td>
+<td class="comment-1" rowspan="1">The display buffer address has to be worked out again.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39595"></span>39595</td>
+<td class="instruction">DEC (IX+0)</td>
+<td class="comment-1" rowspan="1">Decrease the timer by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39598"></span>39598</td>
+<td class="instruction">JR NZ,<a href="39609.html#39616">Layout_ChangeAttributeAfterDelay_0</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="39609.html#39616">Layout_ChangeAttributeAfterDelay_0</a> if there is still some time left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39600"></span>39600</td>
+<td class="instruction">CALL <a href="39631.html">Restart_LayoutTimer</a></td>
+<td class="comment-1" rowspan="2">Restart the timer using <a href="39631.html">Restart_LayoutTimer</a>, and write the value that it picked over the tile of the next entry.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39603"></span>39603</td>
+<td class="instruction">LD (IX+0),E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39606"></span>39606</td>
+<td class="instruction">JP <a href="39066.html#39070">Process_Layout_Next</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="39066.html#39070">Process_Layout_Next</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="39563.html">39563</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#39593">Map</a></td>
+<td class="next">
+Next: <a href="39609.html">39609</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../../asm/9AA9.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

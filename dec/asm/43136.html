@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Routine at 43136</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Routine at 43136. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Routine at 43136" />
+<meta property="og:description" content="Flunky: Routine at 43136. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/43136.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/43136.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Routine at 43136",
+"name": "Flunky: Routine at 43136",
+"description": "Flunky: Routine at 43136. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/43136.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 43136"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/43136.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="43075.html">43075</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#43136">Map</a></td>
+<td class="next">
+Next: <a href="43193.html">43193</a>
+</td>
+</tr>
+</table>
+<div class="description">43136: Walk Guard Left</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="42664.html">Update_Guard</a>, <a href="43322.html">LineUp_GuardWithDoor</a> and <a href="43328.html">Walk_AroundObstacle</a>.
+</div>
+<div class="paragraph">
+Walks to the left, or around whatever is in the way.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">IX</td>
+<td class="register-desc">Address of the guard's state data</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Walk_GuardLeft</td>
+<td class="address-2"><span id="43136"></span>43136</td>
+<td class="instruction">CALL <a href="38416.html">Find_ObstacleOnLeft</a></td>
+<td class="comment-1" rowspan="1">Call <a href="38416.html">Find_ObstacleOnLeft</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43139"></span>43139</td>
+<td class="instruction">JR C,<a href="43136.html#43149">Walk_GuardLeft_TestEdge</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="43136.html#43149">Walk_GuardLeft_TestEdge</a> if there is nothing in the way.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43141"></span>43141</td>
+<td class="instruction">LD A,5</td>
+<td class="comment-1" rowspan="2">Write 5 to *<a href="28078.html">GuardDirection</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43143"></span>43143</td>
+<td class="instruction">LD (28078),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43146"></span>43146</td>
+<td class="instruction">JP <a href="43381.html">Change_GuardDepth</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="43381.html">Change_GuardDepth</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="43149"></span>
+<div class="comments">
+<div class="paragraph">
+The way is clear, so see whether the guard is leaving the room.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Walk_GuardLeft_TestEdge</td>
+<td class="address-2"><span id="43149"></span>43149</td>
+<td class="instruction">LD A,(28042)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="43136.html#43164">Walk_GuardLeft_OutOfView</a> if the player can't see this room.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43152"></span>43152</td>
+<td class="instruction">CP (IX+0)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43155"></span>43155</td>
+<td class="instruction">JR NZ,<a href="43136.html#43164">Walk_GuardLeft_OutOfView</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43157"></span>43157</td>
+<td class="instruction">LD A,100</td>
+<td class="comment-1" rowspan="2">Check whether the guard has gone completely past the left-hand edge.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43159"></span>43159</td>
+<td class="instruction">CP (IX+7)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43162"></span>43162</td>
+<td class="instruction">JR <a href="43136.html#43169">Walk_GuardLeft_NextRoom</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="43136.html#43169">Walk_GuardLeft_NextRoom</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="43164"></span>
+<div class="comments">
+<div class="paragraph">
+The player can't see this room, so the guard can leave as soon as he reaches the edge.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Walk_GuardLeft_OutOfView</td>
+<td class="address-2"><span id="43164"></span>43164</td>
+<td class="instruction">LD A,100</td>
+<td class="comment-1" rowspan="2">Check whether the guard has reached the left-hand edge.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43166"></span>43166</td>
+<td class="instruction">CP (IX+5)</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="43169"></span>
+<div class="comments">
+<div class="paragraph">
+The guard carries on into the room on the left if he has gone far enough.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Walk_GuardLeft_NextRoom</td>
+<td class="address-2"><span id="43169"></span>43169</td>
+<td class="instruction">JR C,<a href="43136.html#43177">Walk_GuardLeft_SetScript</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="43136.html#43177">Walk_GuardLeft_SetScript</a> if he hasn't.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43171"></span>43171</td>
+<td class="instruction">CALL <a href="38930.html#38936">Find_RoomOnLeft_OfEntity</a></td>
+<td class="comment-1" rowspan="1">Call <a href="38930.html#38936">Find_RoomOnLeft_OfEntity</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43174"></span>43174</td>
+<td class="instruction">CALL <a href="38806.html">Enter_RoomOnLeft</a></td>
+<td class="comment-1" rowspan="1">Call <a href="38806.html">Enter_RoomOnLeft</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="43177"></span>
+<div class="comments">
+<div class="paragraph">
+Carry on walking, or start if he isn't already.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Walk_GuardLeft_SetScript</td>
+<td class="address-2"><span id="43177"></span>43177</td>
+<td class="instruction">CALL <a href="43440.html">Make_GuardFootsteps</a></td>
+<td class="comment-1" rowspan="1">Call <a href="43440.html">Make_GuardFootsteps</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43180"></span>43180</td>
+<td class="instruction">BIT 1,(IX+11)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="40142.html">AdvanceScriptInstruction</a> if he is already walking left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43184"></span>43184</td>
+<td class="instruction">JP NZ,<a href="40142.html">AdvanceScriptInstruction</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43187"></span>43187</td>
+<td class="instruction">LD HL,42442</td>
+<td class="comment-1" rowspan="2">Switch to the script at <a href="42356.html#42442">42442</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="43190"></span>43190</td>
+<td class="instruction">JP <a href="40142.html#40144">ScriptInstruction</a></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="43075.html">43075</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#43136">Map</a></td>
+<td class="next">
+Next: <a href="43193.html">43193</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../../asm/A880.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Routine at A9B0</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Routine at A9B0. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Routine at A9B0" />
+<meta property="og:description" content="Flunky: Routine at A9B0. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/A9B0.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/A9B0.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Routine at A9B0",
+"name": "Flunky: Routine at A9B0",
+"description": "Flunky: Routine at A9B0. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/A9B0.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at A9B0"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/A9B0.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="A9AF.html">A9AF</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#a9b0">Map</a></td>
+<td class="next">
+Next: <a href="A9CB.html">A9CB</a>
+</td>
+</tr>
+</table>
+<div class="description">A9B0: Make Guard Footsteps</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="A843.html">Walk_GuardRight</a>, <a href="A880.html">Walk_GuardLeft</a>, <a href="A8B9.html">Walk_GuardAway</a> and <a href="A8F5.html">Walk_GuardCloser</a>.
+</div>
+<div class="paragraph">
+Lets the player hear the guard walking when he is in another room, once in every three steps.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">IX</td>
+<td class="register-desc">Address of the guard's state data</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Make_GuardFootsteps</td>
+<td class="address-2"><span id="a9b0"></span>A9B0</td>
+<td class="instruction">LD A,($6D8A)</td>
+<td class="comment-1" rowspan="3">Return if the guard is in the same room as Flunky.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a9b3"></span>A9B3</td>
+<td class="instruction">CP (IX+$00)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a9b6"></span>A9B6</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a9b7"></span>A9B7</td>
+<td class="instruction">LD A,($A9AF)</td>
+<td class="comment-1" rowspan="3">Count this step at *<a href="A9AF.html">FootstepCounter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a9ba"></span>A9BA</td>
+<td class="instruction">INC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a9bb"></span>A9BB</td>
+<td class="instruction">LD ($A9AF),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a9be"></span>A9BE</td>
+<td class="instruction">CP $03</td>
+<td class="comment-1" rowspan="2">Return unless this is the third step.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a9c0"></span>A9C0</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a9c1"></span>A9C1</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Start counting again from 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a9c2"></span>A9C2</td>
+<td class="instruction">LD ($A9AF),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a9c5"></span>
+<div class="comments">
+<div class="paragraph">
+<audio controls="" src="../audio/guard-footstep.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/guard-footstep.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a9c5"></span>A9C5</td>
+<td class="instruction">LD A,$12</td>
+<td class="comment-1" rowspan="2">Request sound 12 using <a href="D899.html">Set_PendingSound</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a9c7"></span>A9C7</td>
+<td class="instruction">CALL <a href="D899.html">Set_PendingSound</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a9ca"></span>A9CA</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="A9AF.html">A9AF</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#a9b0">Map</a></td>
+<td class="next">
+Next: <a href="A9CB.html">A9CB</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../dec/asm/43440.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

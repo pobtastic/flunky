@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Routine at CF80</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Routine at CF80. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Routine at CF80" />
+<meta property="og:description" content="Flunky: Routine at CF80. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/CF80.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/CF80.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Routine at CF80",
+"name": "Flunky: Routine at CF80",
+"description": "Flunky: Routine at CF80. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/CF80.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at CF80"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/CF80.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="CF69.html">CF69</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#cf80">Map</a></td>
+<td class="next">
+Next: <a href="D004.html">D004</a>
+</td>
+</tr>
+</table>
+<div class="description">CF80: Update Charles</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Script instruction 47: lets Charles react to Flunky. He asks for his polo balls, then asks for one to be placed, and signs the book once he has hit all three and it is on the ground in front of him.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Script_UpdateCharles</td>
+<td class="address-2"><span id="cf80"></span>CF80</td>
+<td class="instruction">LD A,(IX+$09)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="9CCE.html">AdvanceScriptInstruction</a> if Charles is busy.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cf83"></span>CF83</td>
+<td class="instruction">BIT 0,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cf85"></span>CF85</td>
+<td class="instruction">JP NZ,<a href="9CCE.html">AdvanceScriptInstruction</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cf88"></span>CF88</td>
+<td class="instruction">BIT 7,A</td>
+<td class="comment-1" rowspan="2">Return if he has already signed the book.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cf8a"></span>CF8A</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cf8b"></span>CF8B</td>
+<td class="instruction">BIT 1,A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="CF80.html#cfa9">Script_UpdateCharles_FirstBall</a> if he has already asked for his polo balls.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cf8d"></span>CF8D</td>
+<td class="instruction">JR NZ,<a href="CF80.html#cfa9">Script_UpdateCharles_FirstBall</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cf8f"></span>CF8F</td>
+<td class="instruction">LD A,($6D8A)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="9CCE.html">AdvanceScriptInstruction</a> if Flunky isn't in room 02.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cf92"></span>CF92</td>
+<td class="instruction">CP $02</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cf94"></span>CF94</td>
+<td class="instruction">JP NZ,<a href="9CCE.html">AdvanceScriptInstruction</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cf97"></span>CF97</td>
+<td class="instruction">LD DE,$0259</td>
+<td class="comment-1" rowspan="2">Start the timer with 0259 using <a href="9279.html">Start_Timer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cf9a"></span>CF9A</td>
+<td class="instruction">CALL <a href="9279.html">Start_Timer</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cf9d"></span>CF9D</td>
+<td class="instruction">JP NZ,<a href="9CCE.html">AdvanceScriptInstruction</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="9CCE.html">AdvanceScriptInstruction</a> if another task has already been started.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cfa0"></span>CFA0</td>
+<td class="instruction">SET 1,(IX+$09)</td>
+<td class="comment-1" rowspan="1">Show that he has asked for his polo balls.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cfa4"></span>CFA4</td>
+<td class="instruction">LD B,$0B</td>
+<td class="comment-1" rowspan="1">Use message 0B ("Flunky get my polo balls").</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cfa6"></span>CFA6</td>
+<td class="instruction">JP <a href="CF80.html#cfc3">Script_UpdateCharles_Speak</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="CF80.html#cfc3">Script_UpdateCharles_Speak</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cfa9"></span>
+<div class="comments">
+<div class="paragraph">
+Charles has asked for his polo balls, so see whether Flunky has brought one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Script_UpdateCharles_FirstBall</td>
+<td class="address-2"><span id="cfa9"></span>CFA9</td>
+<td class="instruction">BIT 2,(IX+$09)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="CF80.html#cfd1">Script_UpdateCharles_TestBalls</a> if he has already asked Flunky to place the ball.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cfad"></span>CFAD</td>
+<td class="instruction">JR NZ,<a href="CF80.html#cfd1">Script_UpdateCharles_TestBalls</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cfaf"></span>CFAF</td>
+<td class="instruction">LD A,($6D92)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="CF80.html#cfd1">Script_UpdateCharles_TestBalls</a> if Flunky isn't carrying a polo ball (0E).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cfb2"></span>CFB2</td>
+<td class="instruction">CP $0E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cfb4"></span>CFB4</td>
+<td class="instruction">JR NZ,<a href="CF80.html#cfd1">Script_UpdateCharles_TestBalls</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cfb6"></span>CFB6</td>
+<td class="instruction">LD A,($6D8A)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="CF80.html#cfd1">Script_UpdateCharles_TestBalls</a> if Flunky isn't in room 02.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cfb9"></span>CFB9</td>
+<td class="instruction">CP $02</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cfbb"></span>CFBB</td>
+<td class="instruction">JR NZ,<a href="CF80.html#cfd1">Script_UpdateCharles_TestBalls</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cfbd"></span>CFBD</td>
+<td class="instruction">SET 2,(IX+$09)</td>
+<td class="comment-1" rowspan="1">Show that he has asked Flunky to place the ball.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cfc1"></span>CFC1</td>
+<td class="instruction">LD B,$0C</td>
+<td class="comment-1" rowspan="1">Use message 0C ("Place the ball for me").</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cfc3"></span>
+<div class="comments">
+<div class="paragraph">
+Every message from Charles is printed in the same place.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Script_UpdateCharles_Speak</td>
+<td class="address-2"><span id="cfc3"></span>CFC3</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the script pointer on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cfc4"></span>CFC4</td>
+<td class="instruction">LD HL,$5AC0</td>
+<td class="comment-1" rowspan="3">Print the message at 5AC0 (attribute buffer) using <a href="DA88.html">Handler_Messaging</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cfc7"></span>CFC7</td>
+<td class="instruction">LD ($6DC2),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cfca"></span>CFCA</td>
+<td class="instruction">CALL <a href="DA88.html">Handler_Messaging</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cfcd"></span>CFCD</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the script pointer from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cfce"></span>CFCE</td>
+<td class="instruction">JP <a href="9CCE.html">AdvanceScriptInstruction</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="9CCE.html">AdvanceScriptInstruction</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cfd1"></span>
+<div class="comments">
+<div class="paragraph">
+See whether there is a ball for Charles to hit.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Script_UpdateCharles_TestBalls</td>
+<td class="address-2"><span id="cfd1"></span>CFD1</td>
+<td class="instruction">LD A,($6DB2)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="CF80.html#cfe5">Script_UpdateCharles_TestBook</a> if he has hit all three polo balls.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cfd4"></span>CFD4</td>
+<td class="instruction">CP $03</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cfd6"></span>CFD6</td>
+<td class="instruction">JR Z,<a href="CF80.html#cfe5">Script_UpdateCharles_TestBook</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cfd8"></span>CFD8</td>
+<td class="instruction">CALL <a href="D02C.html">Find_PlacedBall</a></td>
+<td class="comment-1" rowspan="1">Call <a href="D02C.html">Find_PlacedBall</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cfdb"></span>CFDB</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="9CCE.html">AdvanceScriptInstruction</a> if there isn't a ball in front of him.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cfdc"></span>CFDC</td>
+<td class="instruction">JP Z,<a href="9CCE.html">AdvanceScriptInstruction</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cfdf"></span>CFDF</td>
+<td class="instruction">LD HL,$CF53</td>
+<td class="comment-1" rowspan="2">Switch to the script at <a href="CF3F.html#cf53">CF53</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cfe2"></span>CFE2</td>
+<td class="instruction">JP <a href="9CCE.html#9cd0">ScriptInstruction</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cfe5"></span>
+<div class="comments">
+<div class="paragraph">
+Look for the autograph book.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Script_UpdateCharles_TestBook</td>
+<td class="address-2"><span id="cfe5"></span>CFE5</td>
+<td class="instruction">LD IY,$CEE5</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IY</span> at <a href="CDB9.html#cee5">StateData_AutographBook_LevelFour</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cfe9"></span>CFE9</td>
+<td class="instruction">LD B,$01</td>
+<td class="comment-1" rowspan="2">Check whether it is in front of him using <a href="D02C.html#d047">Find_PlacedBall_Loop</a>, with only one object to look at.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cfeb"></span>CFEB</td>
+<td class="instruction">CALL <a href="D02C.html#d047">Find_PlacedBall_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cfee"></span>CFEE</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="9CCE.html">AdvanceScriptInstruction</a> if it isn't.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cfef"></span>CFEF</td>
+<td class="instruction">JP Z,<a href="9CCE.html">AdvanceScriptInstruction</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cff2"></span>CFF2</td>
+<td class="instruction">CALL <a href="928D.html">Add_TimeBonus</a></td>
+<td class="comment-1" rowspan="1">Call <a href="928D.html">Add_TimeBonus</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cff5"></span>CFF5</td>
+<td class="instruction">LD A,$04</td>
+<td class="comment-1" rowspan="3">Sign autograph 04 using <a href="8003.html">Sign_AutographBook</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cff7"></span>CFF7</td>
+<td class="instruction">LD ($6DAC),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cffa"></span>CFFA</td>
+<td class="instruction">CALL <a href="8003.html">Sign_AutographBook</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cffd"></span>CFFD</td>
+<td class="instruction">SET 7,(IX+$09)</td>
+<td class="comment-1" rowspan="1">Show that he has signed the book.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d001"></span>D001</td>
+<td class="instruction">JP <a href="9CCE.html">AdvanceScriptInstruction</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="9CCE.html">AdvanceScriptInstruction</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="CF69.html">CF69</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#cf80">Map</a></td>
+<td class="next">
+Next: <a href="D004.html">D004</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../dec/asm/53120.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

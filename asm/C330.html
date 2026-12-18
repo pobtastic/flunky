@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Data at C330</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Data at C330. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Data at C330" />
+<meta property="og:description" content="Flunky: Data at C330. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/C330.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/C330.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Data at C330",
+"name": "Flunky: Data at C330",
+"description": "Flunky: Data at C330. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/C330.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at C330"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/C330.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="C22D.html">C22D</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#c330">Map</a></td>
+<td class="next">
+Next: <a href="C3F1.html">C3F1</a>
+</td>
+</tr>
+</table>
+<div class="description">C330: Graphic Layout: Throne Room</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+The twisted column, the curtains and the steps around the throne.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c330"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="layout-c330" src="../images/scr/layout-c330.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">GraphicLayout_ThroneRoom</td>
+<td class="address-1"><span id="c330"></span>C330</td>
+<td class="instruction">DEFB $F4,$05</td>
+<td class="comment-1" rowspan="1">Set the graphic set to <a href="EE4D.html">05</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c332"></span>C332</td>
+<td class="instruction">DEFB $F2,$06</td>
+<td class="comment-1" rowspan="1">Set the current attribute to yellow ink on black paper (06).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c334"></span>C334</td>
+<td class="instruction">DEFB $EE,$11</td>
+<td class="comment-1" rowspan="1">Start a loop of count 11.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c336"></span>C336</td>
+<td class="instruction">DEFB $4E,$A1</td>
+<td class="comment-1" rowspan="1">Draw tile 4E, then move right by 01, keeping black paper.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c338"></span>C338</td>
+<td class="instruction">DEFB $4F,$A1</td>
+<td class="comment-1" rowspan="1">Draw tile 4F, then move right by 01, keeping black paper.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c33a"></span>C33A</td>
+<td class="instruction">DEFB $50,$9E</td>
+<td class="comment-1" rowspan="1">Draw tile 50, then move left by 02 and down by 01, keeping black paper.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c33c"></span>C33C</td>
+<td class="instruction">DEFB $EF</td>
+<td class="comment-1" rowspan="1">End the current loop.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c33d"></span>C33D</td>
+<td class="instruction">DEFB $01,$A1</td>
+<td class="comment-1" rowspan="1">Draw tile 01, then move right by 01, keeping black paper.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c33f"></span>C33F</td>
+<td class="instruction">DEFB $02,$A1</td>
+<td class="comment-1" rowspan="1">Draw tile 02, then move right by 01, keeping black paper.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c341"></span>C341</td>
+<td class="instruction">DEFB $74,$A1</td>
+<td class="comment-1" rowspan="1">Draw tile 74, then move right by 01, keeping black paper.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c343"></span>C343</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">Load the stored coordinates and return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c344"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="layout-c344" src="../images/scr/layout-c344.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c344"></span>C344</td>
+<td class="instruction">DEFB $F4,$05</td>
+<td class="comment-1" rowspan="1">Set the graphic set to <a href="EE4D.html">05</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c346"></span>C346</td>
+<td class="instruction">DEFB $F2,$72</td>
+<td class="comment-1" rowspan="1">Set the current attribute to bright red ink on yellow paper (72).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c348"></span>C348</td>
+<td class="instruction">DEFB $EE,$0D</td>
+<td class="comment-1" rowspan="1">Start a loop of count 0D.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c34a"></span>C34A</td>
+<td class="instruction">DEFB $8D,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 8D, then move right by 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c34c"></span>C34C</td>
+<td class="instruction">DEFB $8D,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 8D, then move right by 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c34e"></span>C34E</td>
+<td class="instruction">DEFB $8D,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 8D, then move right by 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c350"></span>C350</td>
+<td class="instruction">DEFB $8D,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 8D, then move right by 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c352"></span>C352</td>
+<td class="instruction">DEFB $8D,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 8D, then move right by 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c354"></span>C354</td>
+<td class="instruction">DEFB $8D,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 8D, then move right by 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c356"></span>C356</td>
+<td class="instruction">DEFB $8D,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 8D, then move right by 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c358"></span>C358</td>
+<td class="instruction">DEFB $8D,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 8D, then move right by 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c35a"></span>C35A</td>
+<td class="instruction">DEFB $FA,$01,$F8</td>
+<td class="comment-1" rowspan="1">Move the cursor left by 08 and down by 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c35d"></span>C35D</td>
+<td class="instruction">DEFB $EF</td>
+<td class="comment-1" rowspan="1">End the current loop.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c35e"></span>C35E</td>
+<td class="instruction">DEFB $EE,$07</td>
+<td class="comment-1" rowspan="1">Start a loop of count 07.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c360"></span>C360</td>
+<td class="instruction">DEFB $8D,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 8D, then move right by 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c362"></span>C362</td>
+<td class="instruction">DEFB $EF</td>
+<td class="comment-1" rowspan="1">End the current loop.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c363"></span>C363</td>
+<td class="instruction">DEFB $8E,$19</td>
+<td class="comment-1" rowspan="1">Draw tile 8E, then move left by 07 and down by 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c365"></span>C365</td>
+<td class="instruction">DEFB $EE,$06</td>
+<td class="comment-1" rowspan="1">Start a loop of count 06.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c367"></span>C367</td>
+<td class="instruction">DEFB $8D,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 8D, then move right by 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c369"></span>C369</td>
+<td class="instruction">DEFB $EF</td>
+<td class="comment-1" rowspan="1">End the current loop.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c36a"></span>C36A</td>
+<td class="instruction">DEFB $8E,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 8E, then move right by 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c36c"></span>C36C</td>
+<td class="instruction">DEFB $8F,$19</td>
+<td class="comment-1" rowspan="1">Draw tile 8F, then move left by 07 and down by 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c36e"></span>C36E</td>
+<td class="instruction">DEFB $EE,$05</td>
+<td class="comment-1" rowspan="1">Start a loop of count 05.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c370"></span>C370</td>
+<td class="instruction">DEFB $8D,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 8D, then move right by 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c372"></span>C372</td>
+<td class="instruction">DEFB $EF</td>
+<td class="comment-1" rowspan="1">End the current loop.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c373"></span>C373</td>
+<td class="instruction">DEFB $8E,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 8E, then move right by 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c375"></span>C375</td>
+<td class="instruction">DEFB $8F,$1A</td>
+<td class="comment-1" rowspan="1">Draw tile 8F, then move left by 06 and down by 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c377"></span>C377</td>
+<td class="instruction">DEFB $EE,$05</td>
+<td class="comment-1" rowspan="1">Start a loop of count 05.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c379"></span>C379</td>
+<td class="instruction">DEFB $8E,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 8E, then move right by 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c37b"></span>C37B</td>
+<td class="instruction">DEFB $EF</td>
+<td class="comment-1" rowspan="1">End the current loop.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c37c"></span>C37C</td>
+<td class="instruction">DEFB $8F,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 8F, then move right by 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c37e"></span>C37E</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">Load the stored coordinates and return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c37f"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="layout-c37f" src="../images/scr/layout-c37f.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c37f"></span>C37F</td>
+<td class="instruction">DEFB $F4,$05</td>
+<td class="comment-1" rowspan="1">Set the graphic set to <a href="EE4D.html">05</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c381"></span>C381</td>
+<td class="instruction">DEFB $F2,$F2</td>
+<td class="comment-1" rowspan="1">Set the current attribute to bright red ink on yellow paper, mirrored (F2).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c383"></span>C383</td>
+<td class="instruction">DEFB $EE,$0D</td>
+<td class="comment-1" rowspan="1">Start a loop of count 0D.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c385"></span>C385</td>
+<td class="instruction">DEFB $8D,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 8D, then move right by 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c387"></span>C387</td>
+<td class="instruction">DEFB $8D,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 8D, then move right by 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c389"></span>C389</td>
+<td class="instruction">DEFB $8D,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 8D, then move right by 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c38b"></span>C38B</td>
+<td class="instruction">DEFB $8D,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 8D, then move right by 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c38d"></span>C38D</td>
+<td class="instruction">DEFB $8D,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 8D, then move right by 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c38f"></span>C38F</td>
+<td class="instruction">DEFB $8D,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 8D, then move right by 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c391"></span>C391</td>
+<td class="instruction">DEFB $8D,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 8D, then move right by 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c393"></span>C393</td>
+<td class="instruction">DEFB $8D,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 8D, then move right by 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c395"></span>C395</td>
+<td class="instruction">DEFB $FA,$01,$F8</td>
+<td class="comment-1" rowspan="1">Move the cursor left by 08 and down by 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c398"></span>C398</td>
+<td class="instruction">DEFB $EF</td>
+<td class="comment-1" rowspan="1">End the current loop.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c399"></span>C399</td>
+<td class="instruction">DEFB $8E,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 8E, then move right by 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c39b"></span>C39B</td>
+<td class="instruction">DEFB $EE,$06</td>
+<td class="comment-1" rowspan="1">Start a loop of count 06.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c39d"></span>C39D</td>
+<td class="instruction">DEFB $8D,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 8D, then move right by 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c39f"></span>C39F</td>
+<td class="instruction">DEFB $EF</td>
+<td class="comment-1" rowspan="1">End the current loop.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3a0"></span>C3A0</td>
+<td class="instruction">DEFB $8D,$19</td>
+<td class="comment-1" rowspan="1">Draw tile 8D, then move left by 07 and down by 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3a2"></span>C3A2</td>
+<td class="instruction">DEFB $8F,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 8F, then move right by 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3a4"></span>C3A4</td>
+<td class="instruction">DEFB $8E,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 8E, then move right by 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3a6"></span>C3A6</td>
+<td class="instruction">DEFB $EE,$05</td>
+<td class="comment-1" rowspan="1">Start a loop of count 05.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3a8"></span>C3A8</td>
+<td class="instruction">DEFB $8D,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 8D, then move right by 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3aa"></span>C3AA</td>
+<td class="instruction">DEFB $EF</td>
+<td class="comment-1" rowspan="1">End the current loop.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3ab"></span>C3AB</td>
+<td class="instruction">DEFB $8D,$1A</td>
+<td class="comment-1" rowspan="1">Draw tile 8D, then move left by 06 and down by 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3ad"></span>C3AD</td>
+<td class="instruction">DEFB $8F,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 8F, then move right by 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3af"></span>C3AF</td>
+<td class="instruction">DEFB $8E,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 8E, then move right by 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3b1"></span>C3B1</td>
+<td class="instruction">DEFB $EE,$04</td>
+<td class="comment-1" rowspan="1">Start a loop of count 04.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3b3"></span>C3B3</td>
+<td class="instruction">DEFB $8D,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 8D, then move right by 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3b5"></span>C3B5</td>
+<td class="instruction">DEFB $EF</td>
+<td class="comment-1" rowspan="1">End the current loop.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3b6"></span>C3B6</td>
+<td class="instruction">DEFB $8D,$1B</td>
+<td class="comment-1" rowspan="1">Draw tile 8D, then move left by 05 and down by 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3b8"></span>C3B8</td>
+<td class="instruction">DEFB $8F,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 8F, then move right by 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3ba"></span>C3BA</td>
+<td class="instruction">DEFB $EE,$05</td>
+<td class="comment-1" rowspan="1">Start a loop of count 05.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3bc"></span>C3BC</td>
+<td class="instruction">DEFB $8E,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 8E, then move right by 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3be"></span>C3BE</td>
+<td class="instruction">DEFB $EF</td>
+<td class="comment-1" rowspan="1">End the current loop.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3bf"></span>C3BF</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">Load the stored coordinates and return.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3c0"></span>C3C0</td>
+<td class="instruction">DEFB $EE,$11</td>
+<td class="comment-1" rowspan="1">Start a loop of count 11.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3c2"></span>C3C2</td>
+<td class="instruction">DEFB $00,$00,$A1</td>
+<td class="comment-1" rowspan="1">Draw tile 00 in black ink on black paper (00), then move right by 01, keeping black paper.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3c5"></span>C3C5</td>
+<td class="instruction">DEFB $00,$00,$9F</td>
+<td class="comment-1" rowspan="1">Draw tile 00 in black ink on black paper (00), then move left by 01 and down by 01, keeping black paper.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3c8"></span>C3C8</td>
+<td class="instruction">DEFB $EF</td>
+<td class="comment-1" rowspan="1">End the current loop.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3c9"></span>C3C9</td>
+<td class="instruction">DEFB $FA,$EF,$18</td>
+<td class="comment-1" rowspan="1">Move the cursor right by 18 and up by 11.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3cc"></span>C3CC</td>
+<td class="instruction">DEFB $EE,$11</td>
+<td class="comment-1" rowspan="1">Start a loop of count 11.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3ce"></span>C3CE</td>
+<td class="instruction">DEFB $00,$00,$A1</td>
+<td class="comment-1" rowspan="1">Draw tile 00 in black ink on black paper (00), then move right by 01, keeping black paper.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3d1"></span>C3D1</td>
+<td class="instruction">DEFB $00,$00,$9F</td>
+<td class="comment-1" rowspan="1">Draw tile 00 in black ink on black paper (00), then move left by 01 and down by 01, keeping black paper.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3d4"></span>C3D4</td>
+<td class="instruction">DEFB $EF</td>
+<td class="comment-1" rowspan="1">End the current loop.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3d5"></span>C3D5</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">Load the stored coordinates and return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c3d6"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="layout-c3d6" src="../images/scr/layout-c3d6.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3d6"></span>C3D6</td>
+<td class="instruction">DEFB $F4,$05</td>
+<td class="comment-1" rowspan="1">Set the graphic set to <a href="EE4D.html">05</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3d8"></span>C3D8</td>
+<td class="instruction">DEFB $7B,$01,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 7B in blue ink on black paper (01), then move right by 01, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3db"></span>C3DB</td>
+<td class="instruction">DEFB $EE,$08</td>
+<td class="comment-1" rowspan="1">Start a loop of count 08.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3dd"></span>C3DD</td>
+<td class="instruction">DEFB $7C,$01,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 7C in blue ink on black paper (01), then move right by 01, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3e0"></span>C3E0</td>
+<td class="instruction">DEFB $EF</td>
+<td class="comment-1" rowspan="1">End the current loop.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3e1"></span>C3E1</td>
+<td class="instruction">DEFB $7B,$81,$16</td>
+<td class="comment-1" rowspan="1">Draw tile 7B in blue ink on black paper, mirrored (81), then move left by 0A and down by 01, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3e4"></span>C3E4</td>
+<td class="instruction">DEFB $7B,$01,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 7B in blue ink on black paper (01), then move right by 01, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3e7"></span>C3E7</td>
+<td class="instruction">DEFB $EE,$0A</td>
+<td class="comment-1" rowspan="1">Start a loop of count 0A.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3e9"></span>C3E9</td>
+<td class="instruction">DEFB $7C,$01,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 7C in blue ink on black paper (01), then move right by 01, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3ec"></span>C3EC</td>
+<td class="instruction">DEFB $EF</td>
+<td class="comment-1" rowspan="1">End the current loop.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3ed"></span>C3ED</td>
+<td class="instruction">DEFB $7B,$81,$21</td>
+<td class="comment-1" rowspan="1">Draw tile 7B in blue ink on black paper, mirrored (81), then move right by 01, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c3f0"></span>C3F0</td>
+<td class="instruction">DEFB $FF</td>
+<td class="comment-1" rowspan="1">Load the stored coordinates and return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="C22D.html">C22D</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#c330">Map</a></td>
+<td class="next">
+Next: <a href="C3F1.html">C3F1</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../dec/asm/49968.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

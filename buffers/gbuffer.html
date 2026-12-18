@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Game Status Buffer</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Game Status Buffer. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Game Status Buffer" />
+<meta property="og:description" content="Flunky: Game Status Buffer. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/buffers/gbuffer.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/buffers/gbuffer.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Game Status Buffer",
+"name": "Flunky: Game Status Buffer",
+"description": "Flunky: Game Status Buffer. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/buffers/gbuffer.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Game Status Buffer"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/buffers/gbuffer.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="GameStatusBuffer">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Game Status Buffer</td>
+</tr>
+</table>
+<div class="map-intro"></div>
+<table class="map">
+<tr>
+<th>Address</th>
+<th class="map-length">Length</th>
+<th>Description</th>
+</tr>
+<tr>
+<td class="map-g"><span id="6d65"></span><a href="../asm/6D65.html">6D65</a></td>
+<td class="map-length">8</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/6D65.html">Entities In Use</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The address of the door, or other entity, that each character is using. There is one for each of the types 1F to 22.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="6d6d"></span><a href="../asm/6D6D.html">6D6D</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/6D6D.html">Room Data</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Address of the room data for the current level.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="6d6f"></span><a href="../asm/6D6F.html">6D6F</a></td>
+<td class="map-length">4</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/6D6F.html">Table: Data Addresses (Current Level)</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Addresses of the state data for the entities on the current level.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="6d73"></span><a href="../asm/6D73.html">6D73</a></td>
+<td class="map-length">16</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/6D73.html">Current Character</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The current character, followed by more addresses for the current level.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="6d83"></span><a href="../asm/6D83.html">6D83</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/6D83.html">Game Flags</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Bit 2 is set while Flunky is ducking, and bit 4 while the timer is running.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="6d84"></span><a href="../asm/6D84.html">6D84</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/6D84.html">Time</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The time left for a task, which <a href="../asm/89D3.html">Update_Timer</a> counts down.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="6d86"></span><a href="../asm/6D86.html">6D86</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/6D86.html">Score</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The current score, which <a href="../asm/92B5.html">Update_HighScore</a> compares with the high score.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="6d88"></span><a href="../asm/6D88.html">6D88</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/6D88.html">Level</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The current level, from 01 to 04.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="6d89"></span><a href="../asm/6D89.html">6D89</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/6D89.html">Controls</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The controls that are being pressed. Bits 0 to 4 are right, left, down, up and fire.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="6d8a"></span><a href="../asm/6D8A.html">6D8A</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/6D8A.html">Current Room</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The room that the current character is in, written by <a href="../asm/9394.html">Get_CurrentRoom</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="6d8b"></span><a href="../asm/6D8B.html">6D8B</a></td>
+<td class="map-length">18</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/6D8B.html">Message Timer</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Also holds other variables for the game.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="6d9d"></span><a href="../asm/6D9D.html">6D9D</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/6D9D.html">Bomb Timer</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The timer for the bomb, followed by a height that is used when an object is put down.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="6d9f"></span><a href="../asm/6D9F.html">6D9F</a></td>
+<td class="map-length">5</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/6D9F.html">Room Dimensions</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The five bytes of dimensions for the current room, copied by <a href="../asm/9394.html">Get_CurrentRoom</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="6da4"></span><a href="../asm/6DA4.html">6DA4</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/6DA4.html">Right-Hand Edge Of Room</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Position of the right-hand edge of the room, where the left-hand edge is 64.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="6da5"></span><a href="../asm/6DA5.html">6DA5</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/6DA5.html">Current Text Attribute</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The attribute that hides everything outside the room, which is also used for the colour of the border.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="6da6"></span><a href="../asm/6DA6.html">6DA6</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/6DA6.html">Lives</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The number of lives that Flunky has left.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="6da7"></span><a href="../asm/6DA7.html">6DA7</a></td>
+<td class="map-length">5</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/6DA7.html">Level Two State</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Variables that are only used on level 02.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="6dac"></span><a href="../asm/6DAC.html">6DAC</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/6DAC.html">Autograph Index</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The autograph to add to the book, counting from 01 in the order of the records at <a href="../asm/7FF4.html">Autograph_Records</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="6dad"></span><a href="../asm/6DAD.html">6DAD</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/6DAD.html">Pocket Flag</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Tells <a href="../asm/9165.html">Script_UsePocket</a> whether to put the object being carried into a pocket (01) or take one out (00).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="6dae"></span><a href="../asm/6DAE.html">6DAE</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/6DAE.html">Guard Movement</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+How the guard is to move next.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="6db0"></span><a href="../asm/6DB0.html">6DB0</a></td>
+<td class="map-length">18</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/6DB0.html">Guard Alert Timer</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The guard is looking for Flunky while this is not zero.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="6dc2"></span><a href="../asm/6DC2.html">6DC2</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/6DC2.html">Messaging Area</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Attribute buffer address of the line where a message is printed.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="6dc4"></span><a href="../asm/6DC4.html">6DC4</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/6DC4.html">Current Script</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Address of the script instruction that is being processed.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="6dc6"></span><a href="../asm/6DC6.html">6DC6</a></td>
+<td class="map-length">6</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/6DC6.html">Primary Display Buffer</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Addresses and positions that are used when the room is drawn.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="6dcc"></span><a href="../asm/6DCC.html">6DCC</a></td>
+<td class="map-length">11</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/6DCC.html">Script Loops</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The repeats that are left, and the start address, for each of the three kinds of loop that a script can use.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="6dd7"></span><a href="../asm/6DD7.html">6DD7</a></td>
+<td class="map-length">5</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/6DD7.html">Graphic Layout Loops</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Where the loops in the graphic layout data go back to, followed by the delay for the timer.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="6ddc"></span><a href="../asm/6DDC.html">6DDC</a></td>
+<td class="map-length">4</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/6DDC.html">Copy Of Flunky's Flags</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Flags for the current character, copied by <a href="../asm/9394.html">Get_CurrentRoom</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="6de0"></span><a href="../asm/6DE0.html">6DE0</a></td>
+<td class="map-length">15</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/6DE0.html">Score Digits</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Text for the numbers that are shown on the screen, each with a terminator.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="7ff4"></span><a href="../asm/7FF4.html">7FF4</a></td>
+<td class="map-length">15</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/7FF4.html">Autograph Records</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+One record for each autograph, in the order used by *<a href="../asm/6DAC.html">AutographIndex</a>. Each has a collected flag, then the address of the pen data.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="80af"></span><a href="../asm/80AF.html">80AF</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/80AF.html">Pen Repeat Counter</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Number of times the current loop in the pen data has still to repeat.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="80b0"></span><a href="../asm/80B0.html">80B0</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/80B0.html">Pen Loop Start</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Address of the first stroke of the current loop in the pen data.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="80b2"></span><a href="../asm/80B2.html">80B2</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/80B2.html">Pen Origin</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Pixel coordinates that pen lifts are measured from: the y-coordinate, then the x-coordinate.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="80b4"></span><a href="../asm/80B4.html">80B4</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/80B4.html">Pen Lift Pause</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Length of the pause each time the pen is lifted.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="80b5"></span><a href="../asm/80B5.html">80B5</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/80B5.html">Pen Delay</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Length of the pause after each pixel. When this is zero the pen draws instantly and in silence.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="80b6"></span><a href="../asm/80B6.html">80B6</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/80B6.html">Pen Animation Flag</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Set to 01 to draw stroke by stroke, or 00 to draw instantly.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="85ea"></span><a href="../asm/85EA.html">85EA</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/85EA.html">Selected Language</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+<table class="default">
+<tr>
+<th colspan="1" rowspan="1">Byte</th>
+<th colspan="1" rowspan="1">Language</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">80</td>
+<td class="centre" colspan="1" rowspan="1">German</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">40</td>
+<td class="centre" colspan="1" rowspan="1">Spanish</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">20</td>
+<td class="centre" colspan="1" rowspan="1">French</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">10</td>
+<td class="centre" colspan="1" rowspan="1">Italian</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">08</td>
+<td class="centre" colspan="1" rowspan="1">English</td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="85eb"></span><a href="../asm/85EB.html">85EB</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/85EB.html">Selected Menu Option</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+One bit is set for the selected option. <a href="../asm/9188.html">Script_SelectNextMenuOption</a> moves it along.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="8a35"></span><a href="../asm/8A35.html">8A35</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/8A35.html">Script Position: Flunky</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The next word of Flunky's script to process.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="8c45"></span><a href="../asm/8C45.html">8C45</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/8C45.html">Temporary Store</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Holds Flunky's room and depth in <a href="../asm/8003.html">Sign_AutographBook</a>, and the address of an entity in <a href="../asm/8C47.html">Run_Script_Flunky</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="9557"></span><a href="../asm/9557.html">9557</a></td>
+<td class="map-length">3</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/9557.html">Random Number</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The last random number, and the number of values to choose from.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="a42e"></span><a href="../asm/A42E.html">A42E</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/A42E.html">Script Position: Footman</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The next word of the footman's script to process.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="a572"></span><a href="../asm/A572.html">A572</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/A572.html">Script Position: Guards</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The next word of the guard's script to process.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="a9af"></span><a href="../asm/A9AF.html">A9AF</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/A9AF.html">Footstep Counter</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Counts the steps that the guard takes while he is in another room.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="b56f"></span><a href="../asm/B56F.html">B56F</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/B56F.html">Script Position: Helicopter</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The next word of the helicopter's script to process.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="b8b4"></span><a href="../asm/B8B4.html">B8B4</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/B8B4.html">Script Position: Andrew</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The next word of Andrew's script to process.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="b9ad"></span><a href="../asm/B9AD.html">B9AD</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/B9AD.html">Script Position: Fergie</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The next word of Fergie's script to process.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="c0e0"></span><a href="../asm/C0E0.html">C0E0</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/C0E0.html">Script Position: Queen</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The next word of the Queen's script to process.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="c3f1"></span><a href="../asm/C3F1.html">C3F1</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/C3F1.html">Script Position: Cook</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The next word of the cook's script to process.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="c8a8"></span><a href="../asm/C8A8.html">C8A8</a></td>
+<td class="map-length">4</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/C8A8.html">Script Positions: Corgis</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The next word of the script to process for each of the two corgis.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="cf3d"></span><a href="../asm/CF3D.html">CF3D</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/CF3D.html">Script Position: Charles</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The next word of Charles's script to process.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="d48c"></span><a href="../asm/D48C.html">D48C</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/D48C.html">Script Position: Diana</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The next word of Diana's script to process.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="d638"></span><a href="../asm/D638.html">D638</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/D638.html">Script Position: Wig</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The next word of the wig's script to process.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="d9b6"></span><a href="../asm/D9B6.html">D9B6</a></td>
+<td class="map-length">5</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/D9B6.html">Key Definitions</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The keys for right, left, down, up and fire.
+</div>
+</div>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../dec/buffers/gbuffer.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

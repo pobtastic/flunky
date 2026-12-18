@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Data at 53002</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Data at 53002. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Data at 53002" />
+<meta property="og:description" content="Flunky: Data at 53002. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/53002.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/53002.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Data at 53002",
+"name": "Flunky: Data at 53002",
+"description": "Flunky: Data at 53002. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/53002.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at 53002"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/53002.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="52665.html">52665</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#53002">Map</a></td>
+<td class="next">
+Next: <a href="53037.html">53037</a>
+</td>
+</tr>
+</table>
+<div class="description">53002: Room Data: Level 4</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Five bytes for each room, copied to <a href="28063.html">TempStore_RoomDimension_Depth</a> by <a href="37780.html">Get_CurrentRoom</a>: the number of depth levels, then the left, right, top and bottom edges of the room in character cells. Each picture is drawn by the game's own routines: <a href="35234.html">SetUp_Level</a>, <a href="37780.html">Get_CurrentRoom</a>, <a href="37834.html">SetUp_RoomDisplay</a>, <a href="37748.html">Clear_Room</a>, <a href="38966.html">PopulatePrimaryDisplay_LayoutData</a> and <a href="38053.html">Draw_DisplayBuffer</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53002"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="level-4-room-00" src="../../images/scr/level-4-room-00.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">RoomData_Level4</td>
+<td class="address-1"><span id="53002"></span>53002</td>
+<td class="instruction">DEFB 1,0,31,0,23</td>
+<td class="comment-1" rowspan="1">Room 0 (the open book).</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53007"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="level-4-room-01" src="../../images/scr/level-4-room-01.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53007"></span>53007</td>
+<td class="instruction">DEFB 5,0,27,8,23</td>
+<td class="comment-1" rowspan="1">Room 1.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53012"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="level-4-room-02" src="../../images/scr/level-4-room-02.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53012"></span>53012</td>
+<td class="instruction">DEFB 5,0,31,0,21</td>
+<td class="comment-1" rowspan="1">Room 2.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53017"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="level-4-room-03" src="../../images/scr/level-4-room-03.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53017"></span>53017</td>
+<td class="instruction">DEFB 5,0,25,0,23</td>
+<td class="comment-1" rowspan="1">Room 3.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53022"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="level-4-room-04" src="../../images/scr/level-4-room-04.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53022"></span>53022</td>
+<td class="instruction">DEFB 5,0,22,0,23</td>
+<td class="comment-1" rowspan="1">Room 4.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53027"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="level-4-room-05" src="../../images/scr/level-4-room-05.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53027"></span>53027</td>
+<td class="instruction">DEFB 5,0,19,0,23</td>
+<td class="comment-1" rowspan="1">Room 5.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53032"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="level-4-room-06" src="../../images/scr/level-4-room-06.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53032"></span>53032</td>
+<td class="instruction">DEFB 5,0,31,0,21</td>
+<td class="comment-1" rowspan="1">Room 6.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="52665.html">52665</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#53002">Map</a></td>
+<td class="next">
+Next: <a href="53037.html">53037</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../../asm/CF0A.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

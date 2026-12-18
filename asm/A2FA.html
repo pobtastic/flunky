@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Data at A2FA</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Data at A2FA. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Data at A2FA" />
+<meta property="og:description" content="Flunky: Data at A2FA. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/A2FA.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/A2FA.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Data at A2FA",
+"name": "Flunky: Data at A2FA",
+"description": "Flunky: Data at A2FA. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/A2FA.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at A2FA"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/A2FA.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="A2F3.html">A2F3</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#a2fa">Map</a></td>
+<td class="next">
+Next: <a href="A33D.html">A33D</a>
+</td>
+</tr>
+</table>
+<div class="description">A2FA: Simple State Data: Level 1</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Six bytes for each entity: the room, the depth, the address of the graphic layout, and the y- and x-coordinates.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">SimpleStateData_LevelOne</td>
+<td class="address-1"><span id="a2fa"></span>A2FA</td>
+<td class="instruction">DEFB $01,$04,$2D,$7E,$73,$64</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a300"></span>A300</td>
+<td class="instruction">DEFB $01,$04,$23,$7A,$68,$64</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a306"></span>A306</td>
+<td class="instruction">DEFB $01,$04,$FD,$7D,$68,$71</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a30c"></span>A30C</td>
+<td class="instruction">DEFB $02,$02,$2D,$7E,$75,$5C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a312"></span>A312</td>
+<td class="instruction">DEFB $02,$02,$9A,$7C,$66,$66</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a318"></span>A318</td>
+<td class="instruction">DEFB $03,$02,$2D,$7E,$75,$5C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a31e"></span>A31E</td>
+<td class="instruction">DEFB $03,$02,$9A,$7C,$66,$66</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a324"></span>A324</td>
+<td class="instruction">DEFB $04,$02,$23,$7A,$6A,$64</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a32a"></span>A32A</td>
+<td class="instruction">DEFB $04,$02,$2D,$7E,$75,$64</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a330"></span>A330</td>
+<td class="instruction">DEFB $04,$02,$9A,$7C,$66,$6C</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a336"></span>A336</td>
+<td class="instruction">DEFB $05,$02,$2D,$7E,$6F,$5E</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a33c"></span>A33C</td>
+<td class="instruction">DEFB $FE</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="A2F3.html">A2F3</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#a2fa">Map</a></td>
+<td class="next">
+Next: <a href="A33D.html">A33D</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../dec/asm/41722.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

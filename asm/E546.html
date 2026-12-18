@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Data at E546</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Data at E546. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Data at E546" />
+<meta property="og:description" content="Flunky: Data at E546. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/E546.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/E546.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Data at E546",
+"name": "Flunky: Data at E546",
+"description": "Flunky: Data at E546. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/E546.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at E546"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/E546.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-w">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="E09C.html">E09C</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#e546">Map</a></td>
+<td class="next">
+Next: <a href="E562.html">E562</a>
+</td>
+</tr>
+</table>
+<div class="description">E546: Table: Graphic Set Addresses</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Base address of each graphic set, indexed by the set number held in each display buffer cell (see <a href="950C.html">Draw_Tile</a>). A tile's bitmap is at the base address plus eight times the tile index. The sets overlap: a tile index past the end of one set's own block reads from the next set's block. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Set</th>
+<th colspan="1" rowspan="1">Graphics</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">00</td>
+<td class="centre" colspan="1" rowspan="1">None (only the attribute is drawn)</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">01</td>
+<td class="centre" colspan="1" rowspan="1">ROM bytes from 02D6</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">02</td>
+<td class="centre" colspan="1" rowspan="1"><a href="E662.html">E65A</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">03</td>
+<td class="centre" colspan="1" rowspan="1"><a href="E855.html">Graphics_Set03</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">04</td>
+<td class="centre" colspan="1" rowspan="1"><a href="EA9D.html">Graphics_Set04</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">05</td>
+<td class="centre" colspan="1" rowspan="1"><a href="EE4D.html">Graphics_Set05</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">06</td>
+<td class="centre" colspan="1" rowspan="1"><a href="F44D.html">Graphics_Set06</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">07</td>
+<td class="centre" colspan="1" rowspan="1"><a href="F6F5.html">Graphics_Set07</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">08</td>
+<td class="centre" colspan="1" rowspan="1"><a href="FB4D.html">Graphics_Set08</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">09</td>
+<td class="centre" colspan="1" rowspan="1"><a href="FD05.html">Graphics_Set09</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">0A</td>
+<td class="centre" colspan="1" rowspan="1"><a href="FE8D.html">Graphics_Set10</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">0B</td>
+<td class="centre" colspan="1" rowspan="1">The ROM character set (3C00)</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">0C-0D</td>
+<td class="centre" colspan="1" rowspan="1">Unused</td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Table_GraphicSets</td>
+<td class="address-1"><span id="e546"></span>E546</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Set 00: none.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e548"></span>E548</td>
+<td class="instruction">DEFW $02D6</td>
+<td class="comment-1" rowspan="1">Set 01: ROM bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e54a"></span>E54A</td>
+<td class="instruction">DEFW <a href="E562.html#e65a">$E65A</a></td>
+<td class="comment-1" rowspan="1">Set 02.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e54c"></span>E54C</td>
+<td class="instruction">DEFW <a href="E855.html">Graphics_Set03</a></td>
+<td class="comment-1" rowspan="1">Set 03.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e54e"></span>E54E</td>
+<td class="instruction">DEFW <a href="EA9D.html">Graphics_Set04</a></td>
+<td class="comment-1" rowspan="1">Set 04.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e550"></span>E550</td>
+<td class="instruction">DEFW <a href="EE4D.html">Graphics_Set05</a></td>
+<td class="comment-1" rowspan="1">Set 05.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e552"></span>E552</td>
+<td class="instruction">DEFW <a href="F44D.html">Graphics_Set06</a></td>
+<td class="comment-1" rowspan="1">Set 06.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e554"></span>E554</td>
+<td class="instruction">DEFW <a href="F6F5.html">Graphics_Set07</a></td>
+<td class="comment-1" rowspan="1">Set 07.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e556"></span>E556</td>
+<td class="instruction">DEFW <a href="FB4D.html">Graphics_Set08</a></td>
+<td class="comment-1" rowspan="1">Set 08.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e558"></span>E558</td>
+<td class="instruction">DEFW <a href="FD05.html">Graphics_Set09</a></td>
+<td class="comment-1" rowspan="1">Set 09.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e55a"></span>E55A</td>
+<td class="instruction">DEFW <a href="FE8D.html">Graphics_Set10</a></td>
+<td class="comment-1" rowspan="1">Set 0A.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e55c"></span>E55C</td>
+<td class="instruction">DEFW $3C00</td>
+<td class="comment-1" rowspan="1">Set 0B: the ROM character set.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e55e"></span>E55E</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="2">Sets 0C and 0D: unused.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e560"></span>E560</td>
+<td class="instruction">DEFW $0000</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="E09C.html">E09C</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#e546">Map</a></td>
+<td class="next">
+Next: <a href="E562.html">E562</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../dec/asm/58694.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

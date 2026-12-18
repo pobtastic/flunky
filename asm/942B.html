@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Routine at 942B</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Routine at 942B. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Routine at 942B" />
+<meta property="og:description" content="Flunky: Routine at 942B. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/942B.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/942B.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Routine at 942B",
+"name": "Flunky: Routine at 942B",
+"description": "Flunky: Routine at 942B. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/942B.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 942B"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/942B.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="9418.html">9418</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#942b">Map</a></td>
+<td class="next">
+Next: <a href="9445.html">9445</a>
+</td>
+</tr>
+</table>
+<div class="description">942B: Return Flunky To Start</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="9328.html">StartRoom_Again</a>.
+</div>
+<div class="paragraph">
+Puts Flunky back where he was at the start of the level. The saved entities hold one copy of him for each level.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Return_FlunkyToStart</td>
+<td class="address-2"><span id="942b"></span>942B</td>
+<td class="instruction">LD IY,$E09C</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IY</span> at the saved entities at <a href="E09C.html">SavedEntities</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="942f"></span>942F</td>
+<td class="instruction">LD A,($6D88)</td>
+<td class="comment-1" rowspan="2">Use the level as a counter.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9432"></span>9432</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9433"></span>9433</td>
+<td class="instruction">LD A,$1F</td>
+<td class="comment-1" rowspan="1">Look for Flunky (1F).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9435"></span>9435</td>
+<td class="instruction">LD DE,$000C</td>
+<td class="comment-1" rowspan="1">Each entity uses 000C bytes.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9438"></span>
+<div class="comments">
+<div class="paragraph">
+The copies of Flunky were saved in order of level, so count along to the right one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Return_FlunkyToStart_Loop</td>
+<td class="address-2"><span id="9438"></span>9438</td>
+<td class="instruction">ADD IY,DE</td>
+<td class="comment-1" rowspan="1">Move on from the last entity that was found.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="943a"></span>943A</td>
+<td class="instruction">CALL <a href="9466.html#946a">Find_EntityByType_Start</a></td>
+<td class="comment-1" rowspan="1">Find the next copy of Flunky using <a href="9466.html#946a">Find_EntityByType_Start</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="943d"></span>943D</td>
+<td class="instruction">DJNZ <a href="942B.html#9438">Return_FlunkyToStart_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the level by one and loop back to <a href="942B.html#9438">Return_FlunkyToStart_Loop</a> until the copy for this level has been found.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="943f"></span>943F</td>
+<td class="instruction">LD IX,($6D73)</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at Flunky.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9443"></span>9443</td>
+<td class="instruction">JR <a href="9445.html#9453">Copy_SavedEntity</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="9445.html#9453">Copy_SavedEntity</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="9418.html">9418</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#942b">Map</a></td>
+<td class="next">
+Next: <a href="9445.html">9445</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../dec/asm/37931.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Routine at 40787</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Routine at 40787. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Routine at 40787" />
+<meta property="og:description" content="Flunky: Routine at 40787. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/40787.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/40787.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Routine at 40787",
+"name": "Flunky: Routine at 40787",
+"description": "Flunky: Routine at 40787. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/40787.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 40787"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/40787.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="40733.html">40733</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#40787">Map</a></td>
+<td class="next">
+Next: <a href="40825.html">40825</a>
+</td>
+</tr>
+</table>
+<div class="description">40787: Go Through Front Door</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="40684.html">Script_MoveCloser</a>.
+</div>
+<div class="paragraph">
+Takes an entity through a door at the front of the room, and brings it out of the matching door at the back of another room.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">IX</td>
+<td class="register-desc">Address of the state data for the entity</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">GoThrough_FrontDoor</td>
+<td class="address-2"><span id="40787"></span>40787</td>
+<td class="instruction">RES 0,(IX+9)</td>
+<td class="comment-1" rowspan="1">Reset the busy flag.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40791"></span>40791</td>
+<td class="instruction">CALL <a href="40937.html">Get_DoorInUse</a></td>
+<td class="comment-1" rowspan="1">Call <a href="40937.html">Get_DoorInUse</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40794"></span>40794</td>
+<td class="instruction">LD A,(IY+9)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="40787.html#40806">GoThrough_FrontDoor_SameLevel</a> if the door stays on the same level.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40797"></span>40797</td>
+<td class="instruction">BIT 7,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40799"></span>40799</td>
+<td class="instruction">JR Z,<a href="40787.html#40806">GoThrough_FrontDoor_SameLevel</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40801"></span>40801</td>
+<td class="instruction">CALL <a href="40982.html#40993">Enter_Level_Return</a></td>
+<td class="comment-1" rowspan="1">Call <a href="40982.html#40993">Enter_Level_Return</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40804"></span>40804</td>
+<td class="instruction">JR <a href="40787.html#40809">GoThrough_FrontDoor_Place</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="40787.html#40809">GoThrough_FrontDoor_Place</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="40806"></span>
+<div class="comments">
+<div class="paragraph">
+The door leads to another room on this level.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">GoThrough_FrontDoor_SameLevel</td>
+<td class="address-2"><span id="40806"></span>40806</td>
+<td class="instruction">CALL <a href="40888.html">Find_MatchingDoor</a></td>
+<td class="comment-1" rowspan="1">Call <a href="40888.html">Find_MatchingDoor</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="40809"></span>
+<div class="comments">
+<div class="paragraph">
+The entity comes out of a door at the back of the new room.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">GoThrough_FrontDoor_Place</td>
+<td class="address-2"><span id="40809"></span>40809</td>
+<td class="instruction">LD A,(IY+1)</td>
+<td class="comment-1" rowspan="3">Place the entity one step in front of the new door.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40812"></span>40812</td>
+<td class="instruction">DEC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40813"></span>40813</td>
+<td class="instruction">LD (IX+1),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40816"></span>40816</td>
+<td class="instruction">LD B,1</td>
+<td class="comment-1" rowspan="2">Call <a href="41167.html">Place_EntityAtDoor</a>, with the feet one character lower than the door.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40818"></span>40818</td>
+<td class="instruction">CALL <a href="41167.html">Place_EntityAtDoor</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40821"></span>40821</td>
+<td class="instruction">LD B,0</td>
+<td class="comment-1" rowspan="1">Any object is at the same depth as the entity.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40823"></span>40823</td>
+<td class="instruction">JR <a href="40825.html#40858">GoThrough_Door_Object</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="40825.html#40858">GoThrough_Door_Object</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="40733.html">40733</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#40787">Map</a></td>
+<td class="next">
+Next: <a href="40825.html">40825</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../../asm/9F53.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

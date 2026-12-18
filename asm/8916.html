@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Routine at 8916</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Routine at 8916. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Routine at 8916" />
+<meta property="og:description" content="Flunky: Routine at 8916. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/8916.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/8916.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Routine at 8916",
+"name": "Flunky: Routine at 8916",
+"description": "Flunky: Routine at 8916. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/8916.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 8916"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/8916.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="88DA.html">88DA</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#8916">Map</a></td>
+<td class="next">
+Next: <a href="89A2.html">89A2</a>
+</td>
+</tr>
+</table>
+<div class="description">8916: Reset Game</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="8003.html">Sign_AutographBook</a>, <a href="85EC.html">UseMenuOption</a> and <a href="89FD.html">End_Game</a>.
+</div>
+<div class="paragraph">
+Puts everything back to the way it is at the start of a game.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Reset_Game</td>
+<td class="address-2"><span id="8916"></span>8916</td>
+<td class="instruction">CALL <a href="8A27.html">Clear_Attributes</a></td>
+<td class="comment-1" rowspan="1">Call <a href="8A27.html">Clear_Attributes</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8919"></span>8919</td>
+<td class="instruction">CALL <a href="92B5.html">Update_HighScore</a></td>
+<td class="comment-1" rowspan="1">Call <a href="92B5.html">Update_HighScore</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="891c"></span>
+<div class="comments">
+<div class="paragraph">
+Copy the state data back from the buffer that <a href="88DA.html">Save_Entities</a> filled.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="891c"></span>891C</td>
+<td class="instruction">LD IY,$88D2</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IY</span> at the addresses at <a href="88D2.html">Table_ComplexStateData</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8920"></span>8920</td>
+<td class="instruction">LD HL,$E09C</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the buffer at <a href="E09C.html">SavedEntities</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8923"></span>8923</td>
+<td class="instruction">LD B,$04</td>
+<td class="comment-1" rowspan="1">There are 04 levels.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8925"></span>
+<div class="comments">
+<div class="paragraph">
+Work through the entities on each level, in the same order that they were saved.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Reset_Game_Level_Loop</td>
+<td class="address-2"><span id="8925"></span>8925</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Stash the level counter on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8926"></span>8926</td>
+<td class="instruction">LD E,(IY+$00)</td>
+<td class="comment-1" rowspan="2">Load <span class="register">DE</span> with the address of the complex entities for the level.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8929"></span>8929</td>
+<td class="instruction">LD D,(IY+$01)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="892c"></span>892C</td>
+<td class="instruction">INC IY</td>
+<td class="comment-1" rowspan="2">Move on to the next address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="892e"></span>892E</td>
+<td class="instruction">INC IY</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8930"></span>8930</td>
+<td class="instruction">LD A,D</td>
+<td class="comment-1" rowspan="3">Jump to <a href="8916.html#8954">Reset_Game_NextLevel</a> if there is no address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8931"></span>8931</td>
+<td class="instruction">OR E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8932"></span>8932</td>
+<td class="instruction">JR Z,<a href="8916.html#8954">Reset_Game_NextLevel</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8934"></span>8934</td>
+<td class="instruction">PUSH DE</td>
+<td class="comment-1" rowspan="2">Copy the address to <span class="register">IX</span> (using the stack).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8935"></span>8935</td>
+<td class="instruction">POP IX</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8937"></span>
+<div class="comments">
+<div class="paragraph">
+Bit 07 of the second set of flags shows which entities were saved.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Reset_Game_Entity_Loop</td>
+<td class="address-2"><span id="8937"></span>8937</td>
+<td class="instruction">LD A,(IX+$00)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="8916.html#8954">Reset_Game_NextLevel</a> if this is the end of the entities (FF).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="893a"></span>893A</td>
+<td class="instruction">CP $FF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="893c"></span>893C</td>
+<td class="instruction">JR Z,<a href="8916.html#8954">Reset_Game_NextLevel</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="893e"></span>893E</td>
+<td class="instruction">LD A,(IX+$0A)</td>
+<td class="comment-1" rowspan="1">Load <span class="register">A</span> with the second set of flags.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8941"></span>8941</td>
+<td class="instruction">AND %10000000</td>
+<td class="comment-1" rowspan="1">Keep only bit 7.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8943"></span>8943</td>
+<td class="instruction">JR Z,<a href="8916.html#894d">Reset_Game_Next</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="8916.html#894d">Reset_Game_Next</a> if this entity never changes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8945"></span>8945</td>
+<td class="instruction">PUSH IX</td>
+<td class="comment-1" rowspan="4">Copy the 000C bytes for the entity from the buffer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8947"></span>8947</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8948"></span>8948</td>
+<td class="instruction">LD BC,$000C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="894b"></span>894B</td>
+<td class="instruction">LDIR</td>
+</tr>
+<tr>
+<td class="asm-label">Reset_Game_Next</td>
+<td class="address-2"><span id="894d"></span>894D</td>
+<td class="instruction">LD BC,$000C</td>
+<td class="comment-1" rowspan="2">Move on to the next entity.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8950"></span>8950</td>
+<td class="instruction">ADD IX,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8952"></span>8952</td>
+<td class="instruction">JR <a href="8916.html#8937">Reset_Game_Entity_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="8916.html#8937">Reset_Game_Entity_Loop</a>.</td>
+</tr>
+<tr>
+<td class="asm-label">Reset_Game_NextLevel</td>
+<td class="address-2"><span id="8954"></span>8954</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the level counter from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8955"></span>8955</td>
+<td class="instruction">DJNZ <a href="8916.html#8925">Reset_Game_Level_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the level counter by one and loop back to <a href="8916.html#8925">Reset_Game_Level_Loop</a> until all of them have been restored.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8957"></span>
+<div class="comments">
+<div class="paragraph">
+Clear the variables from <a href="6D65.html">EntitiesInUse</a> up to <a href="6DDC.html#6ddd">JoystickInUse</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8957"></span>8957</td>
+<td class="instruction">LD HL,$6DDD</td>
+<td class="comment-1" rowspan="5">Find the number of bytes to clear.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="895a"></span>895A</td>
+<td class="instruction">LD DE,$6D65</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="895d"></span>895D</td>
+<td class="instruction">XOR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="895e"></span>895E</td>
+<td class="instruction">SBC HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8960"></span>8960</td>
+<td class="instruction">LD B,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8961"></span>8961</td>
+<td class="instruction">LD HL,$6D65</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="6D65.html">EntitiesInUse</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8964"></span>
+<div class="comments">
+<div class="paragraph">
+This clears everything that is only used during a game.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Reset_Game_ClearVariables_Loop</td>
+<td class="address-2"><span id="8964"></span>8964</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Clear one byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8965"></span>8965</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move on to the next byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8966"></span>8966</td>
+<td class="instruction">DJNZ <a href="8916.html#8964">Reset_Game_ClearVariables_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the counter by one and loop back to <a href="8916.html#8964">Reset_Game_ClearVariables_Loop</a> until all of them are clear.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8968"></span>8968</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="2">Start on level 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="896a"></span>896A</td>
+<td class="instruction">LD ($6D88),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="896d"></span>896D</td>
+<td class="instruction">LD L,$02</td>
+<td class="comment-1" rowspan="3">Put the autograph book (02) and the matches (01) in the first two pockets at <a href="6DB0.html#6db9">Pockets</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="896f"></span>896F</td>
+<td class="instruction">LD H,$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8971"></span>8971</td>
+<td class="instruction">LD ($6DB9),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8974"></span>8974</td>
+<td class="instruction">LD A,$09</td>
+<td class="comment-1" rowspan="2">Use blue ink on blue paper (09) as the current text attribute.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8976"></span>8976</td>
+<td class="instruction">LD ($6DA5),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8979"></span>8979</td>
+<td class="instruction">LD A,$06</td>
+<td class="comment-1" rowspan="2">Start with 06 lives.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="897b"></span>897B</td>
+<td class="instruction">LD ($6DA6),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="897e"></span>897E</td>
+<td class="instruction">LD DE,$0000</td>
+<td class="comment-1" rowspan="2">Set the timer to zero using <a href="9279.html">9284</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8981"></span>8981</td>
+<td class="instruction">CALL <a href="9279.html#9284">Start_Timer_0</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8984"></span>8984</td>
+<td class="instruction">LD HL,$6DB3</td>
+<td class="comment-1" rowspan="8">Start all three polo balls at the beginning of the bounce data at <a href="D29D.html">PoloBallBounceData</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8987"></span>8987</td>
+<td class="instruction">LD DE,$D29D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="898a"></span>898A</td>
+<td class="instruction">LD B,$03</td>
+</tr>
+<tr>
+<td class="asm-label">Reset_Game_0</td>
+<td class="address-2"><span id="898c"></span>898C</td>
+<td class="instruction">LD (HL),E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="898d"></span>898D</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="898e"></span>898E</td>
+<td class="instruction">LD (HL),D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="898f"></span>898F</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8990"></span>8990</td>
+<td class="instruction">DJNZ <a href="8916.html#898c">Reset_Game_0</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8992"></span>8992</td>
+<td class="instruction">CALL <a href="7FE7.html">Clear_Autographs</a></td>
+<td class="comment-1" rowspan="1">Call <a href="7FE7.html">Clear_Autographs</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8995"></span>8995</td>
+<td class="instruction">LD HL,$D48E</td>
+<td class="comment-1" rowspan="2">Switch Diana to the script at <a href="D48E.html">ScriptData_Diana</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8998"></span>8998</td>
+<td class="instruction">LD ($D48C),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="899b"></span>899B</td>
+<td class="instruction">LD HL,$D63A</td>
+<td class="comment-1" rowspan="2">Switch the wig to the script at <a href="D63A.html">ScriptData_Wig</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="899e"></span>899E</td>
+<td class="instruction">LD ($D638),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="89a1"></span>89A1</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="88DA.html">88DA</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#8916">Map</a></td>
+<td class="next">
+Next: <a href="89A2.html">89A2</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../dec/asm/35094.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

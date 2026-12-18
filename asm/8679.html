@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Routine at 8679</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Routine at 8679. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Routine at 8679" />
+<meta property="og:description" content="Flunky: Routine at 8679. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/8679.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/8679.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Routine at 8679",
+"name": "Flunky: Routine at 8679",
+"description": "Flunky: Routine at 8679. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/8679.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 8679"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/8679.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="85EC.html">85EC</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#8679">Map</a></td>
+<td class="next">
+Next: <a href="874C.html">874C</a>
+</td>
+</tr>
+</table>
+<div class="description">8679: Print Menu Items</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="85EC.html">UseMenuOption</a>, <a href="882B.html">GameStart</a> and <a href="DA24.html">Read_Controls</a>.
+</div>
+<div class="paragraph">
+Prints the whole menu: the options, the two scores, an arrow next to the selected option, and the keys.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PrintMenuItems</td>
+<td class="address-2"><span id="8679"></span>8679</td>
+<td class="instruction">PUSH IX</td>
+<td class="comment-1" rowspan="2">Stash <span class="register">IX</span> and <span class="register">HL</span> on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="867b"></span>867B</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="867c"></span>867C</td>
+<td class="instruction">CALL <a href="874C.html">RestoreDefaultFont</a></td>
+<td class="comment-1" rowspan="1">Call <a href="874C.html">RestoreDefaultFont</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="867f"></span>867F</td>
+<td class="instruction">LD IX,$87E0</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the print positions at <a href="8785.html#87e0">87E0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8683"></span>8683</td>
+<td class="instruction">LD IY,$8785</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IY</span> at the text at <a href="8785.html">MenuText</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8687"></span>8687</td>
+<td class="instruction">LD A,($85EA)</td>
+<td class="comment-1" rowspan="2">Load <span class="register">E</span> with the current settings, which have one bit for each option.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="868a"></span>868A</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="868b"></span>
+<div class="comments">
+<div class="paragraph">
+The settings are shifted along by one bit for each option, so the carry flag shows whether it is switched on.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PrintMenuItems_Loop</td>
+<td class="address-2"><span id="868b"></span>868B</td>
+<td class="instruction">SRL E</td>
+<td class="comment-1" rowspan="2">Jump to <a href="8679.html#8693">PrintMenuItems_Active</a> if this option is switched on.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="868d"></span>868D</td>
+<td class="instruction">JR C,<a href="8679.html#8693">PrintMenuItems_Active</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="868f"></span>868F</td>
+<td class="instruction">LD A,$0D</td>
+<td class="comment-1" rowspan="1">Use CYAN for the text.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8691"></span>8691</td>
+<td class="instruction">JR <a href="8679.html#8695">PrintMenuItems_Print</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="8679.html#8695">PrintMenuItems_Print</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8693"></span>
+<div class="comments">
+<div class="paragraph">
+Options that are switched on stand out in a different colour.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PrintMenuItems_Active</td>
+<td class="address-2"><span id="8693"></span>8693</td>
+<td class="instruction">LD A,$0E</td>
+<td class="comment-1" rowspan="1">Use YELLOW for the text.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8695"></span>
+<div class="comments">
+<div class="paragraph">
+Print the text at its place on the screen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PrintMenuItems_Print</td>
+<td class="address-2"><span id="8695"></span>8695</td>
+<td class="instruction">LD L,(IX+$00)</td>
+<td class="comment-1" rowspan="3">Load <span class="register">HL</span> with the print position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8698"></span>8698</td>
+<td class="instruction">INC IX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="869a"></span>869A</td>
+<td class="instruction">LD H,(IX+$00)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="869d"></span>869D</td>
+<td class="instruction">INC IX</td>
+<td class="comment-1" rowspan="1">Move on to the next position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="869f"></span>869F</td>
+<td class="instruction">PUSH DE</td>
+<td class="comment-1" rowspan="1">Stash the settings on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86a0"></span>86A0</td>
+<td class="instruction">CALL <a href="DA88.html#dad5">PrintMessage</a></td>
+<td class="comment-1" rowspan="1">Call <a href="DA88.html#dad5">PrintMessage</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86a3"></span>86A3</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="1">Restore the settings from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86a4"></span>86A4</td>
+<td class="instruction">INC IY</td>
+<td class="comment-1" rowspan="1">Move past the terminator.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86a6"></span>86A6</td>
+<td class="instruction">LD A,(IY+$00)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="8679.html#86bb">PrintTotalHiScoreValues</a> if this is the end of the text (5D).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86a9"></span>86A9</td>
+<td class="instruction">CP $5D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86ab"></span>86AB</td>
+<td class="instruction">JR Z,<a href="8679.html#86bb">PrintTotalHiScoreValues</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86ad"></span>86AD</td>
+<td class="instruction">CP $78</td>
+<td class="comment-1" rowspan="2">Jump to <a href="8679.html#868b">PrintMenuItems_Loop</a> if this isn't the marker for the arrows (78).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86af"></span>86AF</td>
+<td class="instruction">JR NZ,<a href="8679.html#868b">PrintMenuItems_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86b1"></span>86B1</td>
+<td class="instruction">INC IY</td>
+<td class="comment-1" rowspan="1">Move past the marker.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86b3"></span>86B3</td>
+<td class="instruction">LD HL,$875D</td>
+<td class="comment-1" rowspan="2">Print from the arrows at <a href="8753.html">875D</a> instead of the ROM font.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86b6"></span>86B6</td>
+<td class="instruction">LD ($DAF2),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86b9"></span>86B9</td>
+<td class="instruction">JR <a href="8679.html#868b">PrintMenuItems_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="8679.html#868b">PrintMenuItems_Loop</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="86bb"></span>
+<div class="comments">
+<div class="paragraph">
+The menu text is finished, so go back to the ROM font for the numbers.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PrintTotalHiScoreValues</td>
+<td class="address-2"><span id="86bb"></span>86BB</td>
+<td class="instruction">CALL <a href="874C.html">RestoreDefaultFont</a></td>
+<td class="comment-1" rowspan="1">Call <a href="874C.html">RestoreDefaultFont</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86be"></span>86BE</td>
+<td class="instruction">LD HL,$59BB</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the print position 59BB (attribute buffer).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86c1"></span>86C1</td>
+<td class="instruction">LD IY,$6DE0</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IY</span> at the digits of the score at <a href="6DE0.html">ScoreDigits</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="86c5"></span>
+<div class="comments">
+<div class="paragraph">
+Print the "TOTAL" and "HiSCORE" values.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86c5"></span>86C5</td>
+<td class="instruction">LD B,$02</td>
+<td class="comment-1" rowspan="1">There are 02 values to print.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="86c7"></span>
+<div class="comments">
+<div class="paragraph">
+Print the score first, and then the high score.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PrintTotalHiScoreValues_Loop</td>
+<td class="address-2"><span id="86c7"></span>86C7</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Stash the counter on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86c8"></span>86C8</td>
+<td class="instruction">LD A,$47</td>
+<td class="comment-1" rowspan="2">Print the digits with attribute 47 using <a href="DA88.html#dad5">PrintMessage</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86ca"></span>86CA</td>
+<td class="instruction">CALL <a href="DA88.html#dad5">PrintMessage</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86cd"></span>86CD</td>
+<td class="instruction">INC IY</td>
+<td class="comment-1" rowspan="1">Move on to the digits of the high score.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86cf"></span>86CF</td>
+<td class="instruction">LD BC,$005C</td>
+<td class="comment-1" rowspan="2">Move down to the next print position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86d2"></span>86D2</td>
+<td class="instruction">ADD HL,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86d3"></span>86D3</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the counter from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86d4"></span>86D4</td>
+<td class="instruction">DJNZ <a href="8679.html#86c7">PrintTotalHiScoreValues_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the counter by one and loop back to <a href="8679.html#86c7">PrintTotalHiScoreValues_Loop</a> until both have been printed.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="86d6"></span>
+<div class="comments">
+<div class="paragraph">
+Draw an arrow next to the selected option, and blanks next to the others.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86d6"></span>86D6</td>
+<td class="instruction">LD HL,$875D</td>
+<td class="comment-1" rowspan="2">Print from the arrows at <a href="8753.html">875D</a> instead of the ROM font.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86d9"></span>86D9</td>
+<td class="instruction">LD ($DAF2),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86dc"></span>86DC</td>
+<td class="instruction">LD IX,$87E0</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the print positions at <a href="8785.html#87e0">87E0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86e0"></span>86E0</td>
+<td class="instruction">LD IY,$85EB</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IY</span> at <a href="85EB.html">SelectedMenuOption</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86e4"></span>86E4</td>
+<td class="instruction">LD B,$08</td>
+<td class="comment-1" rowspan="1">There are 08 options.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="86e6"></span>
+<div class="comments">
+<div class="paragraph">
+The arrow goes two cells to the left of the option.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PrintMenuArrow_Loop</td>
+<td class="address-2"><span id="86e6"></span>86E6</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Stash the option counter on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86e7"></span>86E7</td>
+<td class="instruction">LD L,(IX+$00)</td>
+<td class="comment-1" rowspan="3">Load <span class="register">HL</span> with the print position of the option.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86ea"></span>86EA</td>
+<td class="instruction">INC IX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86ec"></span>86EC</td>
+<td class="instruction">LD H,(IX+$00)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86ef"></span>86EF</td>
+<td class="instruction">INC IX</td>
+<td class="comment-1" rowspan="1">Move on to the next position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86f1"></span>86F1</td>
+<td class="instruction">DEC HL</td>
+<td class="comment-1" rowspan="2">Move left by two cells.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86f2"></span>86F2</td>
+<td class="instruction">DEC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86f3"></span>86F3</td>
+<td class="instruction">LD D,$00</td>
+<td class="comment-1" rowspan="1">Set the high byte of the character to 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86f5"></span>86F5</td>
+<td class="instruction">RRC (IY+$00)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="8679.html#8701">PrintMenuArrow_Selected</a> if this is the selected option. All eight rotations put the byte back as it was.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86f9"></span>86F9</td>
+<td class="instruction">JR C,<a href="8679.html#8701">PrintMenuArrow_Selected</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86fb"></span>86FB</td>
+<td class="instruction">LD E,$04</td>
+<td class="comment-1" rowspan="2">Print a blank (04) with attribute 09.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86fd"></span>86FD</td>
+<td class="instruction">LD A,$09</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="86ff"></span>86FF</td>
+<td class="instruction">JR <a href="8679.html#8704">PrintMenuArrow_Print</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="8679.html#8704">PrintMenuArrow_Print</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8701"></span>
+<div class="comments">
+<div class="paragraph">
+This is the selected option.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PrintMenuArrow_Selected</td>
+<td class="address-2"><span id="8701"></span>8701</td>
+<td class="instruction">LD E,D</td>
+<td class="comment-1" rowspan="2">Print an arrow (00) with attribute 4F.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8702"></span>8702</td>
+<td class="instruction">LD A,$4F</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8704"></span>
+<div class="comments">
+<div class="paragraph">
+Print either the arrow or the blank.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PrintMenuArrow_Print</td>
+<td class="address-2"><span id="8704"></span>8704</td>
+<td class="instruction">LD ($6D96),A</td>
+<td class="comment-1" rowspan="1">Write the attribute to <a href="6D8B.html#6d96">StoredAttribute</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8707"></span>8707</td>
+<td class="instruction">CALL <a href="DAE9.html">PrintDoubleHeightCharacter</a></td>
+<td class="comment-1" rowspan="1">Call <a href="DAE9.html">PrintDoubleHeightCharacter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="870a"></span>870A</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the option counter from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="870b"></span>870B</td>
+<td class="instruction">DJNZ <a href="8679.html#86e6">PrintMenuArrow_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the option counter by one and loop back to <a href="8679.html#86e6">PrintMenuArrow_Loop</a> until all of them have been done.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="870d"></span>
+<div class="comments">
+<div class="paragraph">
+Print the keys.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="870d"></span>870D</td>
+<td class="instruction">CALL <a href="874C.html">RestoreDefaultFont</a></td>
+<td class="comment-1" rowspan="1">Call <a href="874C.html">RestoreDefaultFont</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8710"></span>8710</td>
+<td class="instruction">LD IX,$8753</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the print positions at <a href="8753.html">MenuKeyPositions</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8714"></span>8714</td>
+<td class="instruction">LD IY,$D9B6</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IY</span> at <a href="D9B6.html">KeyDefinitions</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8718"></span>8718</td>
+<td class="instruction">LD B,$05</td>
+<td class="comment-1" rowspan="1">There are 05 keys.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="871a"></span>
+<div class="comments">
+<div class="paragraph">
+Each key is shown next to the control that it is for.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PrintMenuKeys_Loop</td>
+<td class="address-2"><span id="871a"></span>871A</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Stash the key counter on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="871b"></span>871B</td>
+<td class="instruction">LD L,(IX+$00)</td>
+<td class="comment-1" rowspan="3">Load <span class="register">HL</span> with the print position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="871e"></span>871E</td>
+<td class="instruction">INC IX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8720"></span>8720</td>
+<td class="instruction">LD H,(IX+$00)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8723"></span>8723</td>
+<td class="instruction">INC IX</td>
+<td class="comment-1" rowspan="1">Move on to the next position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8725"></span>8725</td>
+<td class="instruction">LD A,(IY+$00)</td>
+<td class="comment-1" rowspan="4">Load <span class="register">DE</span> with the key.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8728"></span>8728</td>
+<td class="instruction">INC IY</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="872a"></span>872A</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="872b"></span>872B</td>
+<td class="instruction">LD D,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="872d"></span>872D</td>
+<td class="instruction">CP $3F</td>
+<td class="comment-1" rowspan="2">Jump to <a href="8679.html#8735">PrintMenuKeys_Chosen</a> if it isn't a question mark.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="872f"></span>872F</td>
+<td class="instruction">JR NZ,<a href="8679.html#8735">PrintMenuKeys_Chosen</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8731"></span>8731</td>
+<td class="instruction">LD A,$F8</td>
+<td class="comment-1" rowspan="1">Use a flashing attribute (F8), because the player has to choose this key.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8733"></span>8733</td>
+<td class="instruction">JR <a href="8679.html#8737">PrintMenuKeys_Print</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="8679.html#8737">PrintMenuKeys_Print</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8735"></span>
+<div class="comments">
+<div class="paragraph">
+This key has been chosen already.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PrintMenuKeys_Chosen</td>
+<td class="address-2"><span id="8735"></span>8735</td>
+<td class="instruction">LD A,$0E</td>
+<td class="comment-1" rowspan="1">Use YELLOW for the key.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8737"></span>
+<div class="comments">
+<div class="paragraph">
+Print the key, or the question mark.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PrintMenuKeys_Print</td>
+<td class="address-2"><span id="8737"></span>8737</td>
+<td class="instruction">LD ($6D96),A</td>
+<td class="comment-1" rowspan="1">Write the attribute to <a href="6D8B.html#6d96">StoredAttribute</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="873a"></span>873A</td>
+<td class="instruction">CALL <a href="DAE9.html">PrintDoubleHeightCharacter</a></td>
+<td class="comment-1" rowspan="1">Call <a href="DAE9.html">PrintDoubleHeightCharacter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="873d"></span>873D</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the key counter from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="873e"></span>873E</td>
+<td class="instruction">DJNZ <a href="8679.html#871a">PrintMenuKeys_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the key counter by one and loop back to <a href="8679.html#871a">PrintMenuKeys_Loop</a> until all of them have been printed.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8740"></span>
+<div class="comments">
+<div class="paragraph">
+<audio controls="" src="../audio/polo-ball-bounce.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/polo-ball-bounce.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8740"></span>8740</td>
+<td class="instruction">LD A,$08</td>
+<td class="comment-1" rowspan="3">Play sound 08 using <a href="D899.html">Set_PendingSound</a> and <a href="D956.html">Play_PendingSound</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8742"></span>8742</td>
+<td class="instruction">CALL <a href="D899.html">Set_PendingSound</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8745"></span>8745</td>
+<td class="instruction">CALL <a href="D956.html">Play_PendingSound</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8748"></span>8748</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="2">Restore <span class="register">HL</span> and <span class="register">IX</span> from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8749"></span>8749</td>
+<td class="instruction">POP IX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="874b"></span>874B</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="85EC.html">85EC</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#8679">Map</a></td>
+<td class="next">
+Next: <a href="874C.html">874C</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../dec/asm/34425.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

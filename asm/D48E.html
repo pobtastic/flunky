@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Data at D48E</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Data at D48E. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Data at D48E" />
+<meta property="og:description" content="Flunky: Data at D48E. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/D48E.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/D48E.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Data at D48E",
+"name": "Flunky: Data at D48E",
+"description": "Flunky: Data at D48E. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/D48E.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at D48E"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/D48E.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="D48C.html">D48C</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#d48e">Map</a></td>
+<td class="next">
+Next: <a href="D4BE.html">D4BE</a>
+</td>
+</tr>
+</table>
+<div class="description">D48E: Script Data: Diana</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Diana, who asks for her wig. See <a href="9C2C.html">TableScriptHandlers</a> for the instructions.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d48e"></span>
+<div class="comments">
+<div class="paragraph">
+Wait, without the wig.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ScriptData_Diana</td>
+<td class="address-1"><span id="d48e"></span>D48E</td>
+<td class="instruction">DEFW $0008</td>
+<td class="comment-1" rowspan="1">Set the busy flag.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d490"></span>D490</td>
+<td class="instruction">DEFW $000F,$0028</td>
+<td class="comment-1" rowspan="1">Start a loop with 28 repeats.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d494"></span>D494</td>
+<td class="instruction">DEFW <a href="D522.html">GraphicLayout_Diana</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="D522.html">GraphicLayout_Diana</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d496"></span>D496</td>
+<td class="instruction">DEFW $0010</td>
+<td class="comment-1" rowspan="1">End the loop.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d498"></span>D498</td>
+<td class="instruction">DEFW $0009</td>
+<td class="comment-1" rowspan="1">Clear the busy flag.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d49a"></span>D49A</td>
+<td class="instruction">DEFW <a href="D522.html">GraphicLayout_Diana</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="D522.html">GraphicLayout_Diana</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d49c"></span>D49C</td>
+<td class="instruction">DEFW $0001,$D48E</td>
+<td class="comment-1" rowspan="1">Jump to <a href="D48E.html">ScriptData_Diana</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d4a0"></span>
+<div class="comments">
+<div class="paragraph">
+Ask for the wig.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4a0"></span>D4A0</td>
+<td class="instruction">DEFW $000F,$0014</td>
+<td class="comment-1" rowspan="1">Start a loop with 14 repeats.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4a4"></span>D4A4</td>
+<td class="instruction">DEFW <a href="D522.html#d52e">$D52E</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="D522.html#d52e">D52E</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4a6"></span>D4A6</td>
+<td class="instruction">DEFW $0010</td>
+<td class="comment-1" rowspan="1">End the loop.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4a8"></span>D4A8</td>
+<td class="instruction">DEFW $0001,$D48E</td>
+<td class="comment-1" rowspan="1">Jump to <a href="D48E.html">ScriptData_Diana</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d4ac"></span>
+<div class="comments">
+<div class="paragraph">
+Enjoy wearing the wig.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4ac"></span>D4AC</td>
+<td class="instruction">DEFW $0008</td>
+<td class="comment-1" rowspan="1">Set the busy flag.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4ae"></span>D4AE</td>
+<td class="instruction">DEFW $000F,$0032</td>
+<td class="comment-1" rowspan="1">Start a loop with 32 repeats.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4b2"></span>D4B2</td>
+<td class="instruction">DEFW <a href="D522.html#d559">$D559</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="D522.html#d559">D559</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4b4"></span>D4B4</td>
+<td class="instruction">DEFW $0010</td>
+<td class="comment-1" rowspan="1">End the loop.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4b6"></span>D4B6</td>
+<td class="instruction">DEFW $0009</td>
+<td class="comment-1" rowspan="1">Clear the busy flag.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4b8"></span>D4B8</td>
+<td class="instruction">DEFW <a href="D522.html#d559">$D559</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="D522.html#d559">D559</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d4ba"></span>D4BA</td>
+<td class="instruction">DEFW $0001,$D4AC</td>
+<td class="comment-1" rowspan="1">Jump to <a href="D48E.html#d4ac">D4AC</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="D48C.html">D48C</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#d48e">Map</a></td>
+<td class="next">
+Next: <a href="D4BE.html">D4BE</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../dec/asm/54414.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

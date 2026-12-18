@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Routine at 809F</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Routine at 809F. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Routine at 809F" />
+<meta property="og:description" content="Flunky: Routine at 809F. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/809F.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/809F.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Routine at 809F",
+"name": "Flunky: Routine at 809F",
+"description": "Flunky: Routine at 809F. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/809F.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 809F"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/809F.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="8003.html">8003</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#809f">Map</a></td>
+<td class="next">
+Next: <a href="80AF.html">80AF</a>
+</td>
+</tr>
+</table>
+<div class="description">809F: Draw Current Room</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="8003.html">Sign_AutographBook</a>.
+</div>
+<div class="paragraph">
+Draws the room that holds the current character and copies it to the screen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_CurrentRoom</td>
+<td class="address-2"><span id="809f"></span>809F</td>
+<td class="instruction">CALL <a href="9394.html">Get_CurrentRoom</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9394.html">Get_CurrentRoom</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="80a2"></span>80A2</td>
+<td class="instruction">CALL <a href="93CA.html">SetUp_RoomDisplay</a></td>
+<td class="comment-1" rowspan="1">Call <a href="93CA.html">SetUp_RoomDisplay</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="80a5"></span>80A5</td>
+<td class="instruction">CALL <a href="9374.html">Clear_Room</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9374.html">Clear_Room</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="80a8"></span>80A8</td>
+<td class="instruction">CALL <a href="9836.html">PopulatePrimaryDisplay_LayoutData</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9836.html">PopulatePrimaryDisplay_LayoutData</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="80ab"></span>80AB</td>
+<td class="instruction">CALL <a href="94A5.html">Draw_DisplayBuffer</a></td>
+<td class="comment-1" rowspan="1">Call <a href="94A5.html">Draw_DisplayBuffer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="80ae"></span>80AE</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="8003.html">8003</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#809f">Map</a></td>
+<td class="next">
+Next: <a href="80AF.html">80AF</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../dec/asm/32927.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Routine at 950C</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Routine at 950C. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Routine at 950C" />
+<meta property="og:description" content="Flunky: Routine at 950C. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/950C.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/950C.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Routine at 950C",
+"name": "Flunky: Routine at 950C",
+"description": "Flunky: Routine at 950C. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/950C.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 950C"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/950C.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="94A5.html">94A5</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#950c">Map</a></td>
+<td class="next">
+Next: <a href="9557.html">9557</a>
+</td>
+</tr>
+</table>
+<div class="description">950C: Draw Tile</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="94A5.html">Draw_DisplayBuffer</a>.
+</div>
+<div class="paragraph">
+Draws one tile on the screen. Bit 7 of the attribute is set for a tile that has to be mirrored.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">Attribute</td>
+</tr>
+<tr>
+<td class="register">B</td>
+<td class="register-desc">Graphic set</td>
+</tr>
+<tr>
+<td class="register">C</td>
+<td class="register-desc">Tile</td>
+</tr>
+<tr>
+<td class="register">IX</td>
+<td class="register-desc">Attribute buffer address of the cell</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Tile</td>
+<td class="address-2"><span id="950c"></span>950C</td>
+<td class="instruction">SET 6,A</td>
+<td class="comment-1" rowspan="2">Write the attribute to the screen, with bit 6 set to make it bright.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="950e"></span>950E</td>
+<td class="instruction">LD (IX+$00),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9511"></span>9511</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="9">Find the address of the graphic set in the table at <a href="E546.html">Table_GraphicSets</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9512"></span>9512</td>
+<td class="instruction">LD L,B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9513"></span>9513</td>
+<td class="instruction">LD H,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9514"></span>9514</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9515"></span>9515</td>
+<td class="instruction">LD DE,$E546</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9518"></span>9518</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9519"></span>9519</td>
+<td class="instruction">LD E,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="951a"></span>951A</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="951b"></span>951B</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="951c"></span>951C</td>
+<td class="instruction">LD L,C</td>
+<td class="comment-1" rowspan="6">Add eight times the tile number, to find the tile.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="951d"></span>951D</td>
+<td class="instruction">LD H,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="951e"></span>951E</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="951f"></span>951F</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9520"></span>9520</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9521"></span>9521</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9522"></span>9522</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1">Swap the addresses, so that <span class="register">DE</span> holds the address of the tile.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9523"></span>9523</td>
+<td class="instruction">PUSH IX</td>
+<td class="comment-1" rowspan="2">Copy the attribute buffer address to <span class="register">HL</span> (using the stack).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9525"></span>9525</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9526"></span>9526</td>
+<td class="instruction">LD A,H</td>
+<td class="comment-1" rowspan="4">Multiply the high byte by eight.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9527"></span>9527</td>
+<td class="instruction">ADD A,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9528"></span>9528</td>
+<td class="instruction">ADD A,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9529"></span>9529</td>
+<td class="instruction">ADD A,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="952a"></span>952A</td>
+<td class="instruction">AND %01011011</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-1, 3-4 and 6, to get the high byte of the screen buffer address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="952c"></span>952C</td>
+<td class="instruction">LD H,A</td>
+<td class="comment-1" rowspan="1">Store the result in <span class="register">H</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="952d"></span>952D</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1">Swap the addresses, so that <span class="register">DE</span> holds the screen address and <span class="register">HL</span> the tile.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="952e"></span>952E</td>
+<td class="instruction">BIT 7,(IX+$00)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="950C.html#953e">Draw_Tile_Mirrored</a> if the tile has to be mirrored.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9532"></span>9532</td>
+<td class="instruction">JP NZ,<a href="950C.html#953e">Draw_Tile_Mirrored</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9535"></span>9535</td>
+<td class="instruction">LD B,$08</td>
+<td class="comment-1" rowspan="1">There are 08 rows of pixels.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9537"></span>
+<div class="comments">
+<div class="paragraph">
+The tile can be copied as it is.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Tile_Loop</td>
+<td class="address-2"><span id="9537"></span>9537</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="2">Copy one row of pixels to the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9538"></span>9538</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9539"></span>9539</td>
+<td class="instruction">INC D</td>
+<td class="comment-1" rowspan="2">Move on to the next row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="953a"></span>953A</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="953b"></span>953B</td>
+<td class="instruction">DJNZ <a href="950C.html#9537">Draw_Tile_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the row counter by one and loop back to <a href="950C.html#9537">Draw_Tile_Loop</a> until the tile is complete.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="953d"></span>953D</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="953e"></span>
+<div class="comments">
+<div class="paragraph">
+The tile has to be mirrored, so each row of pixels is reversed.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Tile_Mirrored</td>
+<td class="address-2"><span id="953e"></span>953E</td>
+<td class="instruction">RES 7,(IX+$00)</td>
+<td class="comment-1" rowspan="1">Clear bit 7 of the attribute, so that the cell doesn't flash.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9542"></span>9542</td>
+<td class="instruction">LD B,$08</td>
+<td class="comment-1" rowspan="1">There are 08 rows of pixels.</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Tile_Mirrored_Loop</td>
+<td class="address-2"><span id="9544"></span>9544</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Stash the row counter on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9545"></span>9545</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">Fetch one row of pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9546"></span>9546</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the tile address on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9547"></span>9547</td>
+<td class="instruction">LD HL,$E562</td>
+<td class="comment-1" rowspan="5">Look up the mirrored version of the row in the table at <a href="E562.html">BitmapMirrorLookup</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="954a"></span>954A</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="954b"></span>954B</td>
+<td class="instruction">LD B,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="954d"></span>954D</td>
+<td class="instruction">ADD HL,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="954e"></span>954E</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="954f"></span>954F</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the tile address from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9550"></span>9550</td>
+<td class="instruction">LD (DE),A</td>
+<td class="comment-1" rowspan="1">Write the mirrored row to the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9551"></span>9551</td>
+<td class="instruction">INC D</td>
+<td class="comment-1" rowspan="2">Move on to the next row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9552"></span>9552</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9553"></span>9553</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the row counter from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9554"></span>9554</td>
+<td class="instruction">DJNZ <a href="950C.html#9544">Draw_Tile_Mirrored_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the row counter by one and loop back to <a href="950C.html#9544">Draw_Tile_Mirrored_Loop</a> until the tile is complete.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9556"></span>9556</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="94A5.html">94A5</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#950c">Map</a></td>
+<td class="next">
+Next: <a href="9557.html">9557</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../dec/asm/38156.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

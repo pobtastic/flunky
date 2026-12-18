@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Routine at 46765</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Routine at 46765. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Routine at 46765" />
+<meta property="og:description" content="Flunky: Routine at 46765. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/46765.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/46765.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Routine at 46765",
+"name": "Flunky: Routine at 46765",
+"description": "Flunky: Routine at 46765. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/46765.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 46765"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/46765.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="46740.html">46740</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#46765">Map</a></td>
+<td class="next">
+Next: <a href="46825.html">46825</a>
+</td>
+</tr>
+</table>
+<div class="description">46765: Drop Helicopter</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Script instruction 47: moves the helicopter straight down, with any boat that it has caught, until it lands.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Script_DropHelicopter</td>
+<td class="address-2"><span id="46765"></span>46765</td>
+<td class="instruction">BIT 4,(IX+9)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="46765.html#46811">Script_DropHelicopter_Empty</a> if the helicopter hasn't caught a boat.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46769"></span>46769</td>
+<td class="instruction">JR Z,<a href="46765.html#46811">Script_DropHelicopter_Empty</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46771"></span>
+<div class="comments">
+<div class="paragraph">
+<audio controls="" src="../../audio/helicopter.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../../audio/helicopter.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46771"></span>46771</td>
+<td class="instruction">LD A,10</td>
+<td class="comment-1" rowspan="2">Request sound 10 using <a href="55449.html">Set_PendingSound</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46773"></span>46773</td>
+<td class="instruction">CALL <a href="55449.html">Set_PendingSound</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46776"></span>46776</td>
+<td class="instruction">LD IY,(28005)</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IY</span> at the boat.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46780"></span>46780</td>
+<td class="instruction">LD A,(IX+6)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="46765.html#46795">Script_DropHelicopter_Release</a> if they are low enough to let go of the boat.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46783"></span>46783</td>
+<td class="instruction">CP 120</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46785"></span>46785</td>
+<td class="instruction">JR Z,<a href="46765.html#46795">Script_DropHelicopter_Release</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46787"></span>46787</td>
+<td class="instruction">INC (IY+4)</td>
+<td class="comment-1" rowspan="2">Move the boat down by one character.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46790"></span>46790</td>
+<td class="instruction">INC (IY+6)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46793"></span>46793</td>
+<td class="instruction">JR <a href="46765.html#46816">Move_HelicopterDown</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="46765.html#46816">Move_HelicopterDown</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46795"></span>
+<div class="comments">
+<div class="paragraph">
+The boat has nearly reached the floor, so let go of it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Script_DropHelicopter_Release</td>
+<td class="address-2"><span id="46795"></span>46795</td>
+<td class="instruction">LD (IX+9),2</td>
+<td class="comment-1" rowspan="1">Show that the helicopter is switched on and ready to take off.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46799"></span>46799</td>
+<td class="instruction">INC (IY+4)</td>
+<td class="comment-1" rowspan="2">Move the boat down by one character, onto the floor.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46802"></span>46802</td>
+<td class="instruction">INC (IY+6)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46805"></span>46805</td>
+<td class="instruction">LD HL,46429</td>
+<td class="comment-1" rowspan="2">Switch to the script at <a href="46327.html#46429">46429</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46808"></span>46808</td>
+<td class="instruction">JP <a href="40142.html#40144">ScriptInstruction</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46811"></span>
+<div class="comments">
+<div class="paragraph">
+There is no boat to lower.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Script_DropHelicopter_Empty</td>
+<td class="address-2"><span id="46811"></span>46811</td>
+<td class="instruction">CALL <a href="46943.html">Test_HelicopterOnGround</a></td>
+<td class="comment-1" rowspan="2">Jump to <a href="46825.html">Land_Helicopter</a> if <a href="46943.html">Test_HelicopterOnGround</a> finds that it is on the ground.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46814"></span>46814</td>
+<td class="instruction">JR Z,<a href="46825.html">Land_Helicopter</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46816"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routines at <a href="46715.html">Script_FlyHelicopterDownRight</a> and <a href="46740.html">Script_FlyHelicopterDownLeft</a>.
+</div>
+<div class="paragraph">
+The helicopter comes down whether or not it has a boat.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_HelicopterDown</td>
+<td class="address-2"><span id="46816"></span>46816</td>
+<td class="instruction">INC (IX+4)</td>
+<td class="comment-1" rowspan="2">Move the helicopter down by one character.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46819"></span>46819</td>
+<td class="instruction">INC (IX+6)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="46822"></span>46822</td>
+<td class="instruction">JP <a href="40142.html">AdvanceScriptInstruction</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="40142.html">AdvanceScriptInstruction</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="46740.html">46740</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#46765">Map</a></td>
+<td class="next">
+Next: <a href="46825.html">46825</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../../asm/B6AD.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

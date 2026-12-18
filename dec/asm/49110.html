@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Data at 49110</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Data at 49110. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Data at 49110" />
+<meta property="og:description" content="Flunky: Data at 49110. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/49110.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/49110.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Data at 49110",
+"name": "Flunky: Data at 49110",
+"description": "Flunky: Data at 49110. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/49110.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at 49110"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/49110.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="48677.html">48677</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#49110">Map</a></td>
+<td class="next">
+Next: <a href="49175.html">49175</a>
+</td>
+</tr>
+</table>
+<div class="description">49110: Room Data: Level 3</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Five bytes for each room, copied to <a href="28063.html">TempStore_RoomDimension_Depth</a> by <a href="37780.html">Get_CurrentRoom</a>: the number of depth levels, then the left, right, top and bottom edges of the room in character cells. Each picture is drawn by the game's own routines: <a href="35234.html">SetUp_Level</a>, <a href="37780.html">Get_CurrentRoom</a>, <a href="37834.html">SetUp_RoomDisplay</a>, <a href="37748.html">Clear_Room</a>, <a href="38966.html">PopulatePrimaryDisplay_LayoutData</a> and <a href="38053.html">Draw_DisplayBuffer</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49110"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="level-3-room-00" src="../../images/scr/level-3-room-00.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">RoomData_Level3</td>
+<td class="address-1"><span id="49110"></span>49110</td>
+<td class="instruction">DEFB 1,0,31,0,23</td>
+<td class="comment-1" rowspan="1">Room 0 (the open book).</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49115"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="level-3-room-01" src="../../images/scr/level-3-room-01.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49115"></span>49115</td>
+<td class="instruction">DEFB 4,1,28,8,23</td>
+<td class="comment-1" rowspan="1">Room 1.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49120"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="level-3-room-02" src="../../images/scr/level-3-room-02.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49120"></span>49120</td>
+<td class="instruction">DEFB 4,6,31,8,23</td>
+<td class="comment-1" rowspan="1">Room 2.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49125"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="level-3-room-03" src="../../images/scr/level-3-room-03.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49125"></span>49125</td>
+<td class="instruction">DEFB 4,4,31,6,21</td>
+<td class="comment-1" rowspan="1">Room 3.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49130"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="level-3-room-04" src="../../images/scr/level-3-room-04.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49130"></span>49130</td>
+<td class="instruction">DEFB 4,4,31,4,19</td>
+<td class="comment-1" rowspan="1">Room 4.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49135"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="level-3-room-05" src="../../images/scr/level-3-room-05.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49135"></span>49135</td>
+<td class="instruction">DEFB 4,0,17,1,16</td>
+<td class="comment-1" rowspan="1">Room 5.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49140"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="level-3-room-06" src="../../images/scr/level-3-room-06.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49140"></span>49140</td>
+<td class="instruction">DEFB 4,14,31,1,16</td>
+<td class="comment-1" rowspan="1">Room 6.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49145"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="level-3-room-07" src="../../images/scr/level-3-room-07.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49145"></span>49145</td>
+<td class="instruction">DEFB 4,0,27,4,19</td>
+<td class="comment-1" rowspan="1">Room 7.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49150"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="level-3-room-08" src="../../images/scr/level-3-room-08.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49150"></span>49150</td>
+<td class="instruction">DEFB 4,1,28,6,21</td>
+<td class="comment-1" rowspan="1">Room 8.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49155"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="level-3-room-09" src="../../images/scr/level-3-room-09.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49155"></span>49155</td>
+<td class="instruction">DEFB 4,7,27,8,23</td>
+<td class="comment-1" rowspan="1">Room 9.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49160"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="level-3-room-10" src="../../images/scr/level-3-room-10.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49160"></span>49160</td>
+<td class="instruction">DEFB 6,7,28,6,19</td>
+<td class="comment-1" rowspan="1">Room 10.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49165"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="level-3-room-11" src="../../images/scr/level-3-room-11.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49165"></span>49165</td>
+<td class="instruction">DEFB 6,0,31,0,21</td>
+<td class="comment-1" rowspan="1">Room 11.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49170"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="level-3-room-12" src="../../images/scr/level-3-room-12.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49170"></span>49170</td>
+<td class="instruction">DEFB 3,7,31,4,21</td>
+<td class="comment-1" rowspan="1">Room 12.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="48677.html">48677</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#49110">Map</a></td>
+<td class="next">
+Next: <a href="49175.html">49175</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../../asm/BFD6.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

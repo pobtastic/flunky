@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Routine at BAB3</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Routine at BAB3. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Routine at BAB3" />
+<meta property="og:description" content="Flunky: Routine at BAB3. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/BAB3.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/BAB3.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Routine at BAB3",
+"name": "Flunky: Routine at BAB3",
+"description": "Flunky: Routine at BAB3. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/BAB3.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at BAB3"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/BAB3.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="BA7D.html">BA7D</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#bab3">Map</a></td>
+<td class="next">
+Next: <a href="BADD.html">BADD</a>
+</td>
+</tr>
+</table>
+<div class="description">BAB3: Burn Fuse</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="BA7D.html">Update_Bomb</a>.
+</div>
+<div class="paragraph">
+Counts down the fuse once the bomb has been lit. It kills Flunky if he is still holding it.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">Flags for the bomb</td>
+</tr>
+<tr>
+<td class="register">IX</td>
+<td class="register-desc">Address of the state data for the bomb</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Burn_Fuse</td>
+<td class="address-2"><span id="bab3"></span>BAB3</td>
+<td class="instruction">BIT 2,A</td>
+<td class="comment-1" rowspan="2">Return if the bomb hasn't been lit.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bab5"></span>BAB5</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bab6"></span>BAB6</td>
+<td class="instruction">LD HL,$6D9D</td>
+<td class="comment-1" rowspan="2">Decrease the timer at *<a href="6D9D.html">BombTimer</a> by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bab9"></span>BAB9</td>
+<td class="instruction">DEC (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="baba"></span>BABA</td>
+<td class="instruction">RET NZ</td>
+<td class="comment-1" rowspan="1">Return if the fuse is still burning.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="babb"></span>BABB</td>
+<td class="instruction">BIT 1,A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="BADD.html">Explode_Paint</a> if the bomb is in the tin of paint.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="babd"></span>BABD</td>
+<td class="instruction">JR NZ,<a href="BADD.html">Explode_Paint</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="babf"></span>BABF</td>
+<td class="instruction">BIT 4,(IX+$0A)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="BAB3.html#bace">Burn_Fuse_Explode</a> if Flunky isn't holding it.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bac3"></span>BAC3</td>
+<td class="instruction">JR Z,<a href="BAB3.html#bace">Burn_Fuse_Explode</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bac5"></span>BAC5</td>
+<td class="instruction">CALL <a href="BAEF.html#baf2">Replace_Bomb_Quietly</a></td>
+<td class="comment-1" rowspan="1">Call <a href="BAEF.html#baf2">Replace_Bomb_Quietly</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bac8"></span>BAC8</td>
+<td class="instruction">CALL <a href="9338.html">Flash_RoomWhite</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9338.html">Flash_RoomWhite</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bacb"></span>BACB</td>
+<td class="instruction">JP <a href="9328.html">StartRoom_Again</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="9328.html">StartRoom_Again</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="bace"></span>
+<div class="comments">
+<div class="paragraph">
+The bomb has gone off, but it wasn't in the paint or in Flunky's hands.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Burn_Fuse_Explode</td>
+<td class="address-2"><span id="bace"></span>BACE</td>
+<td class="instruction">SET 4,(IX+$09)</td>
+<td class="comment-1" rowspan="1">Show that the bomb has exploded.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="bad2"></span>
+<div class="comments">
+<div class="paragraph">
+<audio controls="" src="../audio/explosion.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/explosion.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bad2"></span>BAD2</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="2">Request sound 01 using <a href="D899.html">Set_PendingSound</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bad4"></span>BAD4</td>
+<td class="instruction">CALL <a href="D899.html">Set_PendingSound</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bad7"></span>BAD7</td>
+<td class="instruction">LD BC,$B345</td>
+<td class="comment-1" rowspan="1">Use the layout for the explosion, at <a href="B1D6.html#b345">B345</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bada"></span>BADA</td>
+<td class="instruction">JP <a href="BB43.html">Set_Layout</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="BB43.html">Set_Layout</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="BA7D.html">BA7D</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#bab3">Map</a></td>
+<td class="next">
+Next: <a href="BADD.html">BADD</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../dec/asm/47795.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

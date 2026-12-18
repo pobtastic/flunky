@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Routine at 97F0</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Routine at 97F0. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Routine at 97F0" />
+<meta property="og:description" content="Flunky: Routine at 97F0. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/97F0.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/97F0.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Routine at 97F0",
+"name": "Flunky: Routine at 97F0",
+"description": "Flunky: Routine at 97F0. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/97F0.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 97F0"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/97F0.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="97DD.html">97DD</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#97f0">Map</a></td>
+<td class="next">
+Next: <a href="9812.html">9812</a>
+</td>
+</tr>
+</table>
+<div class="description">97F0: Find Room On Right</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="A221.html">Find_RouteToRoom</a>.
+</div>
+<div class="paragraph">
+Looks for the room that is to the right of another. <a href="97F0.html">Find_RoomOnRight</a> uses the list at *<a href="6D73.html#6d7d">6D7D</a>, and <a href="97F0.html#97f6">Find_RoomOnRight_OfEntity</a> uses the one at *<a href="6D73.html#6d7b">ConnectedRooms</a>.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">D</td>
+<td class="register-desc">Room to start from (only for <a href="97F0.html">Find_RoomOnRight</a>)</td>
+</tr>
+<tr>
+<td class="register">IX</td>
+<td class="register-desc">Address of the state data for the entity (only for <a href="97F0.html#97f6">Find_RoomOnRight_OfEntity</a>)</td>
+</tr>
+</table>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">B</td>
+<td class="register-desc">Room on the right</td>
+</tr>
+<tr>
+<td class="register">F</td>
+<td class="register-desc">Zero flag set if there isn't one</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Find_RoomOnRight</td>
+<td class="address-2"><span id="97f0"></span>97F0</td>
+<td class="instruction">LD IY,($6D7D)</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IY</span> at the list of connected rooms.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="97f4"></span>97F4</td>
+<td class="instruction">JR <a href="97F0.html#97fd">Find_RoomOnRight_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="97F0.html#97fd">Find_RoomOnRight_Loop</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="97f6"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routines at <a href="901D.html">Bring_FlunkyIntoRoom</a>, <a href="9075.html">Walk_Right</a>, <a href="A843.html">Walk_GuardRight</a>, <a href="B821.html">Float_Boat</a>, <a href="CB28.html">Walk_CorgiRight</a> and <a href="D766.html">Script_MoveWigRight</a>.
+</div>
+<div class="paragraph">
+This entry point looks for the room that joins the side of this one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Find_RoomOnRight_OfEntity</td>
+<td class="address-2"><span id="97f6"></span>97F6</td>
+<td class="instruction">LD D,(IX+$00)</td>
+<td class="comment-1" rowspan="1">Start from the room that the entity is in.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="97f9"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="A221.html">Find_RouteToRoom</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Find_RoomOnRight_0</td>
+<td class="address-2"><span id="97f9"></span>97F9</td>
+<td class="instruction">LD IY,($6D7B)</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IY</span> at the list of connected rooms.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="97fd"></span>
+<div class="comments">
+<div class="paragraph">
+Each pair holds a left-hand room and then a right-hand room.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Find_RoomOnRight_Loop</td>
+<td class="address-2"><span id="97fd"></span>97FD</td>
+<td class="instruction">LD A,(IY+$00)</td>
+<td class="comment-1" rowspan="3">Return if this is the end of the list.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9800"></span>9800</td>
+<td class="instruction">CP $FF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9802"></span>9802</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9803"></span>9803</td>
+<td class="instruction">CP D</td>
+<td class="comment-1" rowspan="2">Jump to <a href="97F0.html#980c">Find_RoomOnRight_Next</a> if the left-hand room of this pair isn't the one to start from.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9804"></span>9804</td>
+<td class="instruction">JR NZ,<a href="97F0.html#980c">Find_RoomOnRight_Next</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9806"></span>9806</td>
+<td class="instruction">LD B,(IY+$01)</td>
+<td class="comment-1" rowspan="1">Return with the right-hand room of the pair in <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9809"></span>9809</td>
+<td class="instruction">CP $FF</td>
+<td class="comment-1" rowspan="1">Reset the zero flag to show that there is a room.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="980b"></span>980B</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="asm-label">Find_RoomOnRight_Next</td>
+<td class="address-2"><span id="980c"></span>980C</td>
+<td class="instruction">INC IY</td>
+<td class="comment-1" rowspan="2">Move on to the next pair of rooms.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="980e"></span>980E</td>
+<td class="instruction">INC IY</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9810"></span>9810</td>
+<td class="instruction">JR <a href="97F0.html#97fd">Find_RoomOnRight_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="97F0.html#97fd">Find_RoomOnRight_Loop</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="97DD.html">97DD</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#97f0">Map</a></td>
+<td class="next">
+Next: <a href="9812.html">9812</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../dec/asm/38896.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

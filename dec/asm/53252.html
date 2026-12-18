@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Routine at 53252</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Routine at 53252. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Routine at 53252" />
+<meta property="og:description" content="Flunky: Routine at 53252. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/53252.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/53252.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Routine at 53252",
+"name": "Flunky: Routine at 53252",
+"description": "Flunky: Routine at 53252. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/53252.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 53252"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/53252.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="53120.html">53120</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#53252">Map</a></td>
+<td class="next">
+Next: <a href="53292.html">53292</a>
+</td>
+</tr>
+</table>
+<div class="description">53252: Hit Polo Ball</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Script instruction 72: gives Charles an even chance of hitting a polo ball that is in front of him. Otherwise he swings again.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Script_HitPoloBall</td>
+<td class="address-2"><span id="53252"></span>53252</td>
+<td class="instruction">CALL <a href="53292.html">Find_PlacedBall</a></td>
+<td class="comment-1" rowspan="1">Call <a href="53292.html">Find_PlacedBall</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53255"></span>53255</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="40142.html">AdvanceScriptInstruction</a> if the ball has gone.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53256"></span>53256</td>
+<td class="instruction">JP Z,<a href="40142.html">AdvanceScriptInstruction</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53259"></span>53259</td>
+<td class="instruction">LD A,2</td>
+<td class="comment-1" rowspan="2">Pick a random number from 0 to 1 using <a href="38234.html">Get_RandomNumber</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53261"></span>53261</td>
+<td class="instruction">CALL <a href="38234.html">Get_RandomNumber</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53264"></span>53264</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="53252.html#53273">Script_HitPoloBall_Hit</a> if it is 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53265"></span>53265</td>
+<td class="instruction">JR Z,<a href="53252.html#53273">Script_HitPoloBall_Hit</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53267"></span>53267</td>
+<td class="instruction">LD HL,53075</td>
+<td class="comment-1" rowspan="2">Switch to the script at <a href="53055.html#53075">53075</a> to swing again.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53270"></span>53270</td>
+<td class="instruction">JP <a href="40142.html#40144">ScriptInstruction</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53273"></span>
+<div class="comments">
+<div class="paragraph">
+Charles has hit the ball.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Script_HitPoloBall_Hit</td>
+<td class="address-2"><span id="53273"></span>53273</td>
+<td class="instruction">SET 5,(IY+9)</td>
+<td class="comment-1" rowspan="1">Send the ball flying to the left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53277"></span>53277</td>
+<td class="instruction">LD A,(28082)</td>
+<td class="comment-1" rowspan="3">Add one to the number of balls hit at *<a href="28080.html#28082">PoloBallsHit</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53280"></span>53280</td>
+<td class="instruction">INC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53281"></span>53281</td>
+<td class="instruction">LD (28082),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53284"></span>
+<div class="comments">
+<div class="paragraph">
+<audio controls="" src="../../audio/polo-ball-hit.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../../audio/polo-ball-hit.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53284"></span>53284</td>
+<td class="instruction">LD A,7</td>
+<td class="comment-1" rowspan="2">Request sound 7 using <a href="55449.html">Set_PendingSound</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53286"></span>53286</td>
+<td class="instruction">CALL <a href="55449.html">Set_PendingSound</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53289"></span>53289</td>
+<td class="instruction">JP <a href="40142.html">AdvanceScriptInstruction</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="40142.html">AdvanceScriptInstruction</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="53120.html">53120</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#53252">Map</a></td>
+<td class="next">
+Next: <a href="53292.html">53292</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../../asm/D004.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

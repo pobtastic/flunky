@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Data at EA9D</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Data at EA9D. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Data at EA9D" />
+<meta property="og:description" content="Flunky: Data at EA9D. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/EA9D.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/EA9D.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Data at EA9D",
+"name": "Flunky: Data at EA9D",
+"description": "Flunky: Data at EA9D. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/EA9D.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at EA9D"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/EA9D.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="E855.html">E855</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#ea9d">Map</a></td>
+<td class="next">
+Next: <a href="EE4D.html">EE4D</a>
+</td>
+</tr>
+</table>
+<div class="description">EA9D: Graphics: Set 04</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Selected by graphic set index 04. Its base address is at <a href="E546.html#e54e">E54E</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Graphics_Set04</td>
+<td class="address-1"><span id="ea9d"></span>EA9D</td>
+<td class="instruction">DEFB $00,$00,$FF,$FF,$FF,$AA,$55,$00</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">00</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60061_56x4" src="../images/udgs/udg60061_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eaa5"></span>EAA5</td>
+<td class="instruction">DEFB $00,$77,$9E,$A1,$DC,$FD,$CB,$7F</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">01</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60069_56x4" src="../images/udgs/udg60069_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eaad"></span>EAAD</td>
+<td class="instruction">DEFB $00,$7F,$C6,$88,$C9,$D6,$FE,$6F</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">02</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60077_56x4" src="../images/udgs/udg60077_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eab5"></span>EAB5</td>
+<td class="instruction">DEFB $00,$7F,$C9,$A3,$B6,$85,$A3,$B5</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">03</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60085_56x4" src="../images/udgs/udg60085_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eabd"></span>EABD</td>
+<td class="instruction">DEFB $00,$7F,$C6,$88,$C9,$D6,$B6,$84</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">04</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60093_56x4" src="../images/udgs/udg60093_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eac5"></span>EAC5</td>
+<td class="instruction">DEFB $EA,$C2,$96,$80,$FB,$FE,$DF,$7F</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">05</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60101_56x4" src="../images/udgs/udg60101_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eacd"></span>EACD</td>
+<td class="instruction">DEFB $81,$EE,$C9,$A3,$B6,$8D,$A3,$7F</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">06</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60109_56x4" src="../images/udgs/udg60109_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ead5"></span>EAD5</td>
+<td class="instruction">DEFB $00,$FC,$0A,$5E,$76,$22,$7E,$1A</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">07</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60117_56x4" src="../images/udgs/udg60117_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eadd"></span>EADD</td>
+<td class="instruction">DEFB $00,$FC,$1A,$7E,$36,$CA,$7A,$FE</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">08</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60125_56x4" src="../images/udgs/udg60125_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eae5"></span>EAE5</td>
+<td class="instruction">DEFB $12,$AA,$56,$B2,$0A,$5E,$FE,$9C</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">09</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60133_56x4" src="../images/udgs/udg60133_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eaed"></span>EAED</td>
+<td class="instruction">DEFB $C2,$B6,$6A,$5E,$F6,$EA,$7E,$FC</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">0A</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60141_56x4" src="../images/udgs/udg60141_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eaf5"></span>EAF5</td>
+<td class="instruction">DEFB $00,$EC,$7E,$0A,$E6,$4E,$76,$DC</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">0B</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60149_56x4" src="../images/udgs/udg60149_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eafd"></span>EAFD</td>
+<td class="instruction">DEFB $00,$EC,$3A,$7E,$36,$CA,$7A,$EC</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">0C</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60157_56x4" src="../images/udgs/udg60157_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb05"></span>EB05</td>
+<td class="instruction">DEFB $00,$F9,$6F,$37,$C9,$7B,$EE,$3A</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">0D</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60165_56x4" src="../images/udgs/udg60165_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb0d"></span>EB0D</td>
+<td class="instruction">DEFB $00,$FF,$CD,$1E,$23,$D0,$25,$90</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">0E</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60173_56x4" src="../images/udgs/udg60173_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb15"></span>EB15</td>
+<td class="instruction">DEFB $03,$D6,$4F,$C9,$21,$EB,$5F,$FC</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">0F</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60181_56x4" src="../images/udgs/udg60181_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb1d"></span>EB1D</td>
+<td class="instruction">DEFB $4E,$07,$FD,$56,$01,$E5,$7F,$E7</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">10</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60189_56x4" src="../images/udgs/udg60189_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb25"></span>EB25</td>
+<td class="instruction">DEFB $EB,$CB,$FE,$48,$5F,$F7,$A3,$B6</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">11</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60197_56x4" src="../images/udgs/udg60197_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb2d"></span>EB2D</td>
+<td class="instruction">DEFB $FE,$98,$A4,$93,$CB,$F8,$C2,$A9</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">12</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60205_56x4" src="../images/udgs/udg60205_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb35"></span>EB35</td>
+<td class="instruction">DEFB $00,$FF,$5C,$77,$23,$5A,$B8,$EF</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">13</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60213_56x4" src="../images/udgs/udg60213_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb3d"></span>EB3D</td>
+<td class="instruction">DEFB $00,$FF,$C9,$23,$B6,$45,$BB,$EF</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">14</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60221_56x4" src="../images/udgs/udg60221_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb45"></span>EB45</td>
+<td class="instruction">DEFB $86,$D2,$9A,$DE,$F6,$4A,$D6,$B6</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">15</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60229_56x4" src="../images/udgs/udg60229_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb4d"></span>EB4D</td>
+<td class="instruction">DEFB $EA,$CA,$BE,$CA,$5E,$F2,$A6,$B6</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">16</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60237_56x4" src="../images/udgs/udg60237_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb55"></span>EB55</td>
+<td class="instruction">DEFB $AA,$00,$00,$FF,$FF,$FF,$FF,$FF</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">17</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60245_56x4" src="../images/udgs/udg60245_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb5d"></span>EB5D</td>
+<td class="instruction">DEFB $07,$0F,$3F,$7C,$68,$48,$38,$07</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">18</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60253_56x4" src="../images/udgs/udg60253_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb65"></span>EB65</td>
+<td class="instruction">DEFB $00,$00,$1C,$0F,$07,$33,$5F,$0F</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">19</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60261_56x4" src="../images/udgs/udg60261_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb6d"></span>EB6D</td>
+<td class="instruction">DEFB $00,$1C,$CC,$7E,$BE,$FF,$FF,$FF</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">1A</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60269_56x4" src="../images/udgs/udg60269_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb75"></span>EB75</td>
+<td class="instruction">DEFB $07,$1F,$3F,$77,$07,$1F,$3F,$FF</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">1B</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60277_56x4" src="../images/udgs/udg60277_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb7d"></span>EB7D</td>
+<td class="instruction">DEFB $0F,$1F,$07,$3F,$7F,$FE,$9E,$24</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">1C</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60285_56x4" src="../images/udgs/udg60285_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb85"></span>EB85</td>
+<td class="instruction">DEFB $FF,$FF,$FF,$FE,$6C,$68,$40,$40</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">1D</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60293_56x4" src="../images/udgs/udg60293_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb8d"></span>EB8D</td>
+<td class="instruction">DEFB $FF,$7E,$EE,$8C,$88,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">1E</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60301_56x4" src="../images/udgs/udg60301_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb95"></span>EB95</td>
+<td class="instruction">DEFB $01,$02,$26,$6C,$5D,$7E,$7E,$7C</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">1F</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60309_56x4" src="../images/udgs/udg60309_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eb9d"></span>EB9D</td>
+<td class="instruction">DEFB $79,$7A,$7E,$3E,$BE,$FE,$7E,$7E</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">20</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60317_56x4" src="../images/udgs/udg60317_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eba5"></span>EBA5</td>
+<td class="instruction">DEFB $3F,$1F,$4F,$27,$3F,$1F,$07,$01</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">21</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60325_56x4" src="../images/udgs/udg60325_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ebad"></span>EBAD</td>
+<td class="instruction">DEFB $0F,$9F,$FF,$FF,$FF,$FF,$FF,$FF</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">22</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60333_56x4" src="../images/udgs/udg60333_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ebb5"></span>EBB5</td>
+<td class="instruction">DEFB $FF,$3E,$39,$13,$20,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">23</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60341_56x4" src="../images/udgs/udg60341_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ebbd"></span>EBBD</td>
+<td class="instruction">DEFB $07,$1F,$3F,$77,$07,$1F,$1F,$3F</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">24</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60349_56x4" src="../images/udgs/udg60349_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ebc5"></span>EBC5</td>
+<td class="instruction">DEFB $3F,$7F,$7F,$FE,$FE,$FA,$FB,$F9</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">25</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60357_56x4" src="../images/udgs/udg60357_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ebcd"></span>EBCD</td>
+<td class="instruction">DEFB $7C,$7E,$7A,$3A,$38,$1C,$0C,$06</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">26</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60365_56x4" src="../images/udgs/udg60365_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ebd5"></span>EBD5</td>
+<td class="instruction">DEFB $3C,$66,$C3,$F1,$F9,$FB,$7E,$3C</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">27</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60373_56x4" src="../images/udgs/udg60373_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ebdd"></span>EBDD</td>
+<td class="instruction">DEFB $3C,$66,$C3,$99,$BD,$FF,$7E,$3C</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">28</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60381_56x4" src="../images/udgs/udg60381_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ebe5"></span>EBE5</td>
+<td class="instruction">DEFB $00,$2F,$7F,$7F,$7A,$FA,$F0,$F0</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">29</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60389_56x4" src="../images/udgs/udg60389_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ebed"></span>EBED</td>
+<td class="instruction">DEFB $03,$FF,$FF,$C0,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">2A</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60397_56x4" src="../images/udgs/udg60397_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ebf5"></span>EBF5</td>
+<td class="instruction">DEFB $02,$07,$0E,$1C,$38,$70,$F0,$E0</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">2B</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60405_56x4" src="../images/udgs/udg60405_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ebfd"></span>EBFD</td>
+<td class="instruction">DEFB $01,$02,$04,$08,$10,$20,$40,$80</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">2C</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60413_56x4" src="../images/udgs/udg60413_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ec05"></span>EC05</td>
+<td class="instruction">DEFB $18,$0C,$E6,$FF,$E6,$0C,$18,$00</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">2D</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60421_56x4" src="../images/udgs/udg60421_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ec0d"></span>EC0D</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">2E</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60429_56x4" src="../images/udgs/udg60429_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ec15"></span>EC15</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">2F</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60437_56x4" src="../images/udgs/udg60437_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ec1d"></span>EC1D</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">30</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60445_56x4" src="../images/udgs/udg60445_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ec25"></span>EC25</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">31</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60453_56x4" src="../images/udgs/udg60453_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ec2d"></span>EC2D</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">32</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60461_56x4" src="../images/udgs/udg60461_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ec35"></span>EC35</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">33</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60469_56x4" src="../images/udgs/udg60469_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ec3d"></span>EC3D</td>
+<td class="instruction">DEFB $3C,$42,$81,$83,$81,$83,$81,$83</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">34</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60477_56x4" src="../images/udgs/udg60477_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ec45"></span>EC45</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$00,$80,$40,$3F</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">35</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60485_56x4" src="../images/udgs/udg60485_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ec4d"></span>EC4D</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$FF</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">36</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60493_56x4" src="../images/udgs/udg60493_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ec55"></span>EC55</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$00,$01,$02,$FC</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">37</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60501_56x4" src="../images/udgs/udg60501_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ec5d"></span>EC5D</td>
+<td class="instruction">DEFB $00,$7C,$EE,$B2,$DA,$8E,$FA,$9E</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">38</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60509_56x4" src="../images/udgs/udg60509_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ec65"></span>EC65</td>
+<td class="instruction">DEFB $00,$7C,$CA,$A2,$B6,$86,$A2,$B6</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">39</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60517_56x4" src="../images/udgs/udg60517_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ec6d"></span>EC6D</td>
+<td class="instruction">DEFB $8A,$D6,$AC,$B6,$F2,$8E,$D6,$7C</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">3A</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60525_56x4" src="../images/udgs/udg60525_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ec75"></span>EC75</td>
+<td class="instruction">DEFB $A2,$96,$FC,$D6,$82,$D6,$CA,$7C</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">3B</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60533_56x4" src="../images/udgs/udg60533_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ec7d"></span>EC7D</td>
+<td class="instruction">DEFB $12,$E2,$76,$32,$0E,$5C,$F6,$CA</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">3C</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60541_56x4" src="../images/udgs/udg60541_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ec85"></span>EC85</td>
+<td class="instruction">DEFB $06,$DA,$C6,$0A,$CA,$D6,$34,$84</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">3D</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60549_56x4" src="../images/udgs/udg60549_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ec8d"></span>EC8D</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">3E</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60557_56x4" src="../images/udgs/udg60557_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ec95"></span>EC95</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">3F</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60565_56x4" src="../images/udgs/udg60565_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ec9d"></span>EC9D</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">40</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60573_56x4" src="../images/udgs/udg60573_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eca5"></span>ECA5</td>
+<td class="instruction">DEFB $3C,$FF,$F3,$FD,$FD,$73,$7D,$1C</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">41</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60581_56x4" src="../images/udgs/udg60581_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ecad"></span>ECAD</td>
+<td class="instruction">DEFB $3F,$1F,$1F,$1F,$1F,$5F,$5F,$0F</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">42</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60589_56x4" src="../images/udgs/udg60589_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ecb5"></span>ECB5</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$00,$06,$1F,$7F</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">43</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60597_56x4" src="../images/udgs/udg60597_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ecbd"></span>ECBD</td>
+<td class="instruction">DEFB $00,$01,$01,$01,$03,$03,$03,$03</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">44</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60605_56x4" src="../images/udgs/udg60605_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ecc5"></span>ECC5</td>
+<td class="instruction">DEFB $FF,$FE,$F0,$EE,$F0,$CE,$F8,$E0</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">45</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60613_56x4" src="../images/udgs/udg60613_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eccd"></span>ECCD</td>
+<td class="instruction">DEFB $03,$03,$03,$03,$03,$03,$03,$03</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">46</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60621_56x4" src="../images/udgs/udg60621_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ecd5"></span>ECD5</td>
+<td class="instruction">DEFB $1C,$22,$00,$00,$22,$1C,$00,$02</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">47</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60629_56x4" src="../images/udgs/udg60629_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ecdd"></span>ECDD</td>
+<td class="instruction">DEFB $3C,$42,$18,$24,$24,$3C,$3C,$18</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">48</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60637_56x4" src="../images/udgs/udg60637_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ece5"></span>ECE5</td>
+<td class="instruction">DEFB $02,$02,$02,$02,$02,$06,$0A,$0A</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">49</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60645_56x4" src="../images/udgs/udg60645_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eced"></span>ECED</td>
+<td class="instruction">DEFB $0A,$06,$01,$00,$00,$03,$00,$00</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">4A</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60653_56x4" src="../images/udgs/udg60653_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ecf5"></span>ECF5</td>
+<td class="instruction">DEFB $0A,$06,$01,$00,$00,$03,$04,$00</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">4B</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60661_56x4" src="../images/udgs/udg60661_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ecfd"></span>ECFD</td>
+<td class="instruction">DEFB $0A,$06,$01,$00,$03,$03,$00,$00</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">4C</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60669_56x4" src="../images/udgs/udg60669_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ed05"></span>ED05</td>
+<td class="instruction">DEFB $FF,$FF,$FF,$FF,$FF,$FF,$F1,$01</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">4D</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60677_56x4" src="../images/udgs/udg60677_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ed0d"></span>ED0D</td>
+<td class="instruction">DEFB $01,$07,$0F,$1F,$3F,$7F,$7F,$FF</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">4E</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60685_56x4" src="../images/udgs/udg60685_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ed15"></span>ED15</td>
+<td class="instruction">DEFB $4F,$4F,$7F,$7F,$4F,$4F,$7F,$7F</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">4F</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60693_56x4" src="../images/udgs/udg60693_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ed1d"></span>ED1D</td>
+<td class="instruction">DEFB $FF,$FE,$FC,$F8,$E0,$C0,$80,$80</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">50</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60701_56x4" src="../images/udgs/udg60701_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ed25"></span>ED25</td>
+<td class="instruction">DEFB $7F,$7F,$7F,$7F,$7F,$7F,$7F,$7F</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">51</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60709_56x4" src="../images/udgs/udg60709_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ed2d"></span>ED2D</td>
+<td class="instruction">DEFB $3C,$7E,$FF,$F3,$E1,$E0,$70,$30</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">52</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60717_56x4" src="../images/udgs/udg60717_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ed35"></span>ED35</td>
+<td class="instruction">DEFB $7A,$3C,$62,$3C,$62,$3C,$62,$3C</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">53</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60725_56x4" src="../images/udgs/udg60725_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ed3d"></span>ED3D</td>
+<td class="instruction">DEFB $2C,$2C,$2C,$2C,$2C,$2C,$2C,$2C</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">54</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60733_56x4" src="../images/udgs/udg60733_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ed45"></span>ED45</td>
+<td class="instruction">DEFB $80,$80,$C0,$E0,$E0,$F0,$F8,$FC</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">55</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60741_56x4" src="../images/udgs/udg60741_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ed4d"></span>ED4D</td>
+<td class="instruction">DEFB $00,$07,$0F,$1F,$3F,$7F,$07,$01</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">56</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60749_56x4" src="../images/udgs/udg60749_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ed55"></span>ED55</td>
+<td class="instruction">DEFB $1F,$7E,$FF,$FE,$FC,$FE,$FC,$00</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">57</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60757_56x4" src="../images/udgs/udg60757_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ed5d"></span>ED5D</td>
+<td class="instruction">DEFB $F8,$FC,$F8,$00,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">58</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60765_56x4" src="../images/udgs/udg60765_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ed65"></span>ED65</td>
+<td class="instruction">DEFB $00,$00,$00,$70,$7C,$3C,$3E,$7F</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">59</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60773_56x4" src="../images/udgs/udg60773_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ed6d"></span>ED6D</td>
+<td class="instruction">DEFB $03,$07,$07,$07,$0F,$3F,$3F,$1F</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">5A</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60781_56x4" src="../images/udgs/udg60781_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ed75"></span>ED75</td>
+<td class="instruction">DEFB $FF,$FF,$3F,$3F,$FF,$FF,$FF,$FF</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">5B</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60789_56x4" src="../images/udgs/udg60789_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ed7d"></span>ED7D</td>
+<td class="instruction">DEFB $80,$C0,$F0,$FF,$FF,$FF,$FF,$FF</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">5C</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60797_56x4" src="../images/udgs/udg60797_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ed85"></span>ED85</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$FF,$FF,$FF,$FF</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">5D</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60805_56x4" src="../images/udgs/udg60805_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ed8d"></span>ED8D</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$00,$E0,$F0,$F0</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">5E</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60813_56x4" src="../images/udgs/udg60813_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ed95"></span>ED95</td>
+<td class="instruction">DEFB $7F,$3F,$1F,$0D,$0D,$0C,$18,$18</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">5F</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60821_56x4" src="../images/udgs/udg60821_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ed9d"></span>ED9D</td>
+<td class="instruction">DEFB $FF,$FF,$FF,$FF,$FF,$FF,$00,$00</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">60</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60829_56x4" src="../images/udgs/udg60829_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eda5"></span>EDA5</td>
+<td class="instruction">DEFB $FF,$FF,$DF,$DF,$EF,$F3,$C0,$00</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">61</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60837_56x4" src="../images/udgs/udg60837_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="edad"></span>EDAD</td>
+<td class="instruction">DEFB $E0,$E0,$E0,$C0,$C0,$C0,$E0,$60</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">62</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60845_56x4" src="../images/udgs/udg60845_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="edb5"></span>EDB5</td>
+<td class="instruction">DEFB $3C,$7E,$66,$66,$7E,$3C,$00,$00</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">63</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60853_56x4" src="../images/udgs/udg60853_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="edbd"></span>EDBD</td>
+<td class="instruction">DEFB $7F,$3F,$3F,$37,$33,$60,$E0,$80</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">64</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60861_56x4" src="../images/udgs/udg60861_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="edc5"></span>EDC5</td>
+<td class="instruction">DEFB $FF,$FF,$FE,$FC,$9C,$18,$0C,$0C</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">65</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60869_56x4" src="../images/udgs/udg60869_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="edcd"></span>EDCD</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$80,$C0,$C0,$40</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">66</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60877_56x4" src="../images/udgs/udg60877_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="edd5"></span>EDD5</td>
+<td class="instruction">DEFB $00,$00,$00,$07,$03,$01,$01,$01</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">67</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60885_56x4" src="../images/udgs/udg60885_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eddd"></span>EDDD</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$BD,$FF,$FF,$FF</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">68</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60893_56x4" src="../images/udgs/udg60893_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ede5"></span>EDE5</td>
+<td class="instruction">DEFB $01,$00,$00,$01,$01,$01,$01,$01</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">69</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60901_56x4" src="../images/udgs/udg60901_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="eded"></span>EDED</td>
+<td class="instruction">DEFB $81,$7E,$FF,$FF,$FF,$FF,$FF,$FF</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">6A</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60909_56x4" src="../images/udgs/udg60909_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="edf5"></span>EDF5</td>
+<td class="instruction">DEFB $DB,$DB,$E7,$C3,$C3,$C3,$81,$81</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">6B</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60917_56x4" src="../images/udgs/udg60917_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="edfd"></span>EDFD</td>
+<td class="instruction">DEFB $02,$07,$07,$07,$07,$02,$00,$00</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">6C</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60925_56x4" src="../images/udgs/udg60925_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee05"></span>EE05</td>
+<td class="instruction">DEFB $00,$01,$01,$00,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">6D</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60933_56x4" src="../images/udgs/udg60933_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee0d"></span>EE0D</td>
+<td class="instruction">DEFB $FF,$FF,$FF,$FF,$7E,$7E,$BD,$DB</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">6E</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60941_56x4" src="../images/udgs/udg60941_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee15"></span>EE15</td>
+<td class="instruction">DEFB $01,$01,$01,$01,$01,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">6F</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60949_56x4" src="../images/udgs/udg60949_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee1d"></span>EE1D</td>
+<td class="instruction">DEFB $DB,$E7,$FF,$FF,$FF,$FF,$FF,$C3</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">70</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60957_56x4" src="../images/udgs/udg60957_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee25"></span>EE25</td>
+<td class="instruction">DEFB $0D,$0C,$0E,$07,$07,$03,$01,$01</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">71</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60965_56x4" src="../images/udgs/udg60965_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee2d"></span>EE2D</td>
+<td class="instruction">DEFB $C3,$81,$81,$81,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">72</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60973_56x4" src="../images/udgs/udg60973_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee35"></span>EE35</td>
+<td class="instruction">DEFB $FF,$FF,$FF,$66,$66,$66,$66,$C3</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">73</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60981_56x4" src="../images/udgs/udg60981_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee3d"></span>EE3D</td>
+<td class="instruction">DEFB $00,$00,$30,$38,$3C,$1F,$0F,$07</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">74</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60989_56x4" src="../images/udgs/udg60989_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ee45"></span>EE45</td>
+<td class="instruction">DEFB $00,$0C,$06,$7E,$FE,$FE,$FE,$FF</td>
+<td class="comment-1" rowspan="1"><table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">75</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="udg60997_56x4" src="../images/udgs/udg60997_56x4.png" /></td>
+</tr>
+</table></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="E855.html">E855</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#ea9d">Map</a></td>
+<td class="next">
+Next: <a href="EE4D.html">EE4D</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../dec/asm/60061.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

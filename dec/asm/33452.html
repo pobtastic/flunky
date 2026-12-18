@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Data at 33452</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Data at 33452. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Data at 33452" />
+<meta property="og:description" content="Flunky: Data at 33452. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/33452.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/33452.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Data at 33452",
+"name": "Flunky: Data at 33452",
+"description": "Flunky: Data at 33452. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/33452.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at 33452"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/33452.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="33251.html">33251</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#33452">Map</a></td>
+<td class="next">
+Next: <a href="33618.html">33618</a>
+</td>
+</tr>
+</table>
+<div class="description">33452: Autograph: Fergie</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Fergie's autograph, which ends with a kiss. See <a href="32951.html">Draw_Autograph_Instantly</a> for the format.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="33452"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="autograph-fergie" src="../../images/scr/autograph-fergie.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Autograph_Fergie</td>
+<td class="address-1"><span id="33452"></span>33452</td>
+<td class="instruction">DEFB 72,24</td>
+<td class="comment-1" rowspan="1">Origin: 72 down and 24 across.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33454"></span>33454</td>
+<td class="instruction">DEFB 100</td>
+<td class="comment-1" rowspan="1">Length of the pause for each pen lift.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33455"></span>33455</td>
+<td class="instruction">DEFB 13,3</td>
+<td class="comment-1" rowspan="1">Set the pen delay to 3.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33457"></span>33457</td>
+<td class="instruction">DEFB 14,3,5</td>
+<td class="comment-1" rowspan="1">Lift the pen and restart at 75 down and 29 across.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33460"></span>33460</td>
+<td class="instruction">DEFB 20,65,65,65,68,20,65,68</td>
+<td class="comment-1" rowspan="3">Draw 44 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33468"></span>33468</td>
+<td class="instruction">DEFB 65,68,65,68,68,66,68,36</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33476"></span>33476</td>
+<td class="instruction">DEFB 36,34,66,34,34,130</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33482"></span>33482</td>
+<td class="instruction">DEFB 46,3,7</td>
+<td class="comment-1" rowspan="1">Draw 1 pixel, then lift the pen and restart at 75 down and 31 across.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33485"></span>33485</td>
+<td class="instruction">DEFB 17,17,24,17,129,24,24,153</td>
+<td class="comment-1" rowspan="1">Draw 16 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33493"></span>33493</td>
+<td class="instruction">DEFB 14,21,18</td>
+<td class="comment-1" rowspan="1">Lift the pen and restart at 93 down and 42 across.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33496"></span>33496</td>
+<td class="instruction">DEFB 17,129,25,145,129,129,136,34</td>
+<td class="comment-1" rowspan="5">Draw 65 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33504"></span>33504</td>
+<td class="instruction">DEFB 34,66,68,68,81,17,17,129</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33512"></span>33512</td>
+<td class="instruction">DEFB 129,129,129,129,129,21,68,68</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33520"></span>33520</td>
+<td class="instruction">DEFB 72,136,153,153,64,65,17,153</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33528"></span>33528</td>
+<td class="instruction">DEFB 17</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33529"></span>33529</td>
+<td class="instruction">DEFB 13,0</td>
+<td class="comment-1" rowspan="1">Set the pen delay to 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33531"></span>33531</td>
+<td class="instruction">DEFB 14,15,43</td>
+<td class="comment-1" rowspan="1">Lift the pen and restart at 87 down and 67 across.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33534"></span>33534</td>
+<td class="instruction">DEFB 13,3</td>
+<td class="comment-1" rowspan="1">Set the pen delay to 3.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33536"></span>33536</td>
+<td class="instruction">DEFB 68,81,153,136,132,68,68,65</td>
+<td class="comment-1" rowspan="3">Draw 36 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33544"></span>33544</td>
+<td class="instruction">DEFB 68,68,68,36,66,66,98,34</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33552"></span>33552</td>
+<td class="instruction">DEFB 42,42</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33554"></span>33554</td>
+<td class="instruction">DEFB 46,11,53</td>
+<td class="comment-1" rowspan="1">Draw 1 pixel, then lift the pen and restart at 83 down and 77 across.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33557"></span>33557</td>
+<td class="instruction">DEFB 66,68,68,81,144,17,145,152</td>
+<td class="comment-1" rowspan="3">Draw 37 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33565"></span>33565</td>
+<td class="instruction">DEFB 136,130,36,100,68,85,17,24</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33573"></span>33573</td>
+<td class="instruction">DEFB 17,24,17</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33576"></span>33576</td>
+<td class="instruction">DEFB 158,15,4</td>
+<td class="comment-1" rowspan="1">Draw 1 pixel, then lift the pen and restart at 87 down and 28 across.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33579"></span>33579</td>
+<td class="instruction">DEFB 17,129,24,17,25,24,17,129</td>
+<td class="comment-1" rowspan="3">Draw 46 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33587"></span>33587</td>
+<td class="instruction">DEFB 24,17,129,17,24,17,24,17</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33595"></span>33595</td>
+<td class="instruction">DEFB 17,129,17,17,24,17,17</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33602"></span>33602</td>
+<td class="instruction">DEFB 30,7,55</td>
+<td class="comment-1" rowspan="1">Draw 1 pixel, then lift the pen and restart at 79 down and 79 across.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33605"></span>33605</td>
+<td class="instruction">DEFB 158,17,69</td>
+<td class="comment-1" rowspan="1">Draw 1 pixel, then lift the pen and restart at 89 down and 93 across.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33608"></span>33608</td>
+<td class="instruction">DEFB 85,85,84</td>
+<td class="comment-1" rowspan="1">Draw 6 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33611"></span>33611</td>
+<td class="instruction">DEFB 14,22,68</td>
+<td class="comment-1" rowspan="1">Lift the pen and restart at 94 down and 92 across.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33614"></span>33614</td>
+<td class="instruction">DEFB 153,145,153</td>
+<td class="comment-1" rowspan="1">Draw 6 pixels.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33617"></span>33617</td>
+<td class="instruction">DEFB 31</td>
+<td class="comment-1" rowspan="1">Draw 1 pixel, then finish.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="33251.html">33251</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#33452">Map</a></td>
+<td class="next">
+Next: <a href="33618.html">33618</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../../asm/82AC.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

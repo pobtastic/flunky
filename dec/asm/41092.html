@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Routine at 41092</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Routine at 41092. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Routine at 41092" />
+<meta property="og:description" content="Flunky: Routine at 41092. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/41092.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/41092.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Routine at 41092",
+"name": "Flunky: Routine at 41092",
+"description": "Flunky: Routine at 41092. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/41092.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 41092"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/41092.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="41078.html">41078</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#41092">Map</a></td>
+<td class="next">
+Next: <a href="41133.html">41133</a>
+</td>
+</tr>
+</table>
+<div class="description">41092: Place Object On Left</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="38806.html">Enter_RoomOnLeft</a> and <a href="41047.html">Script_HoldObjectOnLeft</a>.
+</div>
+<div class="paragraph">
+Places the object being carried at the left-hand side of the entity, one step further back.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">IX</td>
+<td class="register-desc">Address of the state data for the entity</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Place_ObjectOnLeft</td>
+<td class="address-2"><span id="41092"></span>41092</td>
+<td class="instruction">CALL <a href="41133.html">Prepare_ObjectPosition</a></td>
+<td class="comment-1" rowspan="1">Call <a href="41133.html">Prepare_ObjectPosition</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41095"></span>41095</td>
+<td class="instruction">ADD A,A</td>
+<td class="comment-1" rowspan="4">Find the column that is the width of the object to the left of the entity.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41096"></span>41096</td>
+<td class="instruction">INC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41097"></span>41097</td>
+<td class="instruction">NEG</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41099"></span>41099</td>
+<td class="instruction">ADD A,(IX+5)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41102"></span>41102</td>
+<td class="instruction">INC D</td>
+<td class="comment-1" rowspan="1">Place the object one step further back.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41103"></span>41103</td>
+<td class="instruction">LD BC,31124</td>
+<td class="comment-1" rowspan="1">Use the layout at <a href="31049.html#31124">31124</a> for the gun.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="41106"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routines at <a href="41064.html">Hold_ObjectOneStepBack</a> and <a href="41078.html">Place_ObjectOnRight</a>.
+</div>
+<div class="paragraph">
+Write the position of the object.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Place_Object</td>
+<td class="address-2"><span id="41106"></span>41106</td>
+<td class="instruction">LD (IY+5),A</td>
+<td class="comment-1" rowspan="3">Write the positions of its left and right edges.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41109"></span>41109</td>
+<td class="instruction">ADD A,E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41110"></span>41110</td>
+<td class="instruction">LD (IY+7),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41113"></span>41113</td>
+<td class="instruction">LD (IY+1),D</td>
+<td class="comment-1" rowspan="1">Write its depth.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41116"></span>41116</td>
+<td class="instruction">LD A,(28050)</td>
+<td class="comment-1" rowspan="3">Return if the object isn't the gun (16).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41119"></span>41119</td>
+<td class="instruction">CP 16</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41121"></span>41121</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41122"></span>41122</td>
+<td class="instruction">LD IY,52905</td>
+<td class="comment-1" rowspan="3">Write the new layout to the state data for the gun.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41126"></span>41126</td>
+<td class="instruction">LD (IY+2),C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41129"></span>41129</td>
+<td class="instruction">LD (IY+3),B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41132"></span>41132</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="41078.html">41078</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#41092">Map</a></td>
+<td class="next">
+Next: <a href="41133.html">41133</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../../asm/A084.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

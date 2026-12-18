@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Data at 54842</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Data at 54842. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Data at 54842" />
+<meta property="og:description" content="Flunky: Data at 54842. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/54842.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/54842.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Data at 54842",
+"name": "Flunky: Data at 54842",
+"description": "Flunky: Data at 54842. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/54842.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at 54842"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/54842.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="54840.html">54840</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#54842">Map</a></td>
+<td class="next">
+Next: <a href="54952.html">54952</a>
+</td>
+</tr>
+</table>
+<div class="description">54842: Script Data: Wig</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+The wig, which starts to move when the shots at it miss or hit. See <a href="39980.html">TableScriptHandlers</a> for the instructions.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="54842"></span>
+<div class="comments">
+<div class="paragraph">
+Sit still.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ScriptData_Wig</td>
+<td class="address-1"><span id="54842"></span>54842</td>
+<td class="instruction">DEFW 9</td>
+<td class="comment-1" rowspan="1">Clear the busy flag.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54844"></span>54844</td>
+<td class="instruction">DEFW <a href="55236.html#55330">55330</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="55236.html#55330">55330</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54846"></span>54846</td>
+<td class="instruction">DEFW 1,54842</td>
+<td class="comment-1" rowspan="1">Jump to <a href="54842.html">ScriptData_Wig</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="54850"></span>
+<div class="comments">
+<div class="paragraph">
+Hop to the right.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54850"></span>54850</td>
+<td class="instruction">DEFW 32,8</td>
+<td class="comment-1" rowspan="1">Start a loop with 8 repeats.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54854"></span>54854</td>
+<td class="instruction">DEFW <a href="55236.html#55265">55265</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="55236.html#55265">55265</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54856"></span>54856</td>
+<td class="instruction">DEFW <a href="55236.html#55247">55247</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="55236.html#55247">55247</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54858"></span>54858</td>
+<td class="instruction">DEFW 75</td>
+<td class="comment-1" rowspan="1">Move up.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54860"></span>54860</td>
+<td class="instruction">DEFW 76</td>
+<td class="comment-1" rowspan="1">Move right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54862"></span>54862</td>
+<td class="instruction">DEFW <a href="55236.html#55287">55287</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="55236.html#55287">55287</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54864"></span>54864</td>
+<td class="instruction">DEFW <a href="55236.html#55247">55247</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="55236.html#55247">55247</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54866"></span>54866</td>
+<td class="instruction">DEFW 74</td>
+<td class="comment-1" rowspan="1">Move down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54868"></span>54868</td>
+<td class="instruction">DEFW 76</td>
+<td class="comment-1" rowspan="1">Move right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54870"></span>54870</td>
+<td class="instruction">DEFW 33</td>
+<td class="comment-1" rowspan="1">End the loop.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="54872"></span>
+<div class="comments">
+<div class="paragraph">
+Hop to the left.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54872"></span>54872</td>
+<td class="instruction">DEFW 32,8</td>
+<td class="comment-1" rowspan="1">Start a loop with 8 repeats.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54876"></span>54876</td>
+<td class="instruction">DEFW <a href="55236.html#55265">55265</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="55236.html#55265">55265</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54878"></span>54878</td>
+<td class="instruction">DEFW <a href="55236.html#55247">55247</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="55236.html#55247">55247</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54880"></span>54880</td>
+<td class="instruction">DEFW 75</td>
+<td class="comment-1" rowspan="1">Move up.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54882"></span>54882</td>
+<td class="instruction">DEFW 77</td>
+<td class="comment-1" rowspan="1">Move left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54884"></span>54884</td>
+<td class="instruction">DEFW <a href="55236.html#55287">55287</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="55236.html#55287">55287</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54886"></span>54886</td>
+<td class="instruction">DEFW <a href="55236.html#55247">55247</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="55236.html#55247">55247</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54888"></span>54888</td>
+<td class="instruction">DEFW 74</td>
+<td class="comment-1" rowspan="1">Move down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54890"></span>54890</td>
+<td class="instruction">DEFW 77</td>
+<td class="comment-1" rowspan="1">Move left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54892"></span>54892</td>
+<td class="instruction">DEFW 33</td>
+<td class="comment-1" rowspan="1">End the loop.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54894"></span>54894</td>
+<td class="instruction">DEFW 1,54850</td>
+<td class="comment-1" rowspan="1">Jump to <a href="54842.html#54850">54850</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="54898"></span>
+<div class="comments">
+<div class="paragraph">
+Fall to the ground after being shot, and then hop away.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54898"></span>54898</td>
+<td class="instruction">DEFW 8</td>
+<td class="comment-1" rowspan="1">Set the busy flag.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54900"></span>54900</td>
+<td class="instruction">DEFW 32,10</td>
+<td class="comment-1" rowspan="1">Start a loop with 10 repeats.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54904"></span>54904</td>
+<td class="instruction">DEFW <a href="55236.html#55305">55305</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="55236.html#55305">55305</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54906"></span>54906</td>
+<td class="instruction">DEFW 74</td>
+<td class="comment-1" rowspan="1">Move down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54908"></span>54908</td>
+<td class="instruction">DEFW 33</td>
+<td class="comment-1" rowspan="1">End the loop.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54910"></span>54910</td>
+<td class="instruction">DEFW 32,10</td>
+<td class="comment-1" rowspan="1">Start a loop with 10 repeats.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54914"></span>54914</td>
+<td class="instruction">DEFW <a href="55236.html">GraphicLayout_RunawayWig</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="55236.html">GraphicLayout_RunawayWig</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54916"></span>54916</td>
+<td class="instruction">DEFW 75</td>
+<td class="comment-1" rowspan="1">Move up.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54918"></span>54918</td>
+<td class="instruction">DEFW 33</td>
+<td class="comment-1" rowspan="1">End the loop.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54920"></span>54920</td>
+<td class="instruction">DEFW 9</td>
+<td class="comment-1" rowspan="1">Clear the busy flag.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54922"></span>54922</td>
+<td class="instruction">DEFW 78</td>
+<td class="comment-1" rowspan="1">Hop in a random direction.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="54924"></span>
+<div class="comments">
+<div class="paragraph">
+Slide to the right after a near miss.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54924"></span>54924</td>
+<td class="instruction">DEFW 32,10</td>
+<td class="comment-1" rowspan="1">Start a loop with 10 repeats.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54928"></span>54928</td>
+<td class="instruction">DEFW <a href="55236.html">GraphicLayout_RunawayWig</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="55236.html">GraphicLayout_RunawayWig</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54930"></span>54930</td>
+<td class="instruction">DEFW 76</td>
+<td class="comment-1" rowspan="1">Move right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54932"></span>54932</td>
+<td class="instruction">DEFW 33</td>
+<td class="comment-1" rowspan="1">End the loop.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54934"></span>54934</td>
+<td class="instruction">DEFW 1,54850</td>
+<td class="comment-1" rowspan="1">Jump to <a href="54842.html#54850">54850</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="54938"></span>
+<div class="comments">
+<div class="paragraph">
+Slide to the left after a near miss.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54938"></span>54938</td>
+<td class="instruction">DEFW 32,10</td>
+<td class="comment-1" rowspan="1">Start a loop with 10 repeats.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54942"></span>54942</td>
+<td class="instruction">DEFW <a href="55236.html">GraphicLayout_RunawayWig</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="55236.html">GraphicLayout_RunawayWig</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54944"></span>54944</td>
+<td class="instruction">DEFW 77</td>
+<td class="comment-1" rowspan="1">Move left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54946"></span>54946</td>
+<td class="instruction">DEFW 33</td>
+<td class="comment-1" rowspan="1">End the loop.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="54948"></span>54948</td>
+<td class="instruction">DEFW 1,54872</td>
+<td class="comment-1" rowspan="1">Jump to <a href="54842.html#54872">54872</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="54840.html">54840</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#54842">Map</a></td>
+<td class="next">
+Next: <a href="54952.html">54952</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../../asm/D63A.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

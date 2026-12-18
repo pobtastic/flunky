@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Routine at 37748</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Routine at 37748. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Routine at 37748" />
+<meta property="og:description" content="Flunky: Routine at 37748. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/37748.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/37748.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Routine at 37748",
+"name": "Flunky: Routine at 37748",
+"description": "Flunky: Routine at 37748. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/37748.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 37748"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/37748.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="37734.html">37734</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#37748">Map</a></td>
+<td class="next">
+Next: <a href="37780.html">37780</a>
+</td>
+</tr>
+</table>
+<div class="description">37748: Clear Room</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="32927.html">Draw_CurrentRoom</a> and <a href="34859.html">GameStart</a>.
+</div>
+<div class="paragraph">
+Clears the cells of the primary display buffer that are inside the room, ready for it to be drawn again.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Clear_Room</td>
+<td class="address-2"><span id="37748"></span>37748</td>
+<td class="instruction">LD HL,(28102)</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the primary display buffer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37751"></span>37751</td>
+<td class="instruction">LD BC,768</td>
+<td class="comment-1" rowspan="1">There are 768 cells.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37754"></span>37754</td>
+<td class="instruction">LD DE,3</td>
+<td class="comment-1" rowspan="1">Each cell uses 0003 bytes.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="37757"></span>
+<div class="comments">
+<div class="paragraph">
+Leave the cells outside the room alone, because they have to stay marked.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Clear_Room_Loop</td>
+<td class="address-2"><span id="37757"></span>37757</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="37748.html#37772">Clear_Room_Skip</a> if this cell is outside the room (255).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37758"></span>37758</td>
+<td class="instruction">INC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37759"></span>37759</td>
+<td class="instruction">JP Z,<a href="37748.html#37772">Clear_Room_Skip</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37762"></span>37762</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="7">Clear all three bytes of the cell, and move on to the next one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37763"></span>37763</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37764"></span>37764</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37765"></span>37765</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37766"></span>37766</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37767"></span>37767</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37768"></span>37768</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37769"></span>37769</td>
+<td class="instruction">JP <a href="37748.html#37773">Clear_Room_Next</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="37748.html#37773">Clear_Room_Next</a>.</td>
+</tr>
+<tr>
+<td class="asm-label">Clear_Room_Skip</td>
+<td class="address-2"><span id="37772"></span>37772</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">Move on to the next cell.</td>
+</tr>
+<tr>
+<td class="asm-label">Clear_Room_Next</td>
+<td class="address-2"><span id="37773"></span>37773</td>
+<td class="instruction">DEC BC</td>
+<td class="comment-1" rowspan="1">Decrease the cell counter by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37774"></span>37774</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="3">Jump to <a href="37748.html#37757">Clear_Room_Loop</a> until all of the cells have been done.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37775"></span>37775</td>
+<td class="instruction">OR C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37776"></span>37776</td>
+<td class="instruction">JP NZ,<a href="37748.html#37757">Clear_Room_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37779"></span>37779</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="37734.html">37734</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#37748">Map</a></td>
+<td class="next">
+Next: <a href="37780.html">37780</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../../asm/9374.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

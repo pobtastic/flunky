@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Routine at 9445</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Routine at 9445. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Routine at 9445" />
+<meta property="og:description" content="Flunky: Routine at 9445. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/9445.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/9445.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Routine at 9445",
+"name": "Flunky: Routine at 9445",
+"description": "Flunky: Routine at 9445. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/9445.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 9445"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/9445.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="942B.html">942B</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#9445">Map</a></td>
+<td class="next">
+Next: <a href="9466.html">9466</a>
+</td>
+</tr>
+</table>
+<div class="description">9445: Return Entity To Start</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="BAEF.html">Replace_Bomb</a>, <a href="C43B.html">Update_Cook</a>, <a href="CB7E.html">Script_FeedCorgi</a> and <a href="D2EE.html">Move_PoloBall</a>.
+</div>
+<div class="paragraph">
+Puts an entity back the way it was at the start of the game.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">Type of the entity</td>
+</tr>
+</table>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">IX</td>
+<td class="register-desc">Address of the state data for the entity</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Return_EntityToStart</td>
+<td class="address-2"><span id="9445"></span>9445</td>
+<td class="instruction">CALL <a href="9466.html">Find_EntityByType</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9466.html">Find_EntityByType</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9448"></span>9448</td>
+<td class="instruction">PUSH IY</td>
+<td class="comment-1" rowspan="2">Copy its address to <span class="register">IX</span> (using the stack).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="944a"></span>944A</td>
+<td class="instruction">POP IX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="944c"></span>944C</td>
+<td class="instruction">LD IY,$E09C</td>
+<td class="comment-1" rowspan="2">Find its saved copy in <a href="E09C.html">SavedEntities</a> using <a href="9466.html#946a">Find_EntityByType_Start</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9450"></span>9450</td>
+<td class="instruction">CALL <a href="9466.html#946a">Find_EntityByType_Start</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9453"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="942B.html">Return_FlunkyToStart</a>.
+</div>
+<div class="paragraph">
+Copy the entity from <span class="register">IY</span> over the one at <span class="register">IX</span>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Copy_SavedEntity</td>
+<td class="address-2"><span id="9453"></span>9453</td>
+<td class="instruction">PUSH IX</td>
+<td class="comment-1" rowspan="1">Stash the address of the entity on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9455"></span>9455</td>
+<td class="instruction">LD B,$0C</td>
+<td class="comment-1" rowspan="1">There are 0C bytes to copy.</td>
+</tr>
+<tr>
+<td class="asm-label">Copy_SavedEntity_Loop</td>
+<td class="address-2"><span id="9457"></span>9457</td>
+<td class="instruction">LD A,(IY+$00)</td>
+<td class="comment-1" rowspan="2">Copy one byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="945a"></span>945A</td>
+<td class="instruction">LD (IX+$00),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="945d"></span>945D</td>
+<td class="instruction">INC IX</td>
+<td class="comment-1" rowspan="2">Move on to the next byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="945f"></span>945F</td>
+<td class="instruction">INC IY</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9461"></span>9461</td>
+<td class="instruction">DJNZ <a href="9445.html#9457">Copy_SavedEntity_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the byte counter by one and loop back to <a href="9445.html#9457">Copy_SavedEntity_Loop</a> until all of them have been copied.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9463"></span>9463</td>
+<td class="instruction">POP IX</td>
+<td class="comment-1" rowspan="1">Restore the address of the entity from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9465"></span>9465</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="942B.html">942B</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#9445">Map</a></td>
+<td class="next">
+Next: <a href="9466.html">9466</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../dec/asm/37957.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

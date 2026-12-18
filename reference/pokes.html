@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Pokes</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Pokes. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Pokes" />
+<meta property="og:description" content="Flunky: Pokes. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/reference/pokes.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/reference/pokes.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Pokes",
+"name": "Flunky: Pokes",
+"description": "Flunky: Pokes. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/reference/pokes.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Pokes"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/reference/pokes.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Pokes">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Pokes</td>
+</tr>
+</table>
+<ul class="contents">
+<li><a href="#infinite_time">Infinite Time</a></li>
+<li><a href="#immunity">Immunity</a></li>
+<li><a href="#infinite_lives">Infinite Lives</a></li>
+<li><a href="#infinite_lives__alt_">Infinite Lives (alt)</a></li>
+<li><a href="#infinite_time__alt_">Infinite Time (alt)</a></li>
+<li><a href="#freeze_guards">Freeze Guards</a></li>
+</ul>
+<div><span id="infinite_time"></span></div>
+<div class="box box-1">
+<div class="box-title">Infinite Time</div>
+<div class="paragraph">
+<code>
+<div>POKE <a href="../asm/8C47.html#8ddf">8DE0</a>,B7</div>
+</code>
+</div>
+<div class="paragraph">
+Changes the address which is called at <a href="../asm/8C47.html#8ddf">8DDF</a>, from
+<a href="../asm/96F2.html#96f6">96F6</a> to part of the way through <a href="../asm/968A.html">Find_EntityInFront</a>. This code handles "up"
+being pressed and doesn't affect the timer, so use Infinite Time (alt) instead.
+</div>
+<div class="paragraph">
+<table>
+<tbody>
+<tr>
+<td class="address-1"><a href="../asm/8C47.html#8ddf">8DDF</a></td>
+<td class="instruction">CALL <a href="../asm/96F2.html#96f6">96F6</a></td>
+</tr>
+<tr>
+<td class="address-1"><a href="../asm/8C47.html#8de2">8DE2</a></td>
+<td class="instruction">JR NC,<a href="../asm/8C47.html#8dfe">8DFE</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="paragraph">
+To:
+</div>
+<div class="paragraph">
+<table>
+<tbody>
+<tr>
+<td class="address-1"><a href="../asm/8C47.html#8ddf">8DDF</a></td>
+<td class="instruction">CALL <a href="../asm/968A.html">96B7</a></td>
+</tr>
+<tr>
+<td class="address-1"><a href="../asm/8C47.html#8de2">8DE2</a></td>
+<td class="instruction">JR NC,<a href="../asm/8C47.html#8dfe">8DFE</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div><span id="immunity"></span></div>
+<div class="box box-2">
+<div class="box-title">Immunity</div>
+<div class="paragraph">
+<code>
+<div>POKE <a href="../asm/9328.html">9328</a>,C9</div>
+</code>
+</div>
+<div class="paragraph">
+Returns from <a href="../asm/9328.html">StartRoom_Again</a> straight away, so Flunky never loses a life or gets sent
+back to the start of the level. Being caught by the guard on level 01 still
+ends the game, as this jumps straight to <a href="../asm/89FD.html">End_Game</a>.
+</div>
+<div class="paragraph">
+<table>
+<tbody>
+<tr>
+<td class="address-1"><a href="../asm/9328.html">9328</a></td>
+<td class="instruction">CALL <a href="../asm/89F5.html">89F5</a></td>
+</tr>
+<tr>
+<td class="address-1"><a href="../asm/9328.html#932b">932B</a></td>
+<td class="instruction">CALL <a href="../asm/8571.html">8571</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="paragraph">
+To:
+</div>
+<div class="paragraph">
+<table>
+<tbody>
+<tr>
+<td class="address-1"><a href="../asm/9328.html">9328</a></td>
+<td class="instruction">RET</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div><span id="infinite_lives"></span></div>
+<div class="box box-1">
+<div class="box-title">Infinite Lives</div>
+<div class="paragraph">
+<code>
+<div>POKE <a href="../asm/89F5.html#89f8">89F8</a>,00</div>
+</code>
+</div>
+<div class="paragraph">
+Removes the instruction which would otherwise decrease <a href="../asm/6DA6.html">Lives</a>.
+</div>
+<div class="paragraph">
+The <code>RET NZ</code> at <a href="../asm/89F5.html#89fc">89FC</a> relied on the flags from this
+instruction, so the game still ends if the cook or the polo ball hits Flunky.
+Use Infinite Lives (alt) to avoid this.
+</div>
+<div class="paragraph">
+<table>
+<tbody>
+<tr>
+<td class="address-1"><a href="../asm/89F5.html">89F5</a></td>
+<td class="instruction">LD <span class="register">A</span>,(<a href="../asm/6DA6.html">6DA6</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><a href="../asm/89F5.html#89f8">89F8</a></td>
+<td class="instruction">DEC <span class="register">A</span></td>
+</tr>
+<tr>
+<td class="address-1"><a href="../asm/89F5.html#89f9">89F9</a></td>
+<td class="instruction">LD (<a href="../asm/6DA6.html">6DA6</a>),<span class="register">A</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="paragraph">
+To:
+</div>
+<div class="paragraph">
+<table>
+<tbody>
+<tr>
+<td class="address-1"><a href="../asm/89F5.html">89F5</a></td>
+<td class="instruction">LD <span class="register">A</span>,(<a href="../asm/6DA6.html">6DA6</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><a href="../asm/89F5.html#89f8">89F8</a></td>
+<td class="instruction">NOP</td>
+</tr>
+<tr>
+<td class="address-1"><a href="../asm/89F5.html#89f9">89F9</a></td>
+<td class="instruction">LD (<a href="../asm/6DA6.html">6DA6</a>),<span class="register">A</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div><span id="infinite_lives__alt_"></span></div>
+<div class="box box-2">
+<div class="box-title">Infinite Lives (alt)</div>
+<div class="paragraph">
+<code>
+<div>POKE <a href="../asm/89F5.html">89F5</a>,C9</div>
+</code>
+</div>
+<div class="paragraph">
+Returns from <a href="../asm/89F5.html">Lose_Life</a> before a life is taken away. Unlike Infinite Lives, this
+also works when the cook or the polo ball hits Flunky. Being caught by the guard
+on level 01 still ends the game, as this jumps straight to <a href="../asm/89FD.html">End_Game</a>.
+</div>
+<div class="paragraph">
+<table>
+<tbody>
+<tr>
+<td class="address-1"><a href="../asm/89F5.html">89F5</a></td>
+<td class="instruction">LD <span class="register">A</span>,(<a href="../asm/6DA6.html">6DA6</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><a href="../asm/89F5.html#89f8">89F8</a></td>
+<td class="instruction">DEC <span class="register">A</span></td>
+</tr>
+<tr>
+<td class="address-1"><a href="../asm/89F5.html#89f9">89F9</a></td>
+<td class="instruction">LD (<a href="../asm/6DA6.html">6DA6</a>),<span class="register">A</span></td>
+</tr>
+<tr>
+<td class="address-1"><a href="../asm/89F5.html#89fc">89FC</a></td>
+<td class="instruction">RET NZ</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="paragraph">
+To:
+</div>
+<div class="paragraph">
+<table>
+<tbody>
+<tr>
+<td class="address-1"><a href="../asm/89F5.html">89F5</a></td>
+<td class="instruction">RET</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div><span id="infinite_time__alt_"></span></div>
+<div class="box box-1">
+<div class="box-title">Infinite Time (alt)</div>
+<div class="paragraph">
+<code>
+<div>POKE <a href="../asm/89D3.html#89e9">89E9</a>,00</div>
+</code>
+</div>
+<div class="paragraph">
+Removes the instruction which would otherwise decrease <a href="../asm/6D84.html">Time</a>.
+</div>
+<div class="paragraph">
+<table>
+<tbody>
+<tr>
+<td class="address-1"><a href="../asm/89D3.html#89e9">89E9</a></td>
+<td class="instruction">DEC <span class="register">HL</span></td>
+</tr>
+<tr>
+<td class="address-1"><a href="../asm/89D3.html#89ea">89EA</a></td>
+<td class="instruction">LD (<a href="../asm/6D84.html">6D84</a>),<span class="register">HL</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="paragraph">
+To:
+</div>
+<div class="paragraph">
+<table>
+<tbody>
+<tr>
+<td class="address-1"><a href="../asm/89D3.html#89e9">89E9</a></td>
+<td class="instruction">NOP</td>
+</tr>
+<tr>
+<td class="address-1"><a href="../asm/89D3.html#89ea">89EA</a></td>
+<td class="instruction">LD (<a href="../asm/6D84.html">6D84</a>),<span class="register">HL</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div><span id="freeze_guards"></span></div>
+<div class="box box-2">
+<div class="box-title">Freeze Guards</div>
+<div class="paragraph">
+<code>
+<div>POKE <a href="../asm/A6A8.html">A6A8</a>,C9</div>
+</code>
+</div>
+<div class="paragraph">
+Returns from <a href="../asm/A6A8.html">Update_Guard</a> before the guard can decide what to do next, so he never
+moves or shoots.
+</div>
+<div class="paragraph">
+<table>
+<tbody>
+<tr>
+<td class="address-1"><a href="../asm/A6A8.html">A6A8</a></td>
+<td class="instruction">BIT 1,(<span class="register">IX</span>+0A)</td>
+</tr>
+<tr>
+<td class="address-1"><a href="../asm/A6A8.html#a6ac">A6AC</a></td>
+<td class="instruction">JP NZ,<a href="../asm/A6A8.html#a72c">A72C</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="paragraph">
+To:
+</div>
+<div class="paragraph">
+<table>
+<tbody>
+<tr>
+<td class="address-1"><a href="../asm/A6A8.html">A6A8</a></td>
+<td class="instruction">RET</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../dec/reference/pokes.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

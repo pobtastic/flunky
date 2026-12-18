@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Routine at A8B9</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Routine at A8B9. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Routine at A8B9" />
+<meta property="og:description" content="Flunky: Routine at A8B9. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/A8B9.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/A8B9.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Routine at A8B9",
+"name": "Flunky: Routine at A8B9",
+"description": "Flunky: Routine at A8B9. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/A8B9.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at A8B9"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/A8B9.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="A880.html">A880</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#a8b9">Map</a></td>
+<td class="next">
+Next: <a href="A8F5.html">A8F5</a>
+</td>
+</tr>
+</table>
+<div class="description">A8B9: Walk Guard Away</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="A6A8.html">Update_Guard</a> and <a href="A975.html">Change_GuardDepth</a>.
+</div>
+<div class="paragraph">
+Walks into the screen, through a door if there is one, or around whatever is in the way.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">IX</td>
+<td class="register-desc">Address of the guard's state data</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Walk_GuardAway</td>
+<td class="address-2"><span id="a8b9"></span>A8B9</td>
+<td class="instruction">CALL <a href="96F2.html#96f6">Find_EntityOneStepBehind</a></td>
+<td class="comment-1" rowspan="1">Call <a href="96F2.html#96f6">Find_EntityOneStepBehind</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8bc"></span>A8BC</td>
+<td class="instruction">JR C,<a href="A8B9.html#a8e5">Walk_GuardAway_SetScript</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="A8B9.html#a8e5">Walk_GuardAway_SetScript</a> if there is nothing in the way.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8be"></span>A8BE</td>
+<td class="instruction">CP $81</td>
+<td class="comment-1" rowspan="2">Jump to <a href="A8B9.html#a8cf">Walk_GuardAway_Door</a> if it is a door (81).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8c0"></span>A8C0</td>
+<td class="instruction">JR Z,<a href="A8B9.html#a8cf">Walk_GuardAway_Door</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8c2"></span>A8C2</td>
+<td class="instruction">CP $1F</td>
+<td class="comment-1" rowspan="2">Jump to <a href="A9DD.html">Stop_Guard</a> if it is Flunky (1F).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8c4"></span>A8C4</td>
+<td class="instruction">JP Z,<a href="A9DD.html">Stop_Guard</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8c7"></span>A8C7</td>
+<td class="instruction">LD A,$08</td>
+<td class="comment-1" rowspan="2">Write 08 to *<a href="6DAE.html">GuardDirection</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8c9"></span>A8C9</td>
+<td class="instruction">LD ($6DAE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8cc"></span>A8CC</td>
+<td class="instruction">JP <a href="A940.html">Walk_AroundObstacle</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="A940.html">Walk_AroundObstacle</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a8cf"></span>
+<div class="comments">
+<div class="paragraph">
+The guard has to line up with a door before he can use it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Walk_GuardAway_Door</td>
+<td class="address-2"><span id="a8cf"></span>A8CF</td>
+<td class="instruction">CALL <a href="9763.html">Compare_WithMiddleOfEntity</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9763.html">Compare_WithMiddleOfEntity</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8d2"></span>A8D2</td>
+<td class="instruction">JP NZ,<a href="A93A.html">LineUp_GuardWithDoor</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="A93A.html">LineUp_GuardWithDoor</a> if the guard isn't lined up with the door.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8d5"></span>A8D5</td>
+<td class="instruction">CALL <a href="A99D.html">Turn_GuardAway</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A99D.html">Turn_GuardAway</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8d8"></span>A8D8</td>
+<td class="instruction">SET 0,(IX+$09)</td>
+<td class="comment-1" rowspan="1">Set the busy flag, which makes the script use the door.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8dc"></span>A8DC</td>
+<td class="instruction">CALL <a href="A002.html">Set_DoorInUse</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A002.html">Set_DoorInUse</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8df"></span>A8DF</td>
+<td class="instruction">LD HL,$A63E</td>
+<td class="comment-1" rowspan="2">Switch to the script at <a href="A574.html#a63e">A63E</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8e2"></span>A8E2</td>
+<td class="instruction">JP <a href="9CCE.html#9cd0">ScriptInstruction</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a8e5"></span>
+<div class="comments">
+<div class="paragraph">
+Carry on walking, or start if he isn't already.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Walk_GuardAway_SetScript</td>
+<td class="address-2"><span id="a8e5"></span>A8E5</td>
+<td class="instruction">CALL <a href="A9B0.html">Make_GuardFootsteps</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A9B0.html">Make_GuardFootsteps</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8e8"></span>A8E8</td>
+<td class="instruction">BIT 3,(IX+$0B)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="9CCE.html">AdvanceScriptInstruction</a> if he is already walking into the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8ec"></span>A8EC</td>
+<td class="instruction">JP NZ,<a href="9CCE.html">AdvanceScriptInstruction</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8ef"></span>A8EF</td>
+<td class="instruction">LD HL,$A624</td>
+<td class="comment-1" rowspan="2">Switch to the script at <a href="A574.html#a624">A624</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a8f2"></span>A8F2</td>
+<td class="instruction">JP <a href="9CCE.html#9cd0">ScriptInstruction</a></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="A880.html">A880</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#a8b9">Map</a></td>
+<td class="next">
+Next: <a href="A8F5.html">A8F5</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../dec/asm/43193.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

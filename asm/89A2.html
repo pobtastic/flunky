@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Routine at 89A2</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Routine at 89A2. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Routine at 89A2" />
+<meta property="og:description" content="Flunky: Routine at 89A2. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/89A2.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/89A2.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Routine at 89A2",
+"name": "Flunky: Routine at 89A2",
+"description": "Flunky: Routine at 89A2. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/89A2.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 89A2"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/89A2.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="8916.html">8916</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#89a2">Map</a></td>
+<td class="next">
+Next: <a href="89BF.html">89BF</a>
+</td>
+</tr>
+</table>
+<div class="description">89A2: Set Up Level</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="882B.html">GameStart</a> and <a href="A016.html">Enter_Level</a>.
+</div>
+<div class="paragraph">
+Copies the 0016 bytes of addresses for the current level to the variables that start at <a href="6D6D.html">RoomData</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">SetUp_Level</td>
+<td class="address-2"><span id="89a2"></span>89A2</td>
+<td class="instruction">LD HL,$6DD9</td>
+<td class="comment-1" rowspan="1">Start one entry before the table at <a href="6DEF.html">Table_LevelAddresses</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="89a5"></span>89A5</td>
+<td class="instruction">LD BC,$0016</td>
+<td class="comment-1" rowspan="1">Each entry uses 0016 bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="89a8"></span>89A8</td>
+<td class="instruction">LD A,($6D88)</td>
+<td class="comment-1" rowspan="1">Load <span class="register">A</span> with the level.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="89ab"></span>
+<div class="comments">
+<div class="paragraph">
+Find the entry for this level.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">SetUp_Level_Loop</td>
+<td class="address-2"><span id="89ab"></span>89AB</td>
+<td class="instruction">ADD HL,BC</td>
+<td class="comment-1" rowspan="1">Move on to the next entry.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="89ac"></span>89AC</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="2">Decrease the level by one and loop back to <a href="89A2.html#89ab">SetUp_Level_Loop</a> until it is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="89ad"></span>89AD</td>
+<td class="instruction">JR NZ,<a href="89A2.html#89ab">SetUp_Level_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="89af"></span>89AF</td>
+<td class="instruction">LD DE,$6D6D</td>
+<td class="comment-1" rowspan="2">Copy the entry to <a href="6D6D.html">RoomData</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="89b2"></span>89B2</td>
+<td class="instruction">LDIR</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="89b4"></span>
+<div class="comments">
+<div class="paragraph">
+Clear the script loops.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="89b4"></span>89B4</td>
+<td class="instruction">LD B,$09</td>
+<td class="comment-1" rowspan="1">There are 09 bytes to clear.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="89b6"></span>89B6</td>
+<td class="instruction">LD HL,$6DCE</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="6DCC.html#6dce">6DCE</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="89b9"></span>
+<div class="comments">
+<div class="paragraph">
+A script can't still be in a loop from the last level.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">SetUp_Level_ClearLoops_Loop</td>
+<td class="address-2"><span id="89b9"></span>89B9</td>
+<td class="instruction">LD (HL),$00</td>
+<td class="comment-1" rowspan="1">Clear one byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="89bb"></span>89BB</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move on to the next byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="89bc"></span>89BC</td>
+<td class="instruction">DJNZ <a href="89A2.html#89b9">SetUp_Level_ClearLoops_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the counter by one and loop back to <a href="89A2.html#89b9">SetUp_Level_ClearLoops_Loop</a> until all of them are clear.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="89be"></span>89BE</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="8916.html">8916</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#89a2">Map</a></td>
+<td class="next">
+Next: <a href="89BF.html">89BF</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../dec/asm/35234.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

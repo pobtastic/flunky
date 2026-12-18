@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Data at 8753</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Data at 8753. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Data at 8753" />
+<meta property="og:description" content="Flunky: Data at 8753. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/8753.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/8753.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Data at 8753",
+"name": "Flunky: Data at 8753",
+"description": "Flunky: Data at 8753. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/8753.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at 8753"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/8753.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="874C.html">874C</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#8753">Map</a></td>
+<td class="next">
+Next: <a href="8785.html">8785</a>
+</td>
+</tr>
+</table>
+<div class="description">8753: Menu Key Positions</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Where the keys are printed in the menu, followed by the arrows for the menu.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">MenuKeyPositions</td>
+<td class="address-1"><span id="8753"></span>8753</td>
+<td class="instruction">DEFW $58B1</td>
+<td class="comment-1" rowspan="5">Attribute buffer address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8755"></span>8755</td>
+<td class="instruction">DEFW $58AD</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8757"></span>8757</td>
+<td class="instruction">DEFW $592F</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8759"></span>8759</td>
+<td class="instruction">DEFW $582F</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="875b"></span>875B</td>
+<td class="instruction">DEFW $58AF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="875d"></span>875D</td>
+<td class="instruction">DEFB $C0,$F0,$FC,$FF,$FC,$F0,$C0,$00</td>
+<td class="comment-1" rowspan="5"><img alt="udg34653_56x4" src="../images/udgs/udg34653_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8765"></span>8765</td>
+<td class="instruction">DEFB $03,$0F,$3F,$FF,$3F,$0F,$03,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="876d"></span>876D</td>
+<td class="instruction">DEFB $FF,$FF,$7E,$7E,$3C,$3C,$18,$18</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8775"></span>8775</td>
+<td class="instruction">DEFB $18,$18,$3C,$3C,$7E,$7E,$FF,$FF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="877d"></span>877D</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$00</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="874C.html">874C</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#8753">Map</a></td>
+<td class="next">
+Next: <a href="8785.html">8785</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../dec/asm/34643.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

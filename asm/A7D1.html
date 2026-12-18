@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Routine at A7D1</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Routine at A7D1. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Routine at A7D1" />
+<meta property="og:description" content="Flunky: Routine at A7D1. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/A7D1.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/A7D1.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Routine at A7D1",
+"name": "Flunky: Routine at A7D1",
+"description": "Flunky: Routine at A7D1. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/A7D1.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at A7D1"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/A7D1.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="A7BC.html">A7BC</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#a7d1">Map</a></td>
+<td class="next">
+Next: <a href="A7EC.html">A7EC</a>
+</td>
+</tr>
+</table>
+<div class="description">A7D1: Fire Left</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Script instruction 46: fires the guard's gun to the left. If Flunky is in the way, the shot at <a href="A9E6.html#addf">ADDF</a> is cut short where it hits him.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Script_FireLeft</td>
+<td class="address-2"><span id="a7d1"></span>A7D1</td>
+<td class="instruction">CALL <a href="A7EC.html">Prepare_Shot</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A7EC.html">Prepare_Shot</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a7d4"></span>A7D4</td>
+<td class="instruction">LD A,(IX+$05)</td>
+<td class="comment-1" rowspan="5">Find how far Flunky is from the gun.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a7d7"></span>A7D7</td>
+<td class="instruction">SUB $02</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a7d9"></span>A7D9</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a7da"></span>A7DA</td>
+<td class="instruction">LD A,(IY+$07)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a7dd"></span>A7DD</td>
+<td class="instruction">SUB E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a7de"></span>A7DE</td>
+<td class="instruction">JP NC,<a href="A9DD.html#a9e0">Stop_Guard_SetScript</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="A9DD.html#a9e0">Stop_Guard_SetScript</a> if he has moved too close, or past the guard.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a7e1"></span>A7E1</td>
+<td class="instruction">NEG</td>
+<td class="comment-1" rowspan="2">Cut the shot at <a href="A9E6.html#addf">ADDF</a> short, so that it stops at Flunky.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a7e3"></span>A7E3</td>
+<td class="instruction">LD ($ADE0),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a7e6"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="A7BC.html">Script_FireRight</a>.
+</div>
+<div class="paragraph">
+The shots in both directions finish here.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Fire_Hit</td>
+<td class="address-2"><span id="a7e6"></span>A7E6</td>
+<td class="instruction">CALL <a href="92FD.html">Catch_Flunky</a></td>
+<td class="comment-1" rowspan="1">Call <a href="92FD.html">Catch_Flunky</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a7e9"></span>A7E9</td>
+<td class="instruction">JP <a href="9CCE.html">AdvanceScriptInstruction</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="9CCE.html">AdvanceScriptInstruction</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="A7BC.html">A7BC</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#a7d1">Map</a></td>
+<td class="next">
+Next: <a href="A7EC.html">A7EC</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../dec/asm/42961.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

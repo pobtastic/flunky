@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Routine at 41319</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Routine at 41319. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Routine at 41319" />
+<meta property="og:description" content="Flunky: Routine at 41319. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/41319.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/41319.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Routine at 41319",
+"name": "Flunky: Routine at 41319",
+"description": "Flunky: Routine at 41319. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/41319.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 41319"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/41319.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="41245.html">41245</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#41319">Map</a></td>
+<td class="next">
+Next: <a href="41410.html">41410</a>
+</td>
+</tr>
+</table>
+<div class="description">41319: Test Stairs</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="40684.html">Script_MoveCloser</a>.
+</div>
+<div class="paragraph">
+Checks whether an entity is on a staircase, and sets or resets bit 5 of its flags to match. <a href="41319.html">Test_Stairs</a> is for moving out of the screen, and <a href="41319.html#41324">Test_Stairs_MovingAway</a> is for moving into it.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">IX</td>
+<td class="register-desc">Address of the state data for the entity</td>
+</tr>
+</table>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">F</td>
+<td class="register-desc">Zero flag set if the entity is on the stairs</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Test_Stairs</td>
+<td class="address-2"><span id="41319"></span>41319</td>
+<td class="instruction">LD BC,511</td>
+<td class="comment-1" rowspan="1">Allow for the entity being about to move down by one character.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41322"></span>41322</td>
+<td class="instruction">JR <a href="41319.html#41327">Test_Stairs_Start</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="41319.html#41327">Test_Stairs_Start</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="41324"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="40733.html">Script_MoveAway</a>.
+</div>
+<div class="paragraph">
+This entry point is for moving into the screen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Test_Stairs_MovingAway</td>
+<td class="address-2"><span id="41324"></span>41324</td>
+<td class="instruction">LD BC,0</td>
+<td class="comment-1" rowspan="1">Use the exact positions.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="41327"></span>
+<div class="comments">
+<div class="paragraph">
+Both entry points carry on from here.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Test_Stairs_Start</td>
+<td class="address-2"><span id="41327"></span>41327</td>
+<td class="instruction">LD IY,(28033)</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IY</span> at the first staircase.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41331"></span>41331</td>
+<td class="instruction">LD DE,12</td>
+<td class="comment-1" rowspan="1">Each entity uses 0012 bytes.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="41334"></span>
+<div class="comments">
+<div class="paragraph">
+The staircases are all together, so anything else means that there are no more.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Test_Stairs_Loop</td>
+<td class="address-2"><span id="41334"></span>41334</td>
+<td class="instruction">LD A,(IY+8)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="41319.html#41346">Test_Stairs_Compare</a> if this is a staircase (41).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41337"></span>41337</td>
+<td class="instruction">CP 41</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41339"></span>41339</td>
+<td class="instruction">JR Z,<a href="41319.html#41346">Test_Stairs_Compare</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41341"></span>41341</td>
+<td class="instruction">RES 5,(IX+9)</td>
+<td class="comment-1" rowspan="1">Show that the entity isn't on the stairs.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41345"></span>41345</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="41346"></span>
+<div class="comments">
+<div class="paragraph">
+See whether the entity is standing on this staircase.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Test_Stairs_Compare</td>
+<td class="address-2"><span id="41346"></span>41346</td>
+<td class="instruction">LD A,(IX+0)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="41319.html#41406">Test_Stairs_Next</a> if it is in a different room.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41349"></span>41349</td>
+<td class="instruction">CP (IY+0)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41352"></span>41352</td>
+<td class="instruction">JR NZ,<a href="41319.html#41406">Test_Stairs_Next</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41354"></span>41354</td>
+<td class="instruction">LD A,(IX+1)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="41319.html#41406">Test_Stairs_Next</a> if it is at a different depth.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41357"></span>41357</td>
+<td class="instruction">CP (IY+1)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41360"></span>41360</td>
+<td class="instruction">JR NZ,<a href="41319.html#41406">Test_Stairs_Next</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41362"></span>41362</td>
+<td class="instruction">LD A,(IX+7)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="41319.html#41406">Test_Stairs_Next</a> if it is completely to the right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41365"></span>41365</td>
+<td class="instruction">CP (IY+5)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41368"></span>41368</td>
+<td class="instruction">JR C,<a href="41319.html#41406">Test_Stairs_Next</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41370"></span>41370</td>
+<td class="instruction">LD A,(IY+7)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="41319.html#41406">Test_Stairs_Next</a> if it is completely to the left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41373"></span>41373</td>
+<td class="instruction">CP (IX+5)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41376"></span>41376</td>
+<td class="instruction">JR C,<a href="41319.html#41406">Test_Stairs_Next</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41378"></span>41378</td>
+<td class="instruction">LD A,(IX+6)</td>
+<td class="comment-1" rowspan="4">Jump to <a href="41319.html#41406">Test_Stairs_Next</a> if the entity's feet are above the top of it.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41381"></span>41381</td>
+<td class="instruction">ADD A,B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41382"></span>41382</td>
+<td class="instruction">CP (IY+4)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41385"></span>41385</td>
+<td class="instruction">JR C,<a href="41319.html#41406">Test_Stairs_Next</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41387"></span>41387</td>
+<td class="instruction">LD A,(IY+6)</td>
+<td class="comment-1" rowspan="4">Jump to <a href="41319.html#41406">Test_Stairs_Next</a> if the entity's feet are below the bottom of it.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41390"></span>41390</td>
+<td class="instruction">ADD A,C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41391"></span>41391</td>
+<td class="instruction">CP (IX+6)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41394"></span>41394</td>
+<td class="instruction">JR C,<a href="41319.html#41406">Test_Stairs_Next</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41396"></span>41396</td>
+<td class="instruction">SET 5,(IX+9)</td>
+<td class="comment-1" rowspan="1">Show that the entity is on the stairs.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41400"></span>41400</td>
+<td class="instruction">LD (28094),IY</td>
+<td class="comment-1" rowspan="1">Write the address of the staircase to *<a href="28080.html#28094">EntityTouched</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41404"></span>41404</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1">Set the zero flag to show that the entity is on the stairs.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41405"></span>41405</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="asm-label">Test_Stairs_Next</td>
+<td class="address-2"><span id="41406"></span>41406</td>
+<td class="instruction">ADD IY,DE</td>
+<td class="comment-1" rowspan="1">Move on to the next entity.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="41408"></span>41408</td>
+<td class="instruction">JR <a href="41319.html#41334">Test_Stairs_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="41319.html#41334">Test_Stairs_Loop</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="41245.html">41245</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#41319">Map</a></td>
+<td class="next">
+Next: <a href="41410.html">41410</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../../asm/A167.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

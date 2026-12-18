@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Routine at 40254</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Routine at 40254. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Routine at 40254" />
+<meta property="og:description" content="Flunky: Routine at 40254. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/40254.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/40254.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Routine at 40254",
+"name": "Flunky: Routine at 40254",
+"description": "Flunky: Routine at 40254. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/40254.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 40254"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/40254.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="40240.html">40240</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#40254">Map</a></td>
+<td class="next">
+Next: <a href="40290.html">40290</a>
+</td>
+</tr>
+</table>
+<div class="description">40254: Put Object On Surface</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Script instruction 29: leaves the object being carried on top of a surface, such as a table, at the height in *<a href="28061.html">28062</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Script_PutObjectOnSurface</td>
+<td class="address-2"><span id="40254"></span>40254</td>
+<td class="instruction">LD IY,(28096)</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IY</span> at the object being carried.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40258"></span>40258</td>
+<td class="instruction">RES 4,(IY+10)</td>
+<td class="comment-1" rowspan="1">Show that the object isn't being carried any more.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40262"></span>40262</td>
+<td class="instruction">SET 3,(IY+10)</td>
+<td class="comment-1" rowspan="1">Show that the object is on a surface.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40266"></span>40266</td>
+<td class="instruction">RES 4,(IX+9)</td>
+<td class="comment-1" rowspan="1">Show that Flunky's hands are empty.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40270"></span>40270</td>
+<td class="instruction">LD A,(IY+6)</td>
+<td class="comment-1" rowspan="3">Store the height of the object in <span class="register">E</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40273"></span>40273</td>
+<td class="instruction">SUB (IY+4)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40276"></span>40276</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40277"></span>40277</td>
+<td class="instruction">LD A,(28062)</td>
+<td class="comment-1" rowspan="2">Place the bottom of the object on the surface.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40280"></span>40280</td>
+<td class="instruction">LD (IY+6),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40283"></span>40283</td>
+<td class="instruction">SUB E</td>
+<td class="comment-1" rowspan="2">Set the position of its top to match.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40284"></span>40284</td>
+<td class="instruction">LD (IY+4),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40287"></span>40287</td>
+<td class="instruction">JP <a href="40142.html">AdvanceScriptInstruction</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="40142.html">AdvanceScriptInstruction</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="40240.html">40240</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#40254">Map</a></td>
+<td class="next">
+Next: <a href="40290.html">40290</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../../asm/9D3E.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

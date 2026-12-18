@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Game status buffer entry at 28043</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Game status buffer entry at 28043. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Game status buffer entry at 28043" />
+<meta property="og:description" content="Flunky: Game status buffer entry at 28043. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/28043.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/28043.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Game status buffer entry at 28043",
+"name": "Flunky: Game status buffer entry at 28043",
+"description": "Flunky: Game status buffer entry at 28043. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/28043.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Game status buffer entry at 28043"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/28043.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-g">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Game status buffer</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="28042.html">28042</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#28043">Map</a></td>
+<td class="next">
+Next: <a href="28061.html">28061</a>
+</td>
+</tr>
+</table>
+<div class="description">28043: Message Timer</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Also holds other variables for the game.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">MessageTimer</td>
+<td class="address-1"><span id="28043"></span>28043</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">How much longer the current message will stay on the screen.</td>
+</tr>
+<tr>
+<td class="asm-label">CorgiTargetRoom</td>
+<td class="address-1"><span id="28044"></span>28044</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Room that a corgi is walking to.</td>
+</tr>
+<tr>
+<td class="asm-label">CorgiInterest</td>
+<td class="address-1"><span id="28045"></span>28045</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">How much longer a corgi will follow the meat.</td>
+</tr>
+<tr>
+<td class="asm-label">FirstCorgiState</td>
+<td class="address-1"><span id="28046"></span>28046</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">Copies of the last two values for the first corgi.</td>
+</tr>
+<tr>
+<td class="asm-label">SecondCorgiState</td>
+<td class="address-1"><span id="28048"></span>28048</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">Copies of the last two values for the second corgi.</td>
+</tr>
+<tr>
+<td class="asm-label">ObjectCarriedType</td>
+<td class="address-1"><span id="28050"></span>28050</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Type of the object that Flunky is carrying.</td>
+</tr>
+<tr>
+<td class="asm-label">FirstLayoutLoopCounter</td>
+<td class="address-1"><span id="28051"></span>28051</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Store for current value of loop counter in graphic layout data processing (instructions 238 and 239).</td>
+</tr>
+<tr>
+<td class="asm-label">SecondLayoutLoopCounter</td>
+<td class="address-1"><span id="28052"></span>28052</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Store for current value of loop counter in graphic layout data processing (instructions 240 and 241).</td>
+</tr>
+<tr>
+<td class="asm-label">CurrentGraphicSet</td>
+<td class="address-1"><span id="28053"></span>28053</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Current graphic set index.</td>
+</tr>
+<tr>
+<td class="asm-label">StoredAttribute</td>
+<td class="address-1"><span id="28054"></span>28054</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Attribute for text printing.</td>
+</tr>
+<tr>
+<td class="asm-label">CurrentAttribute</td>
+<td class="address-1"><span id="28055"></span>28055</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Current attribute.</td>
+</tr>
+<tr>
+<td class="asm-label">PrimaryDisplayBufferFlag</td>
+<td class="address-1"><span id="28056"></span>28056</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Which display buffer is the primary one: 0 for <a href="23296.html">DisplayBuffer_First</a>, or 1 for <a href="23296.html#25600">DisplayBuffer_Second</a>.</td>
+</tr>
+<tr>
+<td class="asm-label">AutographsCollected</td>
+<td class="address-1"><span id="28057"></span>28057</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Number of autographs collected.</td>
+</tr>
+<tr>
+<td class="asm-label">ObjectCarriedWidth</td>
+<td class="address-1"><span id="28058"></span>28058</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Width of the last object that Flunky picked up.</td>
+</tr>
+<tr>
+<td class="asm-label">PendingSound</td>
+<td class="address-1"><span id="28059"></span>28059</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Index of pending sound (used by playback routine at <a href="55638.html">Play_PendingSound</a>).</td>
+</tr>
+<tr>
+<td class="asm-label">PortcullisDropping</td>
+<td class="address-1"><span id="28060"></span>28060</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Set while the portcullis drops after being fully raised.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="28042.html">28042</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#28043">Map</a></td>
+<td class="next">
+Next: <a href="28061.html">28061</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../../asm/6D8B.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

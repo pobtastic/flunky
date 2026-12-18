@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Routine at 34284</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Routine at 34284. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Routine at 34284" />
+<meta property="og:description" content="Flunky: Routine at 34284. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/34284.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/34284.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Routine at 34284",
+"name": "Flunky: Routine at 34284",
+"description": "Flunky: Routine at 34284. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/34284.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 34284"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/34284.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="34283.html">34283</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#34284">Map</a></td>
+<td class="next">
+Next: <a href="34425.html">34425</a>
+</td>
+</tr>
+</table>
+<div class="description">34284: Use Menu Option</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="37191.html">Script_UseMenuOption</a>.
+</div>
+<div class="paragraph">
+Carries out the option in <a href="34283.html">SelectedMenuOption</a> when Flunky presses the button in the menu room.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="34284"></span>
+<div class="comments">
+<div class="paragraph">
+<audio controls="" src="../../audio/menu-option.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../../audio/menu-option.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">UseMenuOption</td>
+<td class="address-2"><span id="34284"></span>34284</td>
+<td class="instruction">LD A,21</td>
+<td class="comment-1" rowspan="3">Play sound 21 using <a href="55449.html">Set_PendingSound</a> and <a href="55638.html">Play_PendingSound</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34286"></span>34286</td>
+<td class="instruction">CALL <a href="55449.html">Set_PendingSound</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34289"></span>34289</td>
+<td class="instruction">CALL <a href="55638.html">Play_PendingSound</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34292"></span>34292</td>
+<td class="instruction">LD HL,34282</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the current settings at <a href="34282.html">SelectedLanguage</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34295"></span>34295</td>
+<td class="instruction">LD A,(34283)</td>
+<td class="comment-1" rowspan="2">Load <span class="register">A</span> with the selected option, and store a copy in <span class="register">E</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34298"></span>34298</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34299"></span>34299</td>
+<td class="instruction">AND %11111000</td>
+<td class="comment-1" rowspan="1">Keep only bits 3-7.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34301"></span>34301</td>
+<td class="instruction">JR Z,<a href="34284.html#34312">UseMenuOption_Abort</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="34284.html#34312">UseMenuOption_Abort</a> if it isn't one of the languages.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34303"></span>34303</td>
+<td class="instruction">LD E,A</td>
+<td class="comment-1" rowspan="1">Keep the new language in <span class="register">E</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34304"></span>34304</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">Load <span class="register">A</span> with the current settings.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34305"></span>34305</td>
+<td class="instruction">AND %00000111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-2.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34307"></span>34307</td>
+<td class="instruction">OR E</td>
+<td class="comment-1" rowspan="2">Merge in the new language, and save the settings.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34308"></span>34308</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34309"></span>34309</td>
+<td class="instruction">JP <a href="34425.html">PrintMenuItems</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="34425.html">PrintMenuItems</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="34312"></span>
+<div class="comments">
+<div class="paragraph">
+The "ABORT" option wipes the room and starts again.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">UseMenuOption_Abort</td>
+<td class="address-2"><span id="34312"></span>34312</td>
+<td class="instruction">LD A,E</td>
+<td class="comment-1" rowspan="3">Jump to <a href="34284.html#34334">UseMenuOption_NewKeys</a> if the option isn't "ABORT" (bit 1).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34313"></span>34313</td>
+<td class="instruction">BIT 1,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34315"></span>34315</td>
+<td class="instruction">JR Z,<a href="34284.html#34334">UseMenuOption_NewKeys</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="34317"></span>
+<div class="comments">
+<div class="paragraph">
+<audio controls="" src="../../audio/room-wipe.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../../audio/room-wipe.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34317"></span>34317</td>
+<td class="instruction">LD A,3</td>
+<td class="comment-1" rowspan="3">Play sound 3 using <a href="55449.html">Set_PendingSound</a> and <a href="55638.html">Play_PendingSound</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34319"></span>34319</td>
+<td class="instruction">CALL <a href="55449.html">Set_PendingSound</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34322"></span>34322</td>
+<td class="instruction">CALL <a href="55638.html">Play_PendingSound</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34325"></span>34325</td>
+<td class="instruction">CALL <a href="34161.html">Wipe_Room</a></td>
+<td class="comment-1" rowspan="1">Call <a href="34161.html">Wipe_Room</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34328"></span>34328</td>
+<td class="instruction">CALL <a href="35094.html">Reset_Game</a></td>
+<td class="comment-1" rowspan="1">Call <a href="35094.html">Reset_Game</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34331"></span>34331</td>
+<td class="instruction">JP <a href="34859.html#34866">Start_NewGame</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="34859.html#34866">Start_NewGame</a> to start a new game.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="34334"></span>
+<div class="comments">
+<div class="paragraph">
+The "NEW KEYS" option lets the player choose each of the five controls.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">UseMenuOption_NewKeys</td>
+<td class="address-2"><span id="34334"></span>34334</td>
+<td class="instruction">BIT 0,A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="34284.html#34406">UseMenuOption_Joystick</a> if the option isn't "NEW KEYS" (bit 0).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34336"></span>34336</td>
+<td class="instruction">JR Z,<a href="34284.html#34406">UseMenuOption_Joystick</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34338"></span>34338</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="2">Stop using the joystick.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34339"></span>34339</td>
+<td class="instruction">LD (28125),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34342"></span>34342</td>
+<td class="instruction">RES 2,(HL)</td>
+<td class="comment-1" rowspan="1">Show that "+JOYSTICK" isn't selected.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34344"></span>34344</td>
+<td class="instruction">LD HL,55734</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="55734.html">KeyDefinitions</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34347"></span>34347</td>
+<td class="instruction">LD B,5</td>
+<td class="comment-1" rowspan="1">There are 5 keys to clear.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="34349"></span>
+<div class="comments">
+<div class="paragraph">
+Forget all of the current keys.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">UseMenuOption_ClearKeys_Loop</td>
+<td class="address-2"><span id="34349"></span>34349</td>
+<td class="instruction">LD (HL),0</td>
+<td class="comment-1" rowspan="1">Clear one key.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34351"></span>34351</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move on to the next key.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34352"></span>34352</td>
+<td class="instruction">DJNZ <a href="34284.html#34349">UseMenuOption_ClearKeys_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the key counter by one and loop back to <a href="34284.html#34349">UseMenuOption_ClearKeys_Loop</a> until all of them are clear.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34354"></span>34354</td>
+<td class="instruction">CALL <a href="34425.html">PrintMenuItems</a></td>
+<td class="comment-1" rowspan="1">Call <a href="34425.html">PrintMenuItems</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34357"></span>34357</td>
+<td class="instruction">LD IX,55734</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at <a href="55734.html">KeyDefinitions</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="34361"></span>
+<div class="comments">
+<div class="paragraph">
+Wait for the player to let go of the keys, so that the last press isn't taken as the first choice.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">UseMenuOption_WaitForRelease</td>
+<td class="address-2"><span id="34361"></span>34361</td>
+<td class="instruction">CALL <a href="55739.html">Read_Keyboard</a></td>
+<td class="comment-1" rowspan="3">Jump to <a href="34284.html#34361">UseMenuOption_WaitForRelease</a> until <a href="55739.html">Read_Keyboard</a> finds that no keys are being pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34364"></span>34364</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34365"></span>34365</td>
+<td class="instruction">JR NZ,<a href="34284.html#34361">UseMenuOption_WaitForRelease</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34367"></span>34367</td>
+<td class="instruction">LD B,5</td>
+<td class="comment-1" rowspan="1">There are 5 keys to choose.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="34369"></span>
+<div class="comments">
+<div class="paragraph">
+Ask for each control in turn.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">UseMenuOption_ChooseKeys_Loop</td>
+<td class="address-2"><span id="34369"></span>34369</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Stash the key counter on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34370"></span>34370</td>
+<td class="instruction">LD (IX+0),63</td>
+<td class="comment-1" rowspan="1">Show a question mark for this key.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34374"></span>34374</td>
+<td class="instruction">CALL <a href="34425.html">PrintMenuItems</a></td>
+<td class="comment-1" rowspan="1">Call <a href="34425.html">PrintMenuItems</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="34377"></span>
+<div class="comments">
+<div class="paragraph">
+A key can only be used for one control.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">UseMenuOption_WaitForKey</td>
+<td class="address-2"><span id="34377"></span>34377</td>
+<td class="instruction">CALL <a href="55739.html">Read_Keyboard</a></td>
+<td class="comment-1" rowspan="3">Jump to <a href="34284.html#34377">UseMenuOption_WaitForKey</a> until <a href="55739.html">Read_Keyboard</a> finds a key that is being pressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34380"></span>34380</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34381"></span>34381</td>
+<td class="instruction">JR Z,<a href="34284.html#34377">UseMenuOption_WaitForKey</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34383"></span>34383</td>
+<td class="instruction">LD HL,55734</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="55734.html">KeyDefinitions</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34386"></span>34386</td>
+<td class="instruction">LD B,5</td>
+<td class="comment-1" rowspan="1">There are 5 keys to compare.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="34388"></span>
+<div class="comments">
+<div class="paragraph">
+Compare the key with all five controls.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">UseMenuOption_CompareKeys_Loop</td>
+<td class="address-2"><span id="34388"></span>34388</td>
+<td class="instruction">CP (HL)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="34284.html#34377">UseMenuOption_WaitForKey</a> if this key has been chosen already.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34389"></span>34389</td>
+<td class="instruction">JR Z,<a href="34284.html#34377">UseMenuOption_WaitForKey</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34391"></span>34391</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move on to the next key.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34392"></span>34392</td>
+<td class="instruction">DJNZ <a href="34284.html#34388">UseMenuOption_CompareKeys_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the counter by one and loop back to <a href="34284.html#34388">UseMenuOption_CompareKeys_Loop</a> until all of them have been compared.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34394"></span>34394</td>
+<td class="instruction">LD (IX+0),A</td>
+<td class="comment-1" rowspan="1">Store the new key.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34397"></span>34397</td>
+<td class="instruction">INC IX</td>
+<td class="comment-1" rowspan="1">Move on to the next control.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34399"></span>34399</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the key counter from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34400"></span>34400</td>
+<td class="instruction">DJNZ <a href="34284.html#34369">UseMenuOption_ChooseKeys_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the key counter by one and loop back to <a href="34284.html#34369">UseMenuOption_ChooseKeys_Loop</a> until all of them have been chosen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34402"></span>34402</td>
+<td class="instruction">CALL <a href="34425.html">PrintMenuItems</a></td>
+<td class="comment-1" rowspan="1">Call <a href="34425.html">PrintMenuItems</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34405"></span>34405</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="34406"></span>
+<div class="comments">
+<div class="paragraph">
+The joystick is only used if its port reads as zero 256 times in a row, because random values mean that there isn't one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">UseMenuOption_Joystick</td>
+<td class="address-2"><span id="34406"></span>34406</td>
+<td class="instruction">LD A,(28125)</td>
+<td class="comment-1" rowspan="3">Return if the joystick is already in use.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34409"></span>34409</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34410"></span>34410</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34411"></span>34411</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">Set a counter of 256.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="34412"></span>
+<div class="comments">
+<div class="paragraph">
+Keep reading the port to make sure that it stays at zero.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">UseMenuOption_Joystick_Loop</td>
+<td class="address-2"><span id="34412"></span>34412</td>
+<td class="instruction">IN A,(31)</td>
+<td class="comment-1" rowspan="1">Read the Kempston joystick port.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34414"></span>34414</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="2">Return if it isn't zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34415"></span>34415</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34416"></span>34416</td>
+<td class="instruction">DJNZ <a href="34284.html#34412">UseMenuOption_Joystick_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the counter by one and loop back to <a href="34284.html#34412">UseMenuOption_Joystick_Loop</a> until the port has been read 256 times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34418"></span>34418</td>
+<td class="instruction">LD A,1</td>
+<td class="comment-1" rowspan="2">Start using the joystick.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34420"></span>34420</td>
+<td class="instruction">LD (28125),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34423"></span>34423</td>
+<td class="instruction">SET 2,(HL)</td>
+<td class="comment-1" rowspan="1">Show that "+JOYSTICK" is selected.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+Continue on to <a href="34425.html">PrintMenuItems</a>.
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="34283.html">34283</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#34284">Map</a></td>
+<td class="next">
+Next: <a href="34425.html">34425</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../../asm/85EC.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

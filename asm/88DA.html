@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Routine at 88DA</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Routine at 88DA. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Routine at 88DA" />
+<meta property="og:description" content="Flunky: Routine at 88DA. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/88DA.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/88DA.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Routine at 88DA",
+"name": "Flunky: Routine at 88DA",
+"description": "Flunky: Routine at 88DA. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/88DA.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 88DA"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/88DA.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="88D2.html">88D2</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#88da">Map</a></td>
+<td class="next">
+Next: <a href="8916.html">8916</a>
+</td>
+</tr>
+</table>
+<div class="description">88DA: Save Entities</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="882B.html">GameStart</a>.
+</div>
+<div class="paragraph">
+Copies the state data for everything that can change during the game to the buffer at <a href="E09C.html">SavedEntities</a>, so that a new game can start from the same place.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Save_Entities</td>
+<td class="address-2"><span id="88da"></span>88DA</td>
+<td class="instruction">LD IY,$88D2</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IY</span> at the addresses at <a href="88D2.html">Table_ComplexStateData</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="88de"></span>88DE</td>
+<td class="instruction">LD DE,$E09C</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at <a href="E09C.html">SavedEntities</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="88e1"></span>88E1</td>
+<td class="instruction">LD B,$04</td>
+<td class="comment-1" rowspan="1">There are 04 levels.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="88e3"></span>
+<div class="comments">
+<div class="paragraph">
+Work through the entities on each level.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Save_Entities_Level_Loop</td>
+<td class="address-2"><span id="88e3"></span>88E3</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Stash the level counter on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="88e4"></span>88E4</td>
+<td class="instruction">LD L,(IY+$00)</td>
+<td class="comment-1" rowspan="2">Load <span class="register">HL</span> with the address of the complex entities for the level.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="88e7"></span>88E7</td>
+<td class="instruction">LD H,(IY+$01)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="88ea"></span>88EA</td>
+<td class="instruction">INC IY</td>
+<td class="comment-1" rowspan="2">Move on to the next address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="88ec"></span>88EC</td>
+<td class="instruction">INC IY</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="88ee"></span>88EE</td>
+<td class="instruction">LD A,H</td>
+<td class="comment-1" rowspan="3">Jump to <a href="88DA.html#8912">Save_Entities_NextLevel</a> if there is no address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="88ef"></span>88EF</td>
+<td class="instruction">OR L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="88f0"></span>88F0</td>
+<td class="instruction">JR Z,<a href="88DA.html#8912">Save_Entities_NextLevel</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="88f2"></span>88F2</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="2">Copy the address to <span class="register">IX</span> (using the stack).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="88f3"></span>88F3</td>
+<td class="instruction">POP IX</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="88f5"></span>
+<div class="comments">
+<div class="paragraph">
+Only save the entities that have bit 07 of their second set of flags set.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Save_Entities_Entity_Loop</td>
+<td class="address-2"><span id="88f5"></span>88F5</td>
+<td class="instruction">LD A,(IX+$00)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="88DA.html#8912">Save_Entities_NextLevel</a> if this is the end of the entities (FF).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="88f8"></span>88F8</td>
+<td class="instruction">CP $FF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="88fa"></span>88FA</td>
+<td class="instruction">JR Z,<a href="88DA.html#8912">Save_Entities_NextLevel</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="88fc"></span>88FC</td>
+<td class="instruction">LD A,(IX+$0A)</td>
+<td class="comment-1" rowspan="1">Load <span class="register">A</span> with the second set of flags.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="88ff"></span>88FF</td>
+<td class="instruction">AND %10000000</td>
+<td class="comment-1" rowspan="1">Keep only bit 7.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8901"></span>8901</td>
+<td class="instruction">JR Z,<a href="88DA.html#890b">Save_Entities_Next</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="88DA.html#890b">Save_Entities_Next</a> if this entity never changes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8903"></span>8903</td>
+<td class="instruction">PUSH IX</td>
+<td class="comment-1" rowspan="4">Copy the 000C bytes for the entity to the buffer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8905"></span>8905</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8906"></span>8906</td>
+<td class="instruction">LD BC,$000C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8909"></span>8909</td>
+<td class="instruction">LDIR</td>
+</tr>
+<tr>
+<td class="asm-label">Save_Entities_Next</td>
+<td class="address-2"><span id="890b"></span>890B</td>
+<td class="instruction">LD BC,$000C</td>
+<td class="comment-1" rowspan="2">Move on to the next entity.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="890e"></span>890E</td>
+<td class="instruction">ADD IX,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8910"></span>8910</td>
+<td class="instruction">JR <a href="88DA.html#88f5">Save_Entities_Entity_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="88DA.html#88f5">Save_Entities_Entity_Loop</a>.</td>
+</tr>
+<tr>
+<td class="asm-label">Save_Entities_NextLevel</td>
+<td class="address-2"><span id="8912"></span>8912</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the level counter from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8913"></span>8913</td>
+<td class="instruction">DJNZ <a href="88DA.html#88e3">Save_Entities_Level_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the level counter by one and loop back to <a href="88DA.html#88e3">Save_Entities_Level_Loop</a> until all of them have been saved.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="8915"></span>8915</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="88D2.html">88D2</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#88da">Map</a></td>
+<td class="next">
+Next: <a href="8916.html">8916</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../dec/asm/35034.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

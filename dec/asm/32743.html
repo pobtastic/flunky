@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Routine at 32743</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Routine at 32743. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Routine at 32743" />
+<meta property="og:description" content="Flunky: Routine at 32743. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/32743.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/32743.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Routine at 32743",
+"name": "Flunky: Routine at 32743",
+"description": "Flunky: Routine at 32743. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/32743.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 32743"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/32743.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="31049.html">31049</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#32743">Map</a></td>
+<td class="next">
+Next: <a href="32756.html">32756</a>
+</td>
+</tr>
+</table>
+<div class="description">32743: Clear Autographs</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="35094.html">Reset_Game</a>.
+</div>
+<div class="paragraph">
+Marks all five autographs at <a href="32756.html">Autograph_Records</a> as not yet collected.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Clear_Autographs</td>
+<td class="address-2"><span id="32743"></span>32743</td>
+<td class="instruction">LD HL,32756</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="32756.html">Autograph_Records</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32746"></span>32746</td>
+<td class="instruction">LD B,5</td>
+<td class="comment-1" rowspan="1">Set a counter of 5 autographs.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="32748"></span>
+<div class="comments">
+<div class="paragraph">
+Each autograph has a three-byte record, starting with its collected flag.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Clear_Autographs_Loop</td>
+<td class="address-2"><span id="32748"></span>32748</td>
+<td class="instruction">LD (HL),0</td>
+<td class="comment-1" rowspan="1">Clear the collected flag.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32750"></span>32750</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="3">Move to the next record.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32751"></span>32751</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32752"></span>32752</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32753"></span>32753</td>
+<td class="instruction">DJNZ <a href="32743.html#32748">Clear_Autographs_Loop</a></td>
+<td class="comment-1" rowspan="1">Loop back to <a href="32743.html#32748">Clear_Autographs_Loop</a> until all five flags are clear.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32755"></span>32755</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="31049.html">31049</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#32743">Map</a></td>
+<td class="next">
+Next: <a href="32756.html">32756</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../../asm/7FE7.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

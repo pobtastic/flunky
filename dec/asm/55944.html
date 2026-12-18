@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Routine at 55944</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Routine at 55944. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Routine at 55944" />
+<meta property="og:description" content="Flunky: Routine at 55944. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/55944.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/55944.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Routine at 55944",
+"name": "Flunky: Routine at 55944",
+"description": "Flunky: Routine at 55944. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/55944.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 55944"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/55944.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="55932.html">55932</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#55944">Map</a></td>
+<td class="next">
+Next: <a href="56041.html">56041</a>
+</td>
+</tr>
+</table>
+<div class="description">55944: Handler: Messaging</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="35325.html">End_Game</a>, <a href="42125.html">Script_MakeFootmanSpeak</a>, <a href="47412.html">Script_MakeAndrewSpeak</a>, <a href="49651.html">Print_QueensMessage</a>, <a href="53120.html">Script_UpdateCharles</a> and <a href="55932.html">SetMessagingArea</a>.
+</div>
+<div class="paragraph">
+Prints a message in the current language, in the middle of the line at *<a href="28098.html">MessagingArea</a>. <a href="55944.html#56021">PrintMessage</a> prints any text, with the attribute in <span class="register">A</span>.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">B</td>
+<td class="register-desc">Message ID</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handler_Messaging</td>
+<td class="address-2"><span id="55944"></span>55944</td>
+<td class="instruction">LD A,40</td>
+<td class="comment-1" rowspan="2">Write 40 to *<a href="28043.html">MessageTimer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55946"></span>55946</td>
+<td class="instruction">LD (28043),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55949"></span>55949</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Stash the message ID on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55950"></span>55950</td>
+<td class="instruction">LD IY,56098</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IY</span> at <a href="56098.html">Table_Messaging</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55954"></span>55954</td>
+<td class="instruction">LD A,(34282)</td>
+<td class="comment-1" rowspan="1">Fetch the selected language from *<a href="34282.html">SelectedLanguage</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="55957"></span>
+<div class="comments">
+<div class="paragraph">
+Keep doubling the *<a href="34282.html">SelectedLanguage</a> value until it equals 256.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">FindLanguage</td>
+<td class="address-2"><span id="55957"></span>55957</td>
+<td class="instruction">SLA A</td>
+<td class="comment-1" rowspan="1">Double the value in <span class="register">A</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55959"></span>55959</td>
+<td class="instruction">JR C,<a href="55944.html#55967">FoundLanguage</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="55944.html#55967">FoundLanguage</a> when <span class="register">A</span> crosses the 255/ 0 boundary.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55961"></span>55961</td>
+<td class="instruction">INC IY</td>
+<td class="comment-1" rowspan="2">Increment the language pointer by two, to point to the next language.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55963"></span>55963</td>
+<td class="instruction">INC IY</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55965"></span>55965</td>
+<td class="instruction">JR <a href="55944.html#55957">FindLanguage</a></td>
+<td class="comment-1" rowspan="1">Loop back to <a href="55944.html#55957">FindLanguage</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="55967"></span>
+<div class="comments">
+<div class="paragraph">
+Found the desired language.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">FoundLanguage</td>
+<td class="address-2"><span id="55967"></span>55967</td>
+<td class="instruction">LD L,(IY+0)</td>
+<td class="comment-1" rowspan="5">Point <span class="register">IY</span> at the messages for this language.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55970"></span>55970</td>
+<td class="instruction">INC IY</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55972"></span>55972</td>
+<td class="instruction">LD H,(IY+0)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55975"></span>55975</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55976"></span>55976</td>
+<td class="instruction">POP IY</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55978"></span>55978</td>
+<td class="instruction">CALL <a href="55917.html">ColouriseBackground</a></td>
+<td class="comment-1" rowspan="1">Call <a href="55917.html">ColouriseBackground</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55981"></span>55981</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the message ID from the stack.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="55982"></span>
+<div class="comments">
+<div class="paragraph">
+The messages are separated by terminators, so count them to find the right one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">LocateMessage_Loop</td>
+<td class="address-2"><span id="55982"></span>55982</td>
+<td class="instruction">LD A,(IY+0)</td>
+<td class="comment-1" rowspan="1">Load the current character from the message pointer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55985"></span>55985</td>
+<td class="instruction">CP 36</td>
+<td class="comment-1" rowspan="1">Check for a terminator character.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55987"></span>55987</td>
+<td class="instruction">INC IY</td>
+<td class="comment-1" rowspan="1">Increment the message pointer by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55989"></span>55989</td>
+<td class="instruction">JR NZ,<a href="55944.html#55982">LocateMessage_Loop</a></td>
+<td class="comment-1" rowspan="1">Loop back to <a href="55944.html#55982">LocateMessage_Loop</a> if the character is not a terminator character.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55991"></span>55991</td>
+<td class="instruction">DJNZ <a href="55944.html#55982">LocateMessage_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the message number by one, and loop back to <a href="55944.html#55982">LocateMessage_Loop</a> until it is zero (and so the correct message has been located).</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="55993"></span>
+<div class="comments">
+<div class="paragraph">
+The correct message has now been found. Now work out how many characters it is in length.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55993"></span>55993</td>
+<td class="instruction">LD DE,0</td>
+<td class="comment-1" rowspan="1">Start the message length at zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55996"></span>55996</td>
+<td class="instruction">PUSH IY</td>
+<td class="comment-1" rowspan="1">Stash the start of the message on the stack.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="55998"></span>
+<div class="comments">
+<div class="paragraph">
+The length is needed to put the message in the middle of the line.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">FindLengthOfMessage_Loop</td>
+<td class="address-2"><span id="55998"></span>55998</td>
+<td class="instruction">LD A,(IY+0)</td>
+<td class="comment-1" rowspan="1">Read the next character in the message string.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56001"></span>56001</td>
+<td class="instruction">CP 36</td>
+<td class="comment-1" rowspan="2">If this is a terminator character, jump to <a href="55944.html#56010">CalculatePrintPosition</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56003"></span>56003</td>
+<td class="instruction">JR Z,<a href="55944.html#56010">CalculatePrintPosition</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56005"></span>56005</td>
+<td class="instruction">INC IY</td>
+<td class="comment-1" rowspan="1">Increment the message pointer by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56007"></span>56007</td>
+<td class="instruction">INC E</td>
+<td class="comment-1" rowspan="1">Increment the message length by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56008"></span>56008</td>
+<td class="instruction">JR <a href="55944.html#55998">FindLengthOfMessage_Loop</a></td>
+<td class="comment-1" rowspan="1">Loop back to <a href="55944.html#55998">FindLengthOfMessage_Loop</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="56010"></span>
+<div class="comments">
+<div class="paragraph">
+<span class="register">E</span> contains the message length. Now print the message string to the screen but centre it first.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">CalculatePrintPosition</td>
+<td class="address-2"><span id="56010"></span>56010</td>
+<td class="instruction">LD A,32</td>
+<td class="comment-1" rowspan="5">Subtract the message length from the maximum width of the screen (32 characters), and divide the result by two. Add this left padding to <span class="register">HL</span> to set the print position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56012"></span>56012</td>
+<td class="instruction">SUB E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56013"></span>56013</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56015"></span>56015</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56016"></span>56016</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56017"></span>56017</td>
+<td class="instruction">POP IY</td>
+<td class="comment-1" rowspan="1">Restore the message string pointer from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56019"></span>56019</td>
+<td class="instruction">LD A,79</td>
+<td class="comment-1" rowspan="1">Use 79 for the text (bright white ink on blue paper).</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="56021"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="34425.html">PrintMenuItems</a>.
+</div>
+<div class="paragraph">
+This entry point prints any text with the attribute in <span class="register">A</span>, at the position in <span class="register">HL</span>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PrintMessage</td>
+<td class="address-2"><span id="56021"></span>56021</td>
+<td class="instruction">LD (28054),A</td>
+<td class="comment-1" rowspan="1">Write the attribute to *<a href="28043.html#28054">StoredAttribute</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="56024"></span>
+<div class="comments">
+<div class="paragraph">
+Print one character at a time, until the terminator.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PrintMessage_Loop</td>
+<td class="address-2"><span id="56024"></span>56024</td>
+<td class="instruction">LD A,(IY+0)</td>
+<td class="comment-1" rowspan="1">Read the next character in the message string.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56027"></span>56027</td>
+<td class="instruction">CP 36</td>
+<td class="comment-1" rowspan="2">Return if this is the terminator character.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56029"></span>56029</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56030"></span>56030</td>
+<td class="instruction">LD E,A</td>
+<td class="comment-1" rowspan="2">Set the character to print in <span class="register">DE</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56031"></span>56031</td>
+<td class="instruction">LD D,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56033"></span>56033</td>
+<td class="instruction">CALL <a href="56041.html">PrintDoubleHeightCharacter</a></td>
+<td class="comment-1" rowspan="1">Call <a href="56041.html">PrintDoubleHeightCharacter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56036"></span>56036</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Increment the attribute buffer position by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56037"></span>56037</td>
+<td class="instruction">INC IY</td>
+<td class="comment-1" rowspan="1">Increment the message pointer by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56039"></span>56039</td>
+<td class="instruction">JR <a href="55944.html#56024">PrintMessage_Loop</a></td>
+<td class="comment-1" rowspan="1">Loop back round to <a href="55944.html#56024">PrintMessage_Loop</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="55932.html">55932</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#55944">Map</a></td>
+<td class="next">
+Next: <a href="56041.html">56041</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../../asm/DA88.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

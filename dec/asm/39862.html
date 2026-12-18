@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Routine at 39862</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Routine at 39862. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Routine at 39862" />
+<meta property="og:description" content="Flunky: Routine at 39862. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/39862.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/39862.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Routine at 39862",
+"name": "Flunky: Routine at 39862",
+"description": "Flunky: Routine at 39862. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/39862.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 39862"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/39862.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="39845.html">39845</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#39862">Map</a></td>
+<td class="next">
+Next: <a href="39881.html">39881</a>
+</td>
+</tr>
+</table>
+<div class="description">39862: End First Layout Loop</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Layout instruction 239: goes back to the start of the loop set by <a href="39845.html">Layout_StartFirstLoop</a> until all of the passes are complete.
+</div>
+</div>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">B</td>
+<td class="register-desc">Do-not-recalculate-display-buffer-address flag (0)</td>
+</tr>
+<tr>
+<td class="register">IX</td>
+<td class="register-desc">Address of next graphic layout data instruction to process</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Layout_EndFirstLoop</td>
+<td class="address-2"><span id="39862"></span>39862</td>
+<td class="instruction">LD A,(28051)</td>
+<td class="comment-1" rowspan="3">Decrease the number of passes by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39865"></span>39865</td>
+<td class="instruction">DEC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39866"></span>39866</td>
+<td class="instruction">LD (28051),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39869"></span>39869</td>
+<td class="instruction">LD B,0</td>
+<td class="comment-1" rowspan="1">The display buffer address has to be worked out again.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39871"></span>39871</td>
+<td class="instruction">JP Z,<a href="39066.html#39070">Process_Layout_Next</a></td>
+<td class="comment-1" rowspan="3">Jump to <a href="39066.html#39070">Process_Layout_Next</a>, going back to the start of the loop at *<a href="28119.html">GraphicLayoutLoops</a> if there are any passes left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39874"></span>39874</td>
+<td class="instruction">LD IX,(28119)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39878"></span>39878</td>
+<td class="instruction">JP <a href="39066.html#39070">Process_Layout_Next</a></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="39845.html">39845</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#39862">Map</a></td>
+<td class="next">
+Next: <a href="39881.html">39881</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../../asm/9BB6.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

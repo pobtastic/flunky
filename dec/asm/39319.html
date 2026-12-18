@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Routine at 39319</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Routine at 39319. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Routine at 39319" />
+<meta property="og:description" content="Flunky: Routine at 39319. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/39319.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/39319.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Routine at 39319",
+"name": "Flunky: Routine at 39319",
+"description": "Flunky: Routine at 39319. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/39319.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 39319"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/39319.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="39315.html">39315</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#39319">Map</a></td>
+<td class="next">
+Next: <a href="39482.html">39482</a>
+</td>
+</tr>
+</table>
+<div class="description">39319: Shoot Right</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Layout instruction 230: fires Flunky's gun to the right, if Diana has asked for her wig. The shot goes up at an angle. It knocks the wig down if it hits it, and makes it slide away if it only just misses.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Layout_ShootRight</td>
+<td class="address-2"><span id="39319"></span>39319</td>
+<td class="instruction">LD D,1</td>
+<td class="comment-1" rowspan="1">Set <span class="register">D</span> to 1, for right.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="39321"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="39315.html">Layout_ShootLeft</a>.
+</div>
+<div class="paragraph">
+Both directions carry on from here.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Layout_Shoot</td>
+<td class="address-2"><span id="39321"></span>39321</td>
+<td class="instruction">LD A,(52819)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="39664.html">Layout_End</a> if Diana hasn't asked for her wig yet.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39324"></span>39324</td>
+<td class="instruction">BIT 1,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39326"></span>39326</td>
+<td class="instruction">JP Z,<a href="39664.html">Layout_End</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39329"></span>39329</td>
+<td class="instruction">PUSH IX</td>
+<td class="comment-1" rowspan="1">Stash the layout address on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39331"></span>39331</td>
+<td class="instruction">LD IX,(28019)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="39319.html#39346">Layout_Shoot_Fire</a> if Flunky hasn't fired since he last stopped.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39335"></span>39335</td>
+<td class="instruction">BIT 2,(IX+9)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39339"></span>39339</td>
+<td class="instruction">JR Z,<a href="39319.html#39346">Layout_Shoot_Fire</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39341"></span>39341</td>
+<td class="instruction">POP IX</td>
+<td class="comment-1" rowspan="1">Restore the layout address from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39343"></span>39343</td>
+<td class="instruction">JP <a href="39664.html">Layout_End</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="39664.html">Layout_End</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="39346"></span>
+<div class="comments">
+<div class="paragraph">
+Flunky has to stop before he can fire again.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Layout_Shoot_Fire</td>
+<td class="address-2"><span id="39346"></span>39346</td>
+<td class="instruction">LD A,19</td>
+<td class="comment-1" rowspan="3">Set the shots in the layouts at <a href="31049.html#31105">31105</a> and <a href="31049.html#31124">31124</a> to their full length.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39348"></span>39348</td>
+<td class="instruction">LD (31115),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39351"></span>39351</td>
+<td class="instruction">LD (31134),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39354"></span>39354</td>
+<td class="instruction">SET 2,(IX+9)</td>
+<td class="comment-1" rowspan="1">Show that Flunky has fired.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39358"></span>39358</td>
+<td class="instruction">LD A,(IX+1)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="39319.html#39472">Layout_Shoot_Finish</a> if he isn't at the front of the room.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39361"></span>39361</td>
+<td class="instruction">CP 1</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39363"></span>39363</td>
+<td class="instruction">JP NZ,<a href="39319.html#39472">Layout_Shoot_Finish</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39366"></span>39366</td>
+<td class="instruction">LD IY,52797</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IY</span> at <a href="52665.html#52797">StateData_Wig</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39370"></span>39370</td>
+<td class="instruction">LD A,(28042)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="39319.html#39382">Layout_Shoot_TestWig</a> if this isn't Diana's room (6).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39373"></span>39373</td>
+<td class="instruction">CP 6</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39375"></span>39375</td>
+<td class="instruction">JR NZ,<a href="39319.html#39382">Layout_Shoot_TestWig</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39377"></span>39377</td>
+<td class="instruction">PUSH AF</td>
+<td class="comment-1" rowspan="3">Call <a href="37623.html">Call_Guard</a>, keeping the room on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39378"></span>39378</td>
+<td class="instruction">CALL <a href="37623.html">Call_Guard</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39381"></span>39381</td>
+<td class="instruction">POP AF</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="39382"></span>
+<div class="comments">
+<div class="paragraph">
+The shot can only hit the wig if it is in the same room.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Layout_Shoot_TestWig</td>
+<td class="address-2"><span id="39382"></span>39382</td>
+<td class="instruction">CP (IY+0)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="39319.html#39472">Layout_Shoot_Finish</a> if the wig isn't in this room.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39385"></span>39385</td>
+<td class="instruction">JR NZ,<a href="39319.html#39472">Layout_Shoot_Finish</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39387"></span>39387</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the column and the row on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39388"></span>39388</td>
+<td class="instruction">LD HL,52807</td>
+<td class="comment-1" rowspan="2">Point <span class="register">HL</span> at the second set of flags in <a href="52665.html#52797">StateData_Wig</a>, and <span class="register">IX</span> at <a href="52665.html#52905">StateData_Gun</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39391"></span>39391</td>
+<td class="instruction">LD IX,52905</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39395"></span>39395</td>
+<td class="instruction">LD A,(IX+4)</td>
+<td class="comment-1" rowspan="4">Store the distance from the gun up to the wig in <span class="register">E</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39398"></span>39398</td>
+<td class="instruction">SUB (IY+4)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39401"></span>39401</td>
+<td class="instruction">DEC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39402"></span>39402</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39403"></span>39403</td>
+<td class="instruction">LD A,D</td>
+<td class="comment-1" rowspan="3">Jump to <a href="39319.html#39430">Layout_Shoot_TestLeft</a> if the gun is pointing to the left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39404"></span>39404</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39405"></span>39405</td>
+<td class="instruction">JR Z,<a href="39319.html#39430">Layout_Shoot_TestLeft</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="39407"></span>
+<div class="comments">
+<div class="paragraph">
+Compare the distance to the right with the distance upwards.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39407"></span>39407</td>
+<td class="instruction">LD A,(IY+5)</td>
+<td class="comment-1" rowspan="4">Jump to <a href="39319.html#39451">Layout_Shoot_SlideRight</a> if the shot passes just to the left of the wig.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39410"></span>39410</td>
+<td class="instruction">SUB (IX+5)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39413"></span>39413</td>
+<td class="instruction">CP E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39414"></span>39414</td>
+<td class="instruction">JR Z,<a href="39319.html#39451">Layout_Shoot_SlideRight</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39416"></span>39416</td>
+<td class="instruction">INC A</td>
+<td class="comment-1" rowspan="3">Jump to <a href="39319.html#39459">Layout_Shoot_Hit</a> if it hits the wig.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39417"></span>39417</td>
+<td class="instruction">CP E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39418"></span>39418</td>
+<td class="instruction">JR Z,<a href="39319.html#39459">Layout_Shoot_Hit</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39420"></span>39420</td>
+<td class="instruction">INC A</td>
+<td class="comment-1" rowspan="3">Jump to <a href="39319.html#39459">Layout_Shoot_Hit</a> if it hits the wig one column further on.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39421"></span>39421</td>
+<td class="instruction">CP E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39422"></span>39422</td>
+<td class="instruction">JR Z,<a href="39319.html#39459">Layout_Shoot_Hit</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39424"></span>39424</td>
+<td class="instruction">INC A</td>
+<td class="comment-1" rowspan="3">Jump to <a href="39319.html#39455">Layout_Shoot_SlideLeft</a> if it passes just to the right of the wig.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39425"></span>39425</td>
+<td class="instruction">CP E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39426"></span>39426</td>
+<td class="instruction">JR Z,<a href="39319.html#39455">Layout_Shoot_SlideLeft</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39428"></span>39428</td>
+<td class="instruction">JR <a href="39319.html#39469">Layout_Shoot_WakeWig</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="39319.html#39469">Layout_Shoot_WakeWig</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="39430"></span>
+<div class="comments">
+<div class="paragraph">
+Compare the distance to the left with the distance upwards.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Layout_Shoot_TestLeft</td>
+<td class="address-2"><span id="39430"></span>39430</td>
+<td class="instruction">LD A,(IX+5)</td>
+<td class="comment-1" rowspan="4">Jump to <a href="39319.html#39455">Layout_Shoot_SlideLeft</a> if the shot passes just to the right of the wig.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39433"></span>39433</td>
+<td class="instruction">SUB (IY+7)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39436"></span>39436</td>
+<td class="instruction">CP E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39437"></span>39437</td>
+<td class="instruction">JR Z,<a href="39319.html#39455">Layout_Shoot_SlideLeft</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39439"></span>39439</td>
+<td class="instruction">INC A</td>
+<td class="comment-1" rowspan="3">Jump to <a href="39319.html#39459">Layout_Shoot_Hit</a> if it hits the wig.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39440"></span>39440</td>
+<td class="instruction">CP E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39441"></span>39441</td>
+<td class="instruction">JR Z,<a href="39319.html#39459">Layout_Shoot_Hit</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39443"></span>39443</td>
+<td class="instruction">INC A</td>
+<td class="comment-1" rowspan="3">Jump to <a href="39319.html#39459">Layout_Shoot_Hit</a> if it hits the wig one column further on.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39444"></span>39444</td>
+<td class="instruction">CP E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39445"></span>39445</td>
+<td class="instruction">JR Z,<a href="39319.html#39459">Layout_Shoot_Hit</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39447"></span>39447</td>
+<td class="instruction">INC A</td>
+<td class="comment-1" rowspan="3">Jump to <a href="39319.html#39469">Layout_Shoot_WakeWig</a> if it doesn't pass just to the left of the wig.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39448"></span>39448</td>
+<td class="instruction">CP E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39449"></span>39449</td>
+<td class="instruction">JR NZ,<a href="39319.html#39469">Layout_Shoot_WakeWig</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="39451"></span>
+<div class="comments">
+<div class="paragraph">
+The shot passed the left-hand side of the wig.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Layout_Shoot_SlideRight</td>
+<td class="address-2"><span id="39451"></span>39451</td>
+<td class="instruction">SET 2,(HL)</td>
+<td class="comment-1" rowspan="1">Make the wig slide to the right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39453"></span>39453</td>
+<td class="instruction">JR <a href="39319.html#39469">Layout_Shoot_WakeWig</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="39319.html#39469">Layout_Shoot_WakeWig</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="39455"></span>
+<div class="comments">
+<div class="paragraph">
+The shot passed the right-hand side of the wig.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Layout_Shoot_SlideLeft</td>
+<td class="address-2"><span id="39455"></span>39455</td>
+<td class="instruction">SET 3,(HL)</td>
+<td class="comment-1" rowspan="1">Make the wig slide to the left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39457"></span>39457</td>
+<td class="instruction">JR <a href="39319.html#39469">Layout_Shoot_WakeWig</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="39319.html#39469">Layout_Shoot_WakeWig</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="39459"></span>
+<div class="comments">
+<div class="paragraph">
+The shot hit the wig.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Layout_Shoot_Hit</td>
+<td class="address-2"><span id="39459"></span>39459</td>
+<td class="instruction">DEC E</td>
+<td class="comment-1" rowspan="4">Cut both shots short, so that they stop at the wig.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39460"></span>39460</td>
+<td class="instruction">LD A,E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39461"></span>39461</td>
+<td class="instruction">LD (31115),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39464"></span>39464</td>
+<td class="instruction">LD (31134),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39467"></span>39467</td>
+<td class="instruction">SET 1,(HL)</td>
+<td class="comment-1" rowspan="1">Make the wig fall.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="39469"></span>
+<div class="comments">
+<div class="paragraph">
+<a href="54981.html">Update_Wig</a> uses these flags to choose how the wig reacts.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Layout_Shoot_WakeWig</td>
+<td class="address-2"><span id="39469"></span>39469</td>
+<td class="instruction">SET 4,(HL)</td>
+<td class="comment-1" rowspan="1">Show that the wig has been shot at.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39471"></span>39471</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the column and the row from the stack.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="39472"></span>
+<div class="comments">
+<div class="paragraph">
+Every shot makes a sound, even if it misses.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Layout_Shoot_Finish</td>
+<td class="address-2"><span id="39472"></span>39472</td>
+<td class="instruction">POP IX</td>
+<td class="comment-1" rowspan="1">Restore the layout address from the stack.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="39474"></span>
+<div class="comments">
+<div class="paragraph">
+<audio controls="" src="../../audio/flunky-shot.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../../audio/flunky-shot.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39474"></span>39474</td>
+<td class="instruction">LD A,4</td>
+<td class="comment-1" rowspan="2">Request sound 4 using <a href="55449.html">Set_PendingSound</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39476"></span>39476</td>
+<td class="instruction">CALL <a href="55449.html">Set_PendingSound</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39479"></span>39479</td>
+<td class="instruction">JP <a href="39066.html#39070">Process_Layout_Next</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="39066.html#39070">Process_Layout_Next</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="39315.html">39315</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#39319">Map</a></td>
+<td class="next">
+Next: <a href="39482.html">39482</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../../asm/9997.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

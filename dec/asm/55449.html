@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Routine at 55449</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Routine at 55449. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Routine at 55449" />
+<meta property="og:description" content="Flunky: Routine at 55449. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/55449.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/55449.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Routine at 55449",
+"name": "Flunky: Routine at 55449",
+"description": "Flunky: Routine at 55449. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/55449.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 55449"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/55449.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="55236.html">55236</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#55449">Map</a></td>
+<td class="next">
+Next: <a href="55470.html">55470</a>
+</td>
+</tr>
+</table>
+<div class="description">55449: Set Pending Sound</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="32771.html">Sign_AutographBook</a>, <a href="34284.html">UseMenuOption</a>, <a href="34425.html">PrintMenuItems</a>, <a href="35325.html">End_Game</a>, <a href="37256.html">Script_SelectNextMenuOption</a>, <a href="37376.html">Raise_Portcullis</a>, <a href="37398.html">Lower_Portcullis</a>, <a href="37629.html">Catch_Flunky</a>, <a href="37688.html">Flash_RoomWhite</a>, <a href="39319.html">Layout_ShootRight</a>, <a href="39530.html">Layout_SetSound</a>, <a href="40179.html">Script_LightFireOrBomb</a>, <a href="40350.html">Prepare_Door</a>, <a href="42988.html">Prepare_Shot</a>, <a href="43440.html">Make_GuardFootsteps</a>, <a href="46469.html">Control_Helicopter</a>, <a href="46765.html">Script_DropHelicopter</a>, <a href="46825.html">Land_Helicopter</a>, <a href="46981.html">Slide_WallPanels</a>, <a href="47137.html">Float_Boat</a>, <a href="47795.html">Burn_Fuse</a>, <a href="47837.html">Explode_Paint</a>, <a href="50446.html">Script_SwingCleaver</a>, <a href="52094.html">Script_FeedCorgi</a>, <a href="52144.html">Script_MakeCorgiBark</a>, <a href="53252.html">Script_HitPoloBall</a>, <a href="53998.html">Move_PoloBall</a> and <a href="54399.html">Make_PoloBallSound</a>.
+</div>
+<div class="paragraph">
+Requests a sound, which <a href="55638.html">Play_PendingSound</a> plays once the room has been drawn. Only one sound can be waiting, and sounds with lower numbers are more important.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Set_PendingSound</td>
+<td class="address-2"><span id="55449"></span>55449</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="2">Return if no sound has been requested.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55450"></span>55450</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55451"></span>55451</td>
+<td class="instruction">PUSH DE</td>
+<td class="comment-1" rowspan="1">Stash <span class="register">DE</span> on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55452"></span>55452</td>
+<td class="instruction">LD E,A</td>
+<td class="comment-1" rowspan="1">Store the requested sound in <span class="register">E</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55453"></span>55453</td>
+<td class="instruction">LD A,(28059)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="55449.html#55464">Set_PendingSound_Replace</a> if there is no sound waiting at *<a href="28043.html#28059">PendingSound</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55456"></span>55456</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55457"></span>55457</td>
+<td class="instruction">JR Z,<a href="55449.html#55464">Set_PendingSound_Replace</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="55459"></span>
+<div class="comments">
+<div class="paragraph">
+A sound is already waiting, so keep whichever one has the lower number.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55459"></span>55459</td>
+<td class="instruction">CP E</td>
+<td class="comment-1" rowspan="2">Jump to <a href="55449.html#55464">Set_PendingSound_Replace</a> if the requested sound is at least as important.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55460"></span>55460</td>
+<td class="instruction">JR NC,<a href="55449.html#55464">Set_PendingSound_Replace</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55462"></span>55462</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="1">Restore <span class="register">DE</span> from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55463"></span>55463</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="55464"></span>
+<div class="comments">
+<div class="paragraph">
+The requested sound replaces any other.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Set_PendingSound_Replace</td>
+<td class="address-2"><span id="55464"></span>55464</td>
+<td class="instruction">LD A,E</td>
+<td class="comment-1" rowspan="2">Write the requested sound to *<a href="28043.html#28059">PendingSound</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55465"></span>55465</td>
+<td class="instruction">LD (28059),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55468"></span>55468</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="1">Restore <span class="register">DE</span> from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="55469"></span>55469</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="55236.html">55236</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#55449">Map</a></td>
+<td class="next">
+Next: <a href="55470.html">55470</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../../asm/D899.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

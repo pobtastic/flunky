@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Routine at 39032</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Routine at 39032. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Routine at 39032" />
+<meta property="og:description" content="Flunky: Routine at 39032. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/39032.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/39032.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Routine at 39032",
+"name": "Flunky: Routine at 39032",
+"description": "Flunky: Routine at 39032. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/39032.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 39032"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/39032.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="38966.html">38966</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#39032">Map</a></td>
+<td class="next">
+Next: <a href="39066.html">39066</a>
+</td>
+</tr>
+</table>
+<div class="description">39032: Draw Entity</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="38966.html">PopulatePrimaryDisplay_LayoutData</a>.
+</div>
+<div class="paragraph">
+Draws one entity into the primary display buffer.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">IX</td>
+<td class="register-desc">Address of complex state data for an entity</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_Entity</td>
+<td class="address-2"><span id="39032"></span>39032</td>
+<td class="instruction">LD E,(IX+2)</td>
+<td class="comment-1" rowspan="2">Fetch the address of the layout for the entity.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39035"></span>39035</td>
+<td class="instruction">LD D,(IX+3)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39038"></span>39038</td>
+<td class="instruction">LD A,(28066)</td>
+<td class="comment-1" rowspan="4">Work out the starting row from the top of the room at *<a href="28063.html#28066">TempStore_RoomDimension_YCoordinateTopEdge</a> and the top edge of the entity.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39041"></span>39041</td>
+<td class="instruction">ADD A,(IX+4)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39044"></span>39044</td>
+<td class="instruction">SUB 100</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39046"></span>39046</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39047"></span>39047</td>
+<td class="instruction">LD A,(28064)</td>
+<td class="comment-1" rowspan="4">Work out the starting column from the left of the room at *<a href="28063.html#28064">TempStore_RoomDimension_XCoordinateLeftEdge</a> and the left edge of the entity.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39050"></span>39050</td>
+<td class="instruction">ADD A,(IX+5)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39053"></span>39053</td>
+<td class="instruction">SUB 100</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39055"></span>39055</td>
+<td class="instruction">LD H,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39056"></span>39056</td>
+<td class="instruction">LD (28106),HL</td>
+<td class="comment-1" rowspan="1">Write the base position to *<a href="28102.html#28106">DrawingYCo-Ordinate</a> and *<a href="28102.html#28107">DrawingXCo-Ordinate</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39059"></span>39059</td>
+<td class="instruction">PUSH DE</td>
+<td class="comment-1" rowspan="2">Copy the layout address to <span class="register">IX</span> (using the stack).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39060"></span>39060</td>
+<td class="instruction">POP IX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39062"></span>39062</td>
+<td class="instruction">LD B,0</td>
+<td class="comment-1" rowspan="1">The display buffer address hasn't been worked out yet.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39064"></span>39064</td>
+<td class="instruction">JR <a href="39066.html#39070">Process_Layout_Next</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="39066.html#39070">Process_Layout_Next</a> to draw the layout.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="38966.html">38966</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#39032">Map</a></td>
+<td class="next">
+Next: <a href="39066.html">39066</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../../asm/9878.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

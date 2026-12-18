@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Text at 56935</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Text at 56935. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Text at 56935" />
+<meta property="og:description" content="Flunky: Text at 56935. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/56935.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/56935.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Text at 56935",
+"name": "Flunky: Text at 56935",
+"description": "Flunky: Text at 56935. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/56935.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Text at 56935"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/56935.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-t">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Messages</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="56659.html">56659</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#56935">Map</a></td>
+<td class="next">
+Next: <a href="57220.html">57220</a>
+</td>
+</tr>
+</table>
+<div class="description">56935: Messaging: Italian</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+The Italian messages, which <a href="55944.html">Handler_Messaging</a> finds by counting terminators.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Messaging_Italian</td>
+<td class="address-1"><span id="56935"></span>56935</td>
+<td class="instruction">DEFB 36</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56936"></span>56936</td>
+<td class="instruction">DEFM "FLUNKY, UNA BARCA PER GIOCARE"</td>
+<td class="comment-1" rowspan="1">1: "FLUNKY, UNA BARCA PER GIOCARE".</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56965"></span>56965</td>
+<td class="instruction">DEFB 36</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56966"></span>56966</td>
+<td class="instruction">DEFM "FUORI TEMPO"</td>
+<td class="comment-1" rowspan="1">2: "FUORI TEMPO".</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56977"></span>56977</td>
+<td class="instruction">DEFB 36</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56978"></span>56978</td>
+<td class="instruction">DEFM "*"</td>
+<td class="comment-1" rowspan="1">3: "*".</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56979"></span>56979</td>
+<td class="instruction">DEFB 36</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56980"></span>56980</td>
+<td class="instruction">DEFM "NON VA,  GUARDIA"</td>
+<td class="comment-1" rowspan="1">4: "NON VA,&#160;&#160;GUARDIA".</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56996"></span>56996</td>
+<td class="instruction">DEFB 36</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56997"></span>56997</td>
+<td class="instruction">DEFM "EVVIVA ! UNA PORTAEREI"</td>
+<td class="comment-1" rowspan="1">5: "EVVIVA ! UNA PORTAEREI".</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57019"></span>57019</td>
+<td class="instruction">DEFB 36</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57020"></span>57020</td>
+<td class="instruction">DEFM "FLUNKY, VOGLIO DELLE LENTIGGINI"</td>
+<td class="comment-1" rowspan="1">6: "FLUNKY, VOGLIO DELLE LENTIGGINI".</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57051"></span>57051</td>
+<td class="instruction">DEFB 36</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57052"></span>57052</td>
+<td class="instruction">DEFM "VAI ACCENDI IL FUOCO DEI CAMINI"</td>
+<td class="comment-1" rowspan="1">7: "VAI ACCENDI IL FUOCO DEI CAMINI".</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57083"></span>57083</td>
+<td class="instruction">DEFB 36</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57084"></span>57084</td>
+<td class="instruction">DEFM "*"</td>
+<td class="comment-1" rowspan="1">8: "*".</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57085"></span>57085</td>
+<td class="instruction">DEFB 36</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57086"></span>57086</td>
+<td class="instruction">DEFM "FLUNKY, VOGLIO I MIEI CORGI"</td>
+<td class="comment-1" rowspan="1">9: "FLUNKY, VOGLIO I MIEI CORGI".</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57113"></span>57113</td>
+<td class="instruction">DEFB 36</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57114"></span>57114</td>
+<td class="instruction">DEFM "FLUNKY ESANIME"</td>
+<td class="comment-1" rowspan="1">10: "FLUNKY ESANIME".</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57128"></span>57128</td>
+<td class="instruction">DEFB 36</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57129"></span>57129</td>
+<td class="instruction">DEFM "FLUNKY, VOGLIO LE PALLE DA POLO"</td>
+<td class="comment-1" rowspan="1">11: "FLUNKY, VOGLIO LE PALLE DA POLO".</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57160"></span>57160</td>
+<td class="instruction">DEFB 36</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57161"></span>57161</td>
+<td class="instruction">DEFM "POSIZIONA LA PALLA PER GIOCARE"</td>
+<td class="comment-1" rowspan="1">12: "POSIZIONA LA PALLA PER GIOCARE".</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57191"></span>57191</td>
+<td class="instruction">DEFB 36</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57192"></span>57192</td>
+<td class="instruction">DEFM "FLUNKY, PORTAMI LA PERRUCCA"</td>
+<td class="comment-1" rowspan="1">13: "FLUNKY, PORTAMI LA PERRUCCA".</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57219"></span>57219</td>
+<td class="instruction">DEFB 36</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="56659.html">56659</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#56935">Map</a></td>
+<td class="next">
+Next: <a href="57220.html">57220</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../../asm/DE67.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

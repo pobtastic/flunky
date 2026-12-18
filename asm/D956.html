@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Routine at D956</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Routine at D956. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Routine at D956" />
+<meta property="og:description" content="Flunky: Routine at D956. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/D956.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/D956.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Routine at D956",
+"name": "Flunky: Routine at D956",
+"description": "Flunky: Routine at D956. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/D956.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at D956"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/D956.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="D8AE.html">D8AE</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#d956">Map</a></td>
+<td class="next">
+Next: <a href="D9B6.html">D9B6</a>
+</td>
+</tr>
+</table>
+<div class="description">D956: Play Pending Sound</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="8003.html">Sign_AutographBook</a>, <a href="85EC.html">UseMenuOption</a>, <a href="8679.html">PrintMenuItems</a>, <a href="882B.html">GameStart</a>, <a href="89FD.html">End_Game</a> and <a href="9338.html">Flash_RoomWhite</a>.
+</div>
+<div class="paragraph">
+Plays the sound at *<a href="6D8B.html#6d9b">PendingSound</a>, if there is one, using its entry in the table at <a href="D8AE.html#d8af">D8AF</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Play_PendingSound</td>
+<td class="address-2"><span id="d956"></span>D956</td>
+<td class="instruction">LD A,($6D9B)</td>
+<td class="comment-1" rowspan="3">Return if no sound has been requested.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d959"></span>D959</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d95a"></span>D95A</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d95b"></span>D95B</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="1">Sounds are numbered from 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d95c"></span>D95C</td>
+<td class="instruction">PUSH IX</td>
+<td class="comment-1" rowspan="1">Stash <span class="register">IX</span> on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d95e"></span>D95E</td>
+<td class="instruction">LD IX,$D8AF</td>
+<td class="comment-1" rowspan="7">Point <span class="register">IX</span> at the entry for the sound, which uses eight bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d962"></span>D962</td>
+<td class="instruction">ADD A,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d963"></span>D963</td>
+<td class="instruction">ADD A,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d964"></span>D964</td>
+<td class="instruction">ADD A,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d965"></span>D965</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d966"></span>D966</td>
+<td class="instruction">LD B,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d968"></span>D968</td>
+<td class="instruction">ADD IX,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d96a"></span>D96A</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="2">Clear *<a href="6D8B.html#6d9b">PendingSound</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d96b"></span>D96B</td>
+<td class="instruction">LD ($6D9B),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d96e"></span>D96E</td>
+<td class="instruction">LD C,(IX+$00)</td>
+<td class="comment-1" rowspan="1">Fetch the number of passes.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d971"></span>
+<div class="comments">
+<div class="paragraph">
+Every pass starts with the same length of pulse.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Play_PendingSound_Pass_Loop</td>
+<td class="address-2"><span id="d971"></span>D971</td>
+<td class="instruction">LD B,(IX+$01)</td>
+<td class="comment-1" rowspan="1">Fetch the number of pulses in each pass.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d974"></span>D974</td>
+<td class="instruction">LD E,(IX+$02)</td>
+<td class="comment-1" rowspan="2">Fetch the starting lengths of the two halves of a pulse.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d977"></span>D977</td>
+<td class="instruction">LD D,(IX+$03)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d97a"></span>D97A</td>
+<td class="instruction">LD H,(IX+$06)</td>
+<td class="comment-1" rowspan="1">Fetch the high byte of the noise address.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d97d"></span>
+<div class="comments">
+<div class="paragraph">
+One pulse turns the speaker on for a while, and then off again.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Play_PendingSound_Pulse_Loop</td>
+<td class="address-2"><span id="d97d"></span>D97D</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Stash the two counters on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d97e"></span>D97E</td>
+<td class="instruction">LD A,($6DA5)</td>
+<td class="comment-1" rowspan="1">Use the current text attribute as the colour of the border.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d981"></span>D981</td>
+<td class="instruction">SET 4,A</td>
+<td class="comment-1" rowspan="2">Turn on the speaker.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d983"></span>D983</td>
+<td class="instruction">OUT ($FE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d985"></span>D985</td>
+<td class="instruction">LD B,D</td>
+<td class="comment-1" rowspan="3">Wait for the first half of the pulse.</td>
+</tr>
+<tr>
+<td class="asm-label">Play_PendingSound_0</td>
+<td class="address-2"><span id="d986"></span>D986</td>
+<td class="instruction">NOP</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d987"></span>D987</td>
+<td class="instruction">DJNZ <a href="D956.html#d986">Play_PendingSound_0</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d989"></span>D989</td>
+<td class="instruction">BIT 7,H</td>
+<td class="comment-1" rowspan="2">Jump to <a href="D956.html#d99b">Play_PendingSound_SecondHalf</a> if this sound has no noise.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d98b"></span>D98B</td>
+<td class="instruction">JR NZ,<a href="D956.html#d99b">Play_PendingSound_SecondHalf</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d98d"></span>D98D</td>
+<td class="instruction">LD B,(HL)</td>
+<td class="comment-1" rowspan="10">Wait for a time taken from one byte of the ROM, which makes the sound rough.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d98e"></span>D98E</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label">Play_PendingSound_1</td>
+<td class="address-2"><span id="d98f"></span>D98F</td>
+<td class="instruction">BIT 0,(IX+$00)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d993"></span>D993</td>
+<td class="instruction">NOP</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d994"></span>D994</td>
+<td class="instruction">NOP</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d995"></span>D995</td>
+<td class="instruction">NOP</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d996"></span>D996</td>
+<td class="instruction">NOP</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d997"></span>D997</td>
+<td class="instruction">NOP</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d998"></span>D998</td>
+<td class="instruction">NOP</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d999"></span>D999</td>
+<td class="instruction">DJNZ <a href="D956.html#d98f">Play_PendingSound_1</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d99b"></span>
+<div class="comments">
+<div class="paragraph">
+The speaker is off for the second half of the pulse.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Play_PendingSound_SecondHalf</td>
+<td class="address-2"><span id="d99b"></span>D99B</td>
+<td class="instruction">RES 4,A</td>
+<td class="comment-1" rowspan="2">Turn off the speaker.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d99d"></span>D99D</td>
+<td class="instruction">OUT ($FE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d99f"></span>D99F</td>
+<td class="instruction">LD B,E</td>
+<td class="comment-1" rowspan="3">Wait for the second half of the pulse.</td>
+</tr>
+<tr>
+<td class="asm-label">Play_PendingSound_2</td>
+<td class="address-2"><span id="d9a0"></span>D9A0</td>
+<td class="instruction">NOP</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d9a1"></span>D9A1</td>
+<td class="instruction">DJNZ <a href="D956.html#d9a0">Play_PendingSound_2</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d9a3"></span>D9A3</td>
+<td class="instruction">LD A,(IX+$04)</td>
+<td class="comment-1" rowspan="3">Change the length of the first half.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d9a6"></span>D9A6</td>
+<td class="instruction">ADD A,D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d9a7"></span>D9A7</td>
+<td class="instruction">LD D,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d9a8"></span>D9A8</td>
+<td class="instruction">LD A,(IX+$05)</td>
+<td class="comment-1" rowspan="3">Change the length of the second half.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d9ab"></span>D9AB</td>
+<td class="instruction">ADD A,E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d9ac"></span>D9AC</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d9ad"></span>D9AD</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the two counters from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d9ae"></span>D9AE</td>
+<td class="instruction">DJNZ <a href="D956.html#d97d">Play_PendingSound_Pulse_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the pulse counter by one and loop back to <a href="D956.html#d97d">Play_PendingSound_Pulse_Loop</a> until this pass is complete.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d9b0"></span>D9B0</td>
+<td class="instruction">DEC C</td>
+<td class="comment-1" rowspan="2">Decrease the pass counter by one and loop back to <a href="D956.html#d971">Play_PendingSound_Pass_Loop</a> until the sound is complete.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d9b1"></span>D9B1</td>
+<td class="instruction">JR NZ,<a href="D956.html#d971">Play_PendingSound_Pass_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d9b3"></span>D9B3</td>
+<td class="instruction">POP IX</td>
+<td class="comment-1" rowspan="1">Restore <span class="register">IX</span> from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d9b5"></span>D9B5</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="D8AE.html">D8AE</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#d956">Map</a></td>
+<td class="next">
+Next: <a href="D9B6.html">D9B6</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../dec/asm/55638.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

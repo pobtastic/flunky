@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Routine at 47837</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Routine at 47837. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Routine at 47837" />
+<meta property="og:description" content="Flunky: Routine at 47837. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/47837.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/47837.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Routine at 47837",
+"name": "Flunky: Routine at 47837",
+"description": "Flunky: Routine at 47837. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/47837.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 47837"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/47837.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="47795.html">47795</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#47837">Map</a></td>
+<td class="next">
+Next: <a href="47855.html">47855</a>
+</td>
+</tr>
+</table>
+<div class="description">47837: Explode Paint</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="47795.html">Burn_Fuse</a>.
+</div>
+<div class="paragraph">
+Makes the bomb throw the red paint out of its tin.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">IX</td>
+<td class="register-desc">Address of the state data for the bomb</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Explode_Paint</td>
+<td class="address-2"><span id="47837"></span>47837</td>
+<td class="instruction">SET 5,(IX+9)</td>
+<td class="comment-1" rowspan="1">Show that the bomb has exploded in the paint.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47841"></span>
+<div class="comments">
+<div class="paragraph">
+<audio controls="" src="../../audio/hit.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../../audio/hit.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47841"></span>47841</td>
+<td class="instruction">LD A,6</td>
+<td class="comment-1" rowspan="2">Request sound 6 using <a href="55449.html">Set_PendingSound</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47843"></span>47843</td>
+<td class="instruction">CALL <a href="55449.html">Set_PendingSound</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47846"></span>47846</td>
+<td class="instruction">LD IX,44984</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at <a href="44708.html#44984">StateData_TinOfPaint</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47850"></span>47850</td>
+<td class="instruction">LD BC,45926</td>
+<td class="comment-1" rowspan="1">Use the layout for the spray of paint, at <a href="45926.html">GraphicLayout_RedPaint</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47853"></span>47853</td>
+<td class="instruction">JR <a href="47939.html">Set_Layout</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="47939.html">Set_Layout</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="47795.html">47795</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#47837">Map</a></td>
+<td class="next">
+Next: <a href="47855.html">47855</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../../asm/BADD.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

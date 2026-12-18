@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Routine at B9EB</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Routine at B9EB. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Routine at B9EB" />
+<meta property="og:description" content="Flunky: Routine at B9EB. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/B9EB.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/B9EB.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Routine at B9EB",
+"name": "Flunky: Routine at B9EB",
+"description": "Flunky: Routine at B9EB. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/B9EB.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at B9EB"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/B9EB.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="B9AF.html">B9AF</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#b9eb">Map</a></td>
+<td class="next">
+Next: <a href="BA02.html">BA02</a>
+</td>
+</tr>
+</table>
+<div class="description">B9EB: Run Script: Fergie</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="882B.html">GameStart</a>.
+</div>
+<div class="paragraph">
+Processes the script up to the next layout, using the position at <a href="B9AD.html">ScriptPosition_Fergie</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Run_Script_Fergie</td>
+<td class="address-2"><span id="b9eb"></span>B9EB</td>
+<td class="instruction">LD IX,$AF64</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at <a href="AEA4.html#af64">StateData_Fergie</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b9ef"></span>B9EF</td>
+<td class="instruction">LD HL,($B9AD)</td>
+<td class="comment-1" rowspan="2">Continue from the position at <a href="B9AD.html">ScriptPosition_Fergie</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b9f2"></span>B9F2</td>
+<td class="instruction">LD ($6DC4),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b9f5"></span>B9F5</td>
+<td class="instruction">CALL <a href="B9EB.html#b9ff">Run_Script_Fergie_Next</a></td>
+<td class="comment-1" rowspan="1">Call <a href="B9EB.html#b9ff">Run_Script_Fergie_Next</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b9f8"></span>B9F8</td>
+<td class="instruction">LD HL,($6DC4)</td>
+<td class="comment-1" rowspan="2">Save the new position at <a href="B9AD.html">ScriptPosition_Fergie</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b9fb"></span>B9FB</td>
+<td class="instruction">LD ($B9AD),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b9fe"></span>B9FE</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="asm-label">Run_Script_Fergie_Next</td>
+<td class="address-2"><span id="b9ff"></span>B9FF</td>
+<td class="instruction">JP <a href="9CCE.html">AdvanceScriptInstruction</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="9CCE.html">AdvanceScriptInstruction</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="B9AF.html">B9AF</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#b9eb">Map</a></td>
+<td class="next">
+Next: <a href="BA02.html">BA02</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../dec/asm/47595.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

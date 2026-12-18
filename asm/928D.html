@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Routine at 928D</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Routine at 928D. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Routine at 928D" />
+<meta property="og:description" content="Flunky: Routine at 928D. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/928D.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/928D.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Routine at 928D",
+"name": "Flunky: Routine at 928D",
+"description": "Flunky: Routine at 928D. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/928D.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 928D"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/928D.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="9279.html">9279</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#928d">Map</a></td>
+<td class="next">
+Next: <a href="92B5.html">92B5</a>
+</td>
+</tr>
+</table>
+<div class="description">928D: Add Time Bonus</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="8003.html">Sign_AutographBook</a>, <a href="B934.html">Script_MakeAndrewSpeak</a>, <a href="BA10.html">Script_UpdateFergie</a>, <a href="CF80.html">Script_UpdateCharles</a> and <a href="D4D2.html">Update_Diana</a>.
+</div>
+<div class="paragraph">
+Stops the timer once a task is complete, and adds the time left to the score with a bonus of 03E8.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Add_TimeBonus</td>
+<td class="address-2"><span id="928d"></span>928D</td>
+<td class="instruction">PUSH IX</td>
+<td class="comment-1" rowspan="2">Stash the entity address and the script pointer on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="928f"></span>928F</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9290"></span>9290</td>
+<td class="instruction">LD HL,($6D84)</td>
+<td class="comment-1" rowspan="4">Add 03E8 to the time left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9293"></span>9293</td>
+<td class="instruction">LD DE,$03E8</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9296"></span>9296</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9297"></span>9297</td>
+<td class="instruction">LD ($6D84),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="929a"></span>929A</td>
+<td class="instruction">CALL <a href="9259.html">Update_TimerDisplay</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9259.html">Update_TimerDisplay</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="929d"></span>929D</td>
+<td class="instruction">LD DE,($6D86)</td>
+<td class="comment-1" rowspan="3">Add the result to the score at *<a href="6D86.html">Score</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="92a1"></span>92A1</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="92a2"></span>92A2</td>
+<td class="instruction">LD ($6D86),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="92a5"></span>92A5</td>
+<td class="instruction">LD IX,$6DE0</td>
+<td class="comment-1" rowspan="2">Call <a href="92CE.html">Convert_NumberToDigits</a> to write the digits of the score to <a href="6DE0.html">ScoreDigits</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="92a9"></span>92A9</td>
+<td class="instruction">CALL <a href="92CE.html">Convert_NumberToDigits</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="92ac"></span>92AC</td>
+<td class="instruction">LD HL,$6D83</td>
+<td class="comment-1" rowspan="2">Show that the timer has stopped.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="92af"></span>92AF</td>
+<td class="instruction">RES 4,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="92b1"></span>92B1</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="2">Restore the script pointer and the entity address from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="92b2"></span>92B2</td>
+<td class="instruction">POP IX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="92b4"></span>92B4</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="9279.html">9279</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#928d">Map</a></td>
+<td class="next">
+Next: <a href="92B5.html">92B5</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../dec/asm/37517.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

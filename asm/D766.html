@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Routine at D766</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Routine at D766. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Routine at D766" />
+<meta property="og:description" content="Flunky: Routine at D766. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/D766.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/D766.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Routine at D766",
+"name": "Flunky: Routine at D766",
+"description": "Flunky: Routine at D766. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/D766.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at D766"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/D766.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="D737.html">D737</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#d766">Map</a></td>
+<td class="next">
+Next: <a href="D797.html">D797</a>
+</td>
+</tr>
+</table>
+<div class="description">D766: Move Wig Right</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Script instruction 4C: moves the wig one character to the right, and on to the next room if it has reached the edge.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Script_MoveWigRight</td>
+<td class="address-2"><span id="d766"></span>D766</td>
+<td class="instruction">LD A,($6DA4)</td>
+<td class="comment-1" rowspan="2">Store the right-hand edge of the room in <span class="register">E</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d769"></span>D769</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d76a"></span>D76A</td>
+<td class="instruction">LD A,($6D8A)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="D766.html#d77a">Script_MoveWigRight_InView</a> if the player can see this room.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d76d"></span>D76D</td>
+<td class="instruction">CP (IX+$00)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d770"></span>D770</td>
+<td class="instruction">JR Z,<a href="D766.html#d77a">Script_MoveWigRight_InView</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d772"></span>D772</td>
+<td class="instruction">LD A,(IX+$07)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="D766.html#d78e">Script_MoveWigRight_Move</a> if the wig hasn't reached the edge.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d775"></span>D775</td>
+<td class="instruction">CP E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d776"></span>D776</td>
+<td class="instruction">JR C,<a href="D766.html#d78e">Script_MoveWigRight_Move</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d778"></span>D778</td>
+<td class="instruction">JR <a href="D766.html#d780">Script_MoveWigRight_NextRoom</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="D766.html#d780">Script_MoveWigRight_NextRoom</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d77a"></span>
+<div class="comments">
+<div class="paragraph">
+The player can see this room, so let the wig go all the way out of view.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Script_MoveWigRight_InView</td>
+<td class="address-2"><span id="d77a"></span>D77A</td>
+<td class="instruction">LD A,(IX+$05)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="D766.html#d78e">Script_MoveWigRight_Move</a> unless the wig has gone completely past the edge.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d77d"></span>D77D</td>
+<td class="instruction">CP E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d77e"></span>D77E</td>
+<td class="instruction">JR C,<a href="D766.html#d78e">Script_MoveWigRight_Move</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d780"></span>
+<div class="comments">
+<div class="paragraph">
+The wig carries on into the room on the right, unless there isn't one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Script_MoveWigRight_NextRoom</td>
+<td class="address-2"><span id="d780"></span>D780</td>
+<td class="instruction">LD A,(IX+$00)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="9CCE.html">AdvanceScriptInstruction</a> if this is the last room (06).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d783"></span>D783</td>
+<td class="instruction">CP $06</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d785"></span>D785</td>
+<td class="instruction">JP Z,<a href="9CCE.html">AdvanceScriptInstruction</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d788"></span>D788</td>
+<td class="instruction">CALL <a href="97F0.html#97f6">Find_RoomOnRight_OfEntity</a></td>
+<td class="comment-1" rowspan="1">Call <a href="97F0.html#97f6">Find_RoomOnRight_OfEntity</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d78b"></span>D78B</td>
+<td class="instruction">CALL <a href="9777.html#9781">Enter_RoomOnRight_SetPosition</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9777.html#9781">Enter_RoomOnRight_SetPosition</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d78e"></span>
+<div class="comments">
+<div class="paragraph">
+The wig still moves when it has just changed rooms.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Script_MoveWigRight_Move</td>
+<td class="address-2"><span id="d78e"></span>D78E</td>
+<td class="instruction">INC (IX+$05)</td>
+<td class="comment-1" rowspan="2">Move the wig right by one character.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d791"></span>D791</td>
+<td class="instruction">INC (IX+$07)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d794"></span>D794</td>
+<td class="instruction">JP <a href="9CCE.html">AdvanceScriptInstruction</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="9CCE.html">AdvanceScriptInstruction</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="D737.html">D737</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#d766">Map</a></td>
+<td class="next">
+Next: <a href="D797.html">D797</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../dec/asm/55142.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

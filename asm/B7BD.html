@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Routine at B7BD</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Routine at B7BD. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Routine at B7BD" />
+<meta property="og:description" content="Flunky: Routine at B7BD. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/B7BD.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/B7BD.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Routine at B7BD",
+"name": "Flunky: Routine at B7BD",
+"description": "Flunky: Routine at B7BD. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/B7BD.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at B7BD"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/B7BD.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="B785.html">B785</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#b7bd">Map</a></td>
+<td class="next">
+Next: <a href="B821.html">B821</a>
+</td>
+</tr>
+</table>
+<div class="description">B7BD: Float Boats</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="882B.html">GameStart</a>.
+</div>
+<div class="paragraph">
+Floats the tugboat to the right, once it has been put in the water in room 0A. It pushes the aircraft carrier along when it reaches it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Float_Boats</td>
+<td class="address-2"><span id="b7bd"></span>B7BD</td>
+<td class="instruction">LD IX,$AFD0</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at <a href="AEA4.html#afd0">StateData_Tugboat</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b7c1"></span>B7C1</td>
+<td class="instruction">LD IY,$AFA0</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IY</span> at <a href="AEA4.html#afa0">StateData_AircraftCarrier</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b7c5"></span>B7C5</td>
+<td class="instruction">BIT 4,(IX+$0A)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="B821.html#b861">Float_Boat_Stop</a> if Flunky is carrying the tugboat.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b7c9"></span>B7C9</td>
+<td class="instruction">JP NZ,<a href="B821.html#b861">Float_Boat_Stop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b7cc"></span>B7CC</td>
+<td class="instruction">BIT 4,(IY+$0A)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="B821.html#b861">Float_Boat_Stop</a> if Flunky is carrying the aircraft carrier.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b7d0"></span>B7D0</td>
+<td class="instruction">JP NZ,<a href="B821.html#b861">Float_Boat_Stop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b7d3"></span>B7D3</td>
+<td class="instruction">LD A,($6DA9)</td>
+<td class="comment-1" rowspan="1">Fetch the counter at *<a href="6DA7.html#6da9">6DA9</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b7d6"></span>B7D6</td>
+<td class="instruction">XOR %00000001</td>
+<td class="comment-1" rowspan="1">Flip bit 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b7d8"></span>B7D8</td>
+<td class="instruction">LD ($6DA9),A</td>
+<td class="comment-1" rowspan="1">Save the counter.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b7db"></span>B7DB</td>
+<td class="instruction">RET NZ</td>
+<td class="comment-1" rowspan="1">Return on every other go.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b7dc"></span>B7DC</td>
+<td class="instruction">BIT 2,(IY+$0A)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="B7BD.html#b7ff">Float_Boats_Carrier</a> if the aircraft carrier is already moving.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b7e0"></span>B7E0</td>
+<td class="instruction">JR NZ,<a href="B7BD.html#b7ff">Float_Boats_Carrier</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b7e2"></span>B7E2</td>
+<td class="instruction">LD A,(IX+$07)</td>
+<td class="comment-1" rowspan="4">Jump to <a href="B7BD.html#b806">Float_Boats_First</a> if the tugboat isn't right next to it.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b7e5"></span>B7E5</td>
+<td class="instruction">INC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b7e6"></span>B7E6</td>
+<td class="instruction">CP (IY+$05)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b7e9"></span>B7E9</td>
+<td class="instruction">JR NZ,<a href="B7BD.html#b806">Float_Boats_First</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b7eb"></span>B7EB</td>
+<td class="instruction">LD A,(IX+$01)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="B7BD.html#b806">Float_Boats_First</a> if they are at different depths.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b7ee"></span>B7EE</td>
+<td class="instruction">CP (IY+$01)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b7f1"></span>B7F1</td>
+<td class="instruction">JR NZ,<a href="B7BD.html#b806">Float_Boats_First</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b7f3"></span>B7F3</td>
+<td class="instruction">LD A,(IX+$00)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="B7BD.html#b806">Float_Boats_First</a> if they are in different rooms.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b7f6"></span>B7F6</td>
+<td class="instruction">CP (IY+$00)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b7f9"></span>B7F9</td>
+<td class="instruction">JR NZ,<a href="B7BD.html#b806">Float_Boats_First</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b7fb"></span>B7FB</td>
+<td class="instruction">SET 2,(IY+$0A)</td>
+<td class="comment-1" rowspan="1">Show that the aircraft carrier is moving.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b7ff"></span>
+<div class="comments">
+<div class="paragraph">
+Move the aircraft carrier first.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Float_Boats_Carrier</td>
+<td class="address-2"><span id="b7ff"></span>B7FF</td>
+<td class="instruction">LD IX,$AFA0</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at <a href="AEA4.html#afa0">StateData_AircraftCarrier</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b803"></span>B803</td>
+<td class="instruction">CALL <a href="B821.html">Float_Boat</a></td>
+<td class="comment-1" rowspan="1">Call <a href="B821.html">Float_Boat</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b806"></span>
+<div class="comments">
+<div class="paragraph">
+Now move the tugboat, or start it if Flunky has put it in the water.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Float_Boats_First</td>
+<td class="address-2"><span id="b806"></span>B806</td>
+<td class="instruction">LD IX,$AFD0</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at <a href="AEA4.html#afd0">StateData_Tugboat</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b80a"></span>B80A</td>
+<td class="instruction">BIT 2,(IX+$0A)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="B821.html">Float_Boat</a> if it is already moving.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b80e"></span>B80E</td>
+<td class="instruction">JR NZ,<a href="B821.html">Float_Boat</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b810"></span>B810</td>
+<td class="instruction">LD A,(IX+$00)</td>
+<td class="comment-1" rowspan="3">Return if it isn't in room 0A.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b813"></span>B813</td>
+<td class="instruction">CP $0A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b815"></span>B815</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b816"></span>B816</td>
+<td class="instruction">LD A,(IX+$01)</td>
+<td class="comment-1" rowspan="3">Return if it isn't in the water, at depth 02.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b819"></span>B819</td>
+<td class="instruction">CP $02</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b81b"></span>B81B</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b81c"></span>B81C</td>
+<td class="instruction">SET 2,(IX+$0A)</td>
+<td class="comment-1" rowspan="1">Show that it is moving.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b820"></span>B820</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="B785.html">B785</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#b7bd">Map</a></td>
+<td class="next">
+Next: <a href="B821.html">B821</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../dec/asm/47037.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Routine at A221</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Routine at A221. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Routine at A221" />
+<meta property="og:description" content="Flunky: Routine at A221. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/A221.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/A221.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Routine at A221",
+"name": "Flunky: Routine at A221",
+"description": "Flunky: Routine at A221. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/A221.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at A221"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/A221.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="A1E0.html">A1E0</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#a221">Map</a></td>
+<td class="next">
+Next: <a href="A2DB.html">A2DB</a>
+</td>
+</tr>
+</table>
+<div class="description">A221: Find Route To Room</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="A6A8.html">Update_Guard</a> and <a href="C9DB.html">Update_Corgi</a>.
+</div>
+<div class="paragraph">
+Searches outwards from the room that an entity is in, until it reaches the one that it wants. Rooms that have been reached are kept in the buffer at <a href="A1E0.html">RouteBuffer</a>, each with the first direction to take to get there.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">Room to find</td>
+</tr>
+<tr>
+<td class="register">IX</td>
+<td class="register-desc">Address of the state data for the entity</td>
+</tr>
+</table>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">Direction to take: 1 for right, 2 for left, 4 for a door at the front, 8 for a door at the back, or $FF if there is no route</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Find_RouteToRoom</td>
+<td class="address-2"><span id="a221"></span>A221</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="2">Stash the script pointer and the entity address on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a222"></span>A222</td>
+<td class="instruction">PUSH IX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a224"></span>A224</td>
+<td class="instruction">LD E,A</td>
+<td class="comment-1" rowspan="1">Store the room to find in <span class="register">E</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a225"></span>A225</td>
+<td class="instruction">LD A,(IX+$00)</td>
+<td class="comment-1" rowspan="2">Store the room that the entity is in, in <span class="register">D</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a228"></span>A228</td>
+<td class="instruction">LD D,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a229"></span>A229</td>
+<td class="instruction">LD HL,$A1E0</td>
+<td class="comment-1" rowspan="4">Mark the start of the buffer with two FF bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a22c"></span>A22C</td>
+<td class="instruction">LD (HL),$FF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a22e"></span>A22E</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a22f"></span>A22F</td>
+<td class="instruction">LD (HL),$FF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a231"></span>A231</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="3">Write the starting room as the first one reached.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a232"></span>A232</td>
+<td class="instruction">LD (HL),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a233"></span>A233</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a234"></span>
+<div class="comments">
+<div class="paragraph">
+Look at the rooms that can be reached directly.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a234"></span>A234</td>
+<td class="instruction">CALL <a href="9812.html#981b">Find_RoomOnLeft_0</a></td>
+<td class="comment-1" rowspan="1">Find the room on the left using <a href="9812.html#981b">Find_RoomOnLeft_0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a237"></span>A237</td>
+<td class="instruction">JR Z,<a href="A221.html#a243">Find_RouteToRoom_Right</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="A221.html#a243">Find_RouteToRoom_Right</a> if there isn't one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a239"></span>A239</td>
+<td class="instruction">LD A,E</td>
+<td class="comment-1" rowspan="4">Jump to <a href="A2F3.html#a2f6">Return_Route_Restore</a> with "left" if it is the room to find.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a23a"></span>A23A</td>
+<td class="instruction">CP B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a23b"></span>A23B</td>
+<td class="instruction">LD A,$02</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a23d"></span>A23D</td>
+<td class="instruction">JP Z,<a href="A2F3.html#a2f6">Return_Route_Restore</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a240"></span>A240</td>
+<td class="instruction">CALL <a href="A2DB.html">Add_RoomToRoute</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A2DB.html">Add_RoomToRoute</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a243"></span>
+<div class="comments">
+<div class="paragraph">
+Try the room on the right.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Find_RouteToRoom_Right</td>
+<td class="address-2"><span id="a243"></span>A243</td>
+<td class="instruction">CALL <a href="97F0.html#97f9">Find_RoomOnRight_0</a></td>
+<td class="comment-1" rowspan="1">Find the room on the right using <a href="97F0.html#97f9">Find_RoomOnRight_0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a246"></span>A246</td>
+<td class="instruction">JR Z,<a href="A221.html#a252">Find_RouteToRoom_BackDoor</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="A221.html#a252">Find_RouteToRoom_BackDoor</a> if there isn't one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a248"></span>A248</td>
+<td class="instruction">LD A,E</td>
+<td class="comment-1" rowspan="4">Jump to <a href="A2F3.html#a2f6">Return_Route_Restore</a> with "right" if it is the room to find.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a249"></span>A249</td>
+<td class="instruction">CP B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a24a"></span>A24A</td>
+<td class="instruction">LD A,$01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a24c"></span>A24C</td>
+<td class="instruction">JP Z,<a href="A2F3.html#a2f6">Return_Route_Restore</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a24f"></span>A24F</td>
+<td class="instruction">CALL <a href="A2DB.html">Add_RoomToRoute</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A2DB.html">Add_RoomToRoute</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a252"></span>
+<div class="comments">
+<div class="paragraph">
+Try a door at the back.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Find_RouteToRoom_BackDoor</td>
+<td class="address-2"><span id="a252"></span>A252</td>
+<td class="instruction">CALL <a href="97F0.html">Find_RoomOnRight</a></td>
+<td class="comment-1" rowspan="1">Find the room through a door at the back using <a href="97F0.html">Find_RoomOnRight</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a255"></span>A255</td>
+<td class="instruction">JR Z,<a href="A221.html#a261">Find_RouteToRoom_FrontDoor</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="A221.html#a261">Find_RouteToRoom_FrontDoor</a> if there isn't one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a257"></span>A257</td>
+<td class="instruction">LD A,E</td>
+<td class="comment-1" rowspan="4">Jump to <a href="A2F3.html#a2f6">Return_Route_Restore</a> with "back door" if it is the room to find.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a258"></span>A258</td>
+<td class="instruction">CP B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a259"></span>A259</td>
+<td class="instruction">LD A,$08</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a25b"></span>A25B</td>
+<td class="instruction">JP Z,<a href="A2F3.html#a2f6">Return_Route_Restore</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a25e"></span>A25E</td>
+<td class="instruction">CALL <a href="A2DB.html">Add_RoomToRoute</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A2DB.html">Add_RoomToRoute</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a261"></span>
+<div class="comments">
+<div class="paragraph">
+Try a door at the front.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Find_RouteToRoom_FrontDoor</td>
+<td class="address-2"><span id="a261"></span>A261</td>
+<td class="instruction">CALL <a href="9812.html">Find_RoomOnLeft</a></td>
+<td class="comment-1" rowspan="1">Find the room through a door at the front using <a href="9812.html">Find_RoomOnLeft</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a264"></span>A264</td>
+<td class="instruction">JR Z,<a href="A221.html#a270">Find_RouteToRoom_Search</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="A221.html#a270">Find_RouteToRoom_Search</a> if there isn't one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a266"></span>A266</td>
+<td class="instruction">LD A,E</td>
+<td class="comment-1" rowspan="4">Jump to <a href="A2F3.html#a2f6">Return_Route_Restore</a> with "front door" if it is the room to find.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a267"></span>A267</td>
+<td class="instruction">CP B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a268"></span>A268</td>
+<td class="instruction">LD A,$04</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a26a"></span>A26A</td>
+<td class="instruction">JP Z,<a href="A2F3.html#a2f6">Return_Route_Restore</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a26d"></span>A26D</td>
+<td class="instruction">CALL <a href="A2DB.html">Add_RoomToRoute</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A2DB.html">Add_RoomToRoute</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a270"></span>
+<div class="comments">
+<div class="paragraph">
+Now look at the neighbours of each room in the buffer. They keep the direction of the room that led to them.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Find_RouteToRoom_Search</td>
+<td class="address-2"><span id="a270"></span>A270</td>
+<td class="instruction">LD IX,$A1E3</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the first direction in the buffer.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a274"></span>
+<div class="comments">
+<div class="paragraph">
+Search from this room, trying each way out of it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Find_RouteToRoom_Search_Loop</td>
+<td class="address-2"><span id="a274"></span>A274</td>
+<td class="instruction">LD D,(IX+$01)</td>
+<td class="comment-1" rowspan="1">Fetch the next room to search from.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a277"></span>A277</td>
+<td class="instruction">CALL <a href="9812.html#981b">Find_RoomOnLeft_0</a></td>
+<td class="comment-1" rowspan="1">Find the room on the left using <a href="9812.html#981b">Find_RoomOnLeft_0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a27a"></span>A27A</td>
+<td class="instruction">JR Z,<a href="A221.html#a28c">Find_RouteToRoom_Search_Right</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="A221.html#a28c">Find_RouteToRoom_Search_Right</a> if there isn't one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a27c"></span>A27C</td>
+<td class="instruction">LD A,E</td>
+<td class="comment-1" rowspan="3">Jump to <a href="A2F3.html">Return_Route</a> if it is the room to find.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a27d"></span>A27D</td>
+<td class="instruction">CP B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a27e"></span>A27E</td>
+<td class="instruction">JP Z,<a href="A2F3.html">Return_Route</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a281"></span>A281</td>
+<td class="instruction">CALL <a href="A2E3.html">Test_RoomOnRoute</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A2E3.html">Test_RoomOnRoute</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a284"></span>A284</td>
+<td class="instruction">JR Z,<a href="A221.html#a28c">Find_RouteToRoom_Search_Right</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="A221.html#a28c">Find_RouteToRoom_Search_Right</a> if it has been reached already.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a286"></span>A286</td>
+<td class="instruction">LD A,(IX+$00)</td>
+<td class="comment-1" rowspan="2">Add it to the buffer using <a href="A2DB.html">Add_RoomToRoute</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a289"></span>A289</td>
+<td class="instruction">CALL <a href="A2DB.html">Add_RoomToRoute</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a28c"></span>
+<div class="comments">
+<div class="paragraph">
+Try the room on the right.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Find_RouteToRoom_Search_Right</td>
+<td class="address-2"><span id="a28c"></span>A28C</td>
+<td class="instruction">CALL <a href="97F0.html#97f9">Find_RoomOnRight_0</a></td>
+<td class="comment-1" rowspan="1">Find the room on the right using <a href="97F0.html#97f9">Find_RoomOnRight_0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a28f"></span>A28F</td>
+<td class="instruction">JR Z,<a href="A221.html#a2a1">Find_RouteToRoom_Search_BackDoor</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="A221.html#a2a1">Find_RouteToRoom_Search_BackDoor</a> if there isn't one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a291"></span>A291</td>
+<td class="instruction">LD A,E</td>
+<td class="comment-1" rowspan="3">Jump to <a href="A2F3.html">Return_Route</a> if it is the room to find.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a292"></span>A292</td>
+<td class="instruction">CP B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a293"></span>A293</td>
+<td class="instruction">JP Z,<a href="A2F3.html">Return_Route</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a296"></span>A296</td>
+<td class="instruction">CALL <a href="A2E3.html">Test_RoomOnRoute</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A2E3.html">Test_RoomOnRoute</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a299"></span>A299</td>
+<td class="instruction">JR Z,<a href="A221.html#a2a1">Find_RouteToRoom_Search_BackDoor</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="A221.html#a2a1">Find_RouteToRoom_Search_BackDoor</a> if it has been reached already.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a29b"></span>A29B</td>
+<td class="instruction">LD A,(IX+$00)</td>
+<td class="comment-1" rowspan="2">Add it to the buffer using <a href="A2DB.html">Add_RoomToRoute</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a29e"></span>A29E</td>
+<td class="instruction">CALL <a href="A2DB.html">Add_RoomToRoute</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a2a1"></span>
+<div class="comments">
+<div class="paragraph">
+Try a door at the back.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Find_RouteToRoom_Search_BackDoor</td>
+<td class="address-2"><span id="a2a1"></span>A2A1</td>
+<td class="instruction">CALL <a href="97F0.html">Find_RoomOnRight</a></td>
+<td class="comment-1" rowspan="1">Find the room through a door at the back using <a href="97F0.html">Find_RoomOnRight</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a2a4"></span>A2A4</td>
+<td class="instruction">JR Z,<a href="A221.html#a2b6">Find_RouteToRoom_Search_FrontDoor</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="A221.html#a2b6">Find_RouteToRoom_Search_FrontDoor</a> if there isn't one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a2a6"></span>A2A6</td>
+<td class="instruction">LD A,E</td>
+<td class="comment-1" rowspan="3">Jump to <a href="A2F3.html">Return_Route</a> if it is the room to find.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a2a7"></span>A2A7</td>
+<td class="instruction">CP B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a2a8"></span>A2A8</td>
+<td class="instruction">JP Z,<a href="A2F3.html">Return_Route</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a2ab"></span>A2AB</td>
+<td class="instruction">CALL <a href="A2E3.html">Test_RoomOnRoute</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A2E3.html">Test_RoomOnRoute</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a2ae"></span>A2AE</td>
+<td class="instruction">JR Z,<a href="A221.html#a2b6">Find_RouteToRoom_Search_FrontDoor</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="A221.html#a2b6">Find_RouteToRoom_Search_FrontDoor</a> if it has been reached already.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a2b0"></span>A2B0</td>
+<td class="instruction">LD A,(IX+$00)</td>
+<td class="comment-1" rowspan="2">Add it to the buffer using <a href="A2DB.html">Add_RoomToRoute</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a2b3"></span>A2B3</td>
+<td class="instruction">CALL <a href="A2DB.html">Add_RoomToRoute</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a2b6"></span>
+<div class="comments">
+<div class="paragraph">
+Try a door at the front.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Find_RouteToRoom_Search_FrontDoor</td>
+<td class="address-2"><span id="a2b6"></span>A2B6</td>
+<td class="instruction">CALL <a href="9812.html">Find_RoomOnLeft</a></td>
+<td class="comment-1" rowspan="1">Find the room through a door at the front using <a href="9812.html">Find_RoomOnLeft</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a2b9"></span>A2B9</td>
+<td class="instruction">JR Z,<a href="A221.html#a2cb">Find_RouteToRoom_Search_Next</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="A221.html#a2cb">Find_RouteToRoom_Search_Next</a> if there isn't one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a2bb"></span>A2BB</td>
+<td class="instruction">LD A,E</td>
+<td class="comment-1" rowspan="3">Jump to <a href="A2F3.html">Return_Route</a> if it is the room to find.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a2bc"></span>A2BC</td>
+<td class="instruction">CP B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a2bd"></span>A2BD</td>
+<td class="instruction">JP Z,<a href="A2F3.html">Return_Route</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a2c0"></span>A2C0</td>
+<td class="instruction">CALL <a href="A2E3.html">Test_RoomOnRoute</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A2E3.html">Test_RoomOnRoute</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a2c3"></span>A2C3</td>
+<td class="instruction">JR Z,<a href="A221.html#a2cb">Find_RouteToRoom_Search_Next</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="A221.html#a2cb">Find_RouteToRoom_Search_Next</a> if it has been reached already.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a2c5"></span>A2C5</td>
+<td class="instruction">LD A,(IX+$00)</td>
+<td class="comment-1" rowspan="2">Add it to the buffer using <a href="A2DB.html">Add_RoomToRoute</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a2c8"></span>A2C8</td>
+<td class="instruction">CALL <a href="A2DB.html">Add_RoomToRoute</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a2cb"></span>
+<div class="comments">
+<div class="paragraph">
+None of the ways out led to the right room.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Find_RouteToRoom_Search_Next</td>
+<td class="address-2"><span id="a2cb"></span>A2CB</td>
+<td class="instruction">INC IX</td>
+<td class="comment-1" rowspan="2">Move on to the next room in the buffer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a2cd"></span>A2CD</td>
+<td class="instruction">INC IX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a2cf"></span>A2CF</td>
+<td class="instruction">LD A,(IX+$00)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="A221.html#a274">Find_RouteToRoom_Search_Loop</a> unless this is the end of the buffer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a2d2"></span>A2D2</td>
+<td class="instruction">CP $FF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a2d4"></span>A2D4</td>
+<td class="instruction">JP NZ,<a href="A221.html#a274">Find_RouteToRoom_Search_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a2d7"></span>A2D7</td>
+<td class="instruction">POP IX</td>
+<td class="comment-1" rowspan="2">Restore the entity address and the script pointer from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a2d9"></span>A2D9</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a2da"></span>A2DA</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="A1E0.html">A1E0</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#a221">Map</a></td>
+<td class="next">
+Next: <a href="A2DB.html">A2DB</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../dec/asm/41505.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

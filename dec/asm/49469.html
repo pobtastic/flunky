@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Routine at 49469</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Routine at 49469. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Routine at 49469" />
+<meta property="og:description" content="Flunky: Routine at 49469. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/49469.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/49469.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Routine at 49469",
+"name": "Flunky: Routine at 49469",
+"description": "Flunky: Routine at 49469. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/49469.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 49469"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/49469.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="49446.html">49446</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#49469">Map</a></td>
+<td class="next">
+Next: <a href="49590.html">49590</a>
+</td>
+</tr>
+</table>
+<div class="description">49469: Update Queen</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Script instruction 55: lets the Queen react to Flunky. The curtains only open while he stands before her, and she asks for her corgis when he first arrives. She signs the book once they are both with her and the book is on the floor in front of the throne.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Script_UpdateQueen</td>
+<td class="address-2"><span id="49469"></span>49469</td>
+<td class="instruction">BIT 0,(IX+9)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="40142.html">AdvanceScriptInstruction</a> if the Queen is busy.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49473"></span>49473</td>
+<td class="instruction">JP NZ,<a href="40142.html">AdvanceScriptInstruction</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49476"></span>49476</td>
+<td class="instruction">LD IY,(28019)</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IY</span> at Flunky.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49480"></span>49480</td>
+<td class="instruction">BIT 1,(IX+10)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="49469.html#49492">Script_UpdateQueen_TestFlunky</a> unless bit 1 of *<span class="register">IX</span>+10 is set.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49484"></span>49484</td>
+<td class="instruction">JR Z,<a href="49469.html#49492">Script_UpdateQueen_TestFlunky</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49486"></span>49486</td>
+<td class="instruction">CALL <a href="49590.html">Show_Queen</a></td>
+<td class="comment-1" rowspan="1">Call <a href="49590.html">Show_Queen</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49489"></span>49489</td>
+<td class="instruction">JP <a href="40142.html">AdvanceScriptInstruction</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="40142.html">AdvanceScriptInstruction</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49492"></span>
+<div class="comments">
+<div class="paragraph">
+Flunky has to stand in front of the throne.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Script_UpdateQueen_TestFlunky</td>
+<td class="address-2"><span id="49492"></span>49492</td>
+<td class="instruction">LD A,(28042)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="49469.html#49584">Script_UpdateQueen_Hide</a> if Flunky isn't in the same room.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49495"></span>49495</td>
+<td class="instruction">CP (IX+0)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49498"></span>49498</td>
+<td class="instruction">JP NZ,<a href="49469.html#49584">Script_UpdateQueen_Hide</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49501"></span>49501</td>
+<td class="instruction">LD A,(IY+5)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="49469.html#49584">Script_UpdateQueen_Hide</a> if he is to the left of the throne.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49504"></span>49504</td>
+<td class="instruction">CP 111</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49506"></span>49506</td>
+<td class="instruction">JP C,<a href="49469.html#49584">Script_UpdateQueen_Hide</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49509"></span>49509</td>
+<td class="instruction">CP 118</td>
+<td class="comment-1" rowspan="2">Jump to <a href="49469.html#49584">Script_UpdateQueen_Hide</a> if he is to the right of the throne.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49511"></span>49511</td>
+<td class="instruction">JP NC,<a href="49469.html#49584">Script_UpdateQueen_Hide</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49514"></span>49514</td>
+<td class="instruction">BIT 4,(IX+10)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="49469.html#49554">Script_UpdateQueen_TestCorgis</a> if she has already asked for her corgis.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49518"></span>49518</td>
+<td class="instruction">JR NZ,<a href="49469.html#49554">Script_UpdateQueen_TestCorgis</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49520"></span>49520</td>
+<td class="instruction">CALL <a href="49590.html">Show_Queen</a></td>
+<td class="comment-1" rowspan="1">Call <a href="49590.html">Show_Queen</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49523"></span>49523</td>
+<td class="instruction">BIT 1,(IY+9)</td>
+<td class="comment-1" rowspan="2">Close the curtains using <a href="49606.html">Hide_Queen</a> if Flunky isn't facing her.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49527"></span>49527</td>
+<td class="instruction">CALL Z,<a href="49606.html">Hide_Queen</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49530"></span>49530</td>
+<td class="instruction">LD DE,1001</td>
+<td class="comment-1" rowspan="2">Start the timer with 1001 using <a href="37497.html">Start_Timer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49533"></span>49533</td>
+<td class="instruction">CALL <a href="37497.html">Start_Timer</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49536"></span>49536</td>
+<td class="instruction">CALL NZ,<a href="49606.html">Hide_Queen</a></td>
+<td class="comment-1" rowspan="1">Close the curtains using <a href="49606.html">Hide_Queen</a> if another task has already been started.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49539"></span>49539</td>
+<td class="instruction">SET 4,(IX+10)</td>
+<td class="comment-1" rowspan="1">Show that she has asked for her corgis.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49543"></span>49543</td>
+<td class="instruction">LD B,9</td>
+<td class="comment-1" rowspan="2">Print message 9 ("Flunky get my doggies") using <a href="49651.html">Print_QueensMessage</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49545"></span>49545</td>
+<td class="instruction">CALL <a href="49651.html">Print_QueensMessage</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49548"></span>49548</td>
+<td class="instruction">LD HL,49378</td>
+<td class="comment-1" rowspan="2">Switch to the script at <a href="49378.html">ScriptData_Queen</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49551"></span>49551</td>
+<td class="instruction">JP <a href="40142.html#40144">ScriptInstruction</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49554"></span>
+<div class="comments">
+<div class="paragraph">
+The Queen has asked for her corgis, so see whether they are both here.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Script_UpdateQueen_TestCorgis</td>
+<td class="address-2"><span id="49554"></span>49554</td>
+<td class="instruction">LD A,(48917)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="49469.html#49584">Script_UpdateQueen_Hide</a> if the first corgi isn't in room 11.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49557"></span>49557</td>
+<td class="instruction">CP 11</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49559"></span>49559</td>
+<td class="instruction">JR NZ,<a href="49469.html#49584">Script_UpdateQueen_Hide</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49561"></span>49561</td>
+<td class="instruction">LD A,(48929)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="49469.html#49584">Script_UpdateQueen_Hide</a> if the second corgi isn't in room 11.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49564"></span>49564</td>
+<td class="instruction">CP 11</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49566"></span>49566</td>
+<td class="instruction">JR NZ,<a href="49469.html#49584">Script_UpdateQueen_Hide</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49568"></span>49568</td>
+<td class="instruction">CALL <a href="49590.html">Show_Queen</a></td>
+<td class="comment-1" rowspan="1">Call <a href="49590.html">Show_Queen</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49571"></span>49571</td>
+<td class="instruction">CALL <a href="49622.html">Test_BookAtThrone</a></td>
+<td class="comment-1" rowspan="1">Call <a href="49622.html">Test_BookAtThrone</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49574"></span>49574</td>
+<td class="instruction">JR NZ,<a href="49469.html#49584">Script_UpdateQueen_Hide</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="49469.html#49584">Script_UpdateQueen_Hide</a> if the book isn't in front of the throne.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49576"></span>49576</td>
+<td class="instruction">LD A,5</td>
+<td class="comment-1" rowspan="3">Sign autograph 5 using <a href="32771.html">Sign_AutographBook</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49578"></span>49578</td>
+<td class="instruction">LD (28076),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49581"></span>49581</td>
+<td class="instruction">JP <a href="32771.html">Sign_AutographBook</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49584"></span>
+<div class="comments">
+<div class="paragraph">
+The Queen has nobody to see, so the curtains close.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Script_UpdateQueen_Hide</td>
+<td class="address-2"><span id="49584"></span>49584</td>
+<td class="instruction">CALL <a href="49606.html">Hide_Queen</a></td>
+<td class="comment-1" rowspan="1">Call <a href="49606.html">Hide_Queen</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49587"></span>49587</td>
+<td class="instruction">JP <a href="40142.html">AdvanceScriptInstruction</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="40142.html">AdvanceScriptInstruction</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="49446.html">49446</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#49469">Map</a></td>
+<td class="next">
+Next: <a href="49590.html">49590</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../../asm/C13D.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

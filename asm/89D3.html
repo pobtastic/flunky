@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Routine at 89D3</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Routine at 89D3. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Routine at 89D3" />
+<meta property="og:description" content="Flunky: Routine at 89D3. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/89D3.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/89D3.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Routine at 89D3",
+"name": "Flunky: Routine at 89D3",
+"description": "Flunky: Routine at 89D3. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/89D3.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 89D3"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/89D3.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="89CE.html">89CE</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#89d3">Map</a></td>
+<td class="next">
+Next: <a href="89F5.html">89F5</a>
+</td>
+</tr>
+</table>
+<div class="description">89D3: Update Timer</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="882B.html">GameStart</a>.
+</div>
+<div class="paragraph">
+Counts down the time left for a task, once in every six goes.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Update_Timer</td>
+<td class="address-2"><span id="89d3"></span>89D3</td>
+<td class="instruction">LD A,($6D83)</td>
+<td class="comment-1" rowspan="3">Return if the timer isn't running.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="89d6"></span>89D6</td>
+<td class="instruction">BIT 4,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="89d8"></span>89D8</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="89d9"></span>89D9</td>
+<td class="instruction">LD HL,($6D84)</td>
+<td class="comment-1" rowspan="4">Jump to <a href="89FD.html#8a01">End_Game_TimeUp</a> if there is no time left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="89dc"></span>89DC</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="89dd"></span>89DD</td>
+<td class="instruction">OR H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="89de"></span>89DE</td>
+<td class="instruction">JP Z,<a href="89FD.html#8a01">End_Game_TimeUp</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="89e1"></span>89E1</td>
+<td class="instruction">LD A,($6DDB)</td>
+<td class="comment-1" rowspan="2">Add one to the delay at *<a href="6DD7.html#6ddb">TimerDelay</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="89e4"></span>89E4</td>
+<td class="instruction">INC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="89e5"></span>89E5</td>
+<td class="instruction">CP $06</td>
+<td class="comment-1" rowspan="2">Jump to <a href="89D3.html#89f1">Update_Timer_SaveDelay</a> if it hasn't reached 06.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="89e7"></span>89E7</td>
+<td class="instruction">JR C,<a href="89D3.html#89f1">Update_Timer_SaveDelay</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="89e9"></span>
+<div class="comments">
+<div class="paragraph">
+See <a href="../reference/pokes.html#infinite_time_(alt)">Infinite Time (alt)</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="89e9"></span>89E9</td>
+<td class="instruction">DEC HL</td>
+<td class="comment-1" rowspan="2">Decrease the time left by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="89ea"></span>89EA</td>
+<td class="instruction">LD ($6D84),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="89ed"></span>89ED</td>
+<td class="instruction">CALL <a href="9259.html">Update_TimerDisplay</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9259.html">Update_TimerDisplay</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="89f0"></span>89F0</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1">Set the delay back to 00.</td>
+</tr>
+<tr>
+<td class="asm-label">Update_Timer_SaveDelay</td>
+<td class="address-2"><span id="89f1"></span>89F1</td>
+<td class="instruction">LD ($6DDB),A</td>
+<td class="comment-1" rowspan="1">Save the delay.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="89f4"></span>89F4</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="89CE.html">89CE</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#89d3">Map</a></td>
+<td class="next">
+Next: <a href="89F5.html">89F5</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../dec/asm/35283.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

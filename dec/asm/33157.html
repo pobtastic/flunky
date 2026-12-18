@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Routine at 33157</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Routine at 33157. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Routine at 33157" />
+<meta property="og:description" content="Flunky: Routine at 33157. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/33157.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/33157.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Routine at 33157",
+"name": "Flunky: Routine at 33157",
+"description": "Flunky: Routine at 33157. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/33157.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 33157"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/33157.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="33140.html">33140</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#33157">Map</a></td>
+<td class="next">
+Next: <a href="33225.html">33225</a>
+</td>
+</tr>
+</table>
+<div class="description">33157: Lift Pen</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="33007.html">Process_PenInstruction</a>.
+</div>
+<div class="paragraph">
+Pauses, then draws a single pixel at an offset from the origin.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">IX</td>
+<td class="register-desc">Address of the y- and x-offsets</td>
+</tr>
+</table>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">HL</td>
+<td class="register-desc">New pen position</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Lift_Pen</td>
+<td class="address-2"><span id="33157"></span>33157</td>
+<td class="instruction">LD A,(32948)</td>
+<td class="comment-1" rowspan="3">Call <a href="33140.html">Pause_Pen</a> with the length of the pause at *<a href="32948.html">Pen_LiftPause</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33160"></span>33160</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33161"></span>33161</td>
+<td class="instruction">CALL <a href="33140.html">Pause_Pen</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33164"></span>33164</td>
+<td class="instruction">LD HL,(32946)</td>
+<td class="comment-1" rowspan="1">Load <span class="register">HL</span> with the origin at *<a href="32946.html">Pen_Origin</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33167"></span>33167</td>
+<td class="instruction">LD A,(IX+0)</td>
+<td class="comment-1" rowspan="3">Add the y-offset to the y-coordinate.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33170"></span>33170</td>
+<td class="instruction">ADD A,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33171"></span>33171</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33172"></span>33172</td>
+<td class="instruction">INC IX</td>
+<td class="comment-1" rowspan="1">Move to the x-offset.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33174"></span>33174</td>
+<td class="instruction">LD A,(IX+0)</td>
+<td class="comment-1" rowspan="3">Add the x-offset to the x-coordinate.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33177"></span>33177</td>
+<td class="instruction">ADD A,H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33178"></span>33178</td>
+<td class="instruction">LD H,A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="33179"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="33007.html">Process_PenInstruction</a>.
+</div>
+<div class="paragraph">
+This entry point draws a pixel at the current pen position.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_PenPixel</td>
+<td class="address-2"><span id="33179"></span>33179</td>
+<td class="instruction">CALL <a href="33225.html">Push_SpeakerOut</a></td>
+<td class="comment-1" rowspan="1">Call <a href="33225.html">Push_SpeakerOut</a> to push the speaker out.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33182"></span>33182</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the pen position on the stack.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="33183"></span>
+<div class="comments">
+<div class="paragraph">
+Convert the pen position to a screen address in <span class="register">DE</span>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33183"></span>33183</td>
+<td class="instruction">LD A,L</td>
+<td class="comment-1" rowspan="1">Fetch the y-coordinate.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33184"></span>33184</td>
+<td class="instruction">AND %11000000</td>
+<td class="comment-1" rowspan="1">Keep only bits 6-7.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33186"></span>33186</td>
+<td class="instruction">RRA</td>
+<td class="comment-1" rowspan="5">Form the top bits of the address, with bit 6 set for the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33187"></span>33187</td>
+<td class="instruction">SCF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33188"></span>33188</td>
+<td class="instruction">RRA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33189"></span>33189</td>
+<td class="instruction">RRCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33190"></span>33190</td>
+<td class="instruction">XOR L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33191"></span>33191</td>
+<td class="instruction">AND %11111000</td>
+<td class="comment-1" rowspan="1">Keep only bits 3-7.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33193"></span>33193</td>
+<td class="instruction">XOR L</td>
+<td class="comment-1" rowspan="2">Merge in the low bits of the y-coordinate, and store the high byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33194"></span>33194</td>
+<td class="instruction">LD D,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33195"></span>33195</td>
+<td class="instruction">LD A,H</td>
+<td class="comment-1" rowspan="5">Rotate the x-coordinate and merge it with the y-coordinate.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33196"></span>33196</td>
+<td class="instruction">RLCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33197"></span>33197</td>
+<td class="instruction">RLCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33198"></span>33198</td>
+<td class="instruction">RLCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33199"></span>33199</td>
+<td class="instruction">XOR L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33200"></span>33200</td>
+<td class="instruction">AND %11000111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-2 and 6-7.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33202"></span>33202</td>
+<td class="instruction">XOR L</td>
+<td class="comment-1" rowspan="4">Complete the low byte, and store it.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33203"></span>33203</td>
+<td class="instruction">RLCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33204"></span>33204</td>
+<td class="instruction">RLCA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33205"></span>33205</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="33206"></span>
+<div class="comments">
+<div class="paragraph">
+Draw the pixel.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33206"></span>33206</td>
+<td class="instruction">LD A,H</td>
+<td class="comment-1" rowspan="1">Fetch the x-coordinate.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33207"></span>33207</td>
+<td class="instruction">AND %00000111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-2.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33209"></span>33209</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="2">Set a counter to the position in the byte, plus one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33210"></span>33210</td>
+<td class="instruction">INC B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33211"></span>33211</td>
+<td class="instruction">LD A,1</td>
+<td class="comment-1" rowspan="1">Start with bit 0 set.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="33213"></span>
+<div class="comments">
+<div class="paragraph">
+Turn the pixel position into a mask with a single bit set.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_PenPixel_Loop</td>
+<td class="address-2"><span id="33213"></span>33213</td>
+<td class="instruction">RRCA</td>
+<td class="comment-1" rowspan="2">Rotate the bit right until it reaches the right position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33214"></span>33214</td>
+<td class="instruction">DJNZ <a href="33157.html#33213">Draw_PenPixel_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33216"></span>33216</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="4">Merge the pixel with the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33217"></span>33217</td>
+<td class="instruction">LD A,(DE)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33218"></span>33218</td>
+<td class="instruction">OR B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33219"></span>33219</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33220"></span>33220</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the pen position from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33221"></span>33221</td>
+<td class="instruction">CALL <a href="33238.html">Pull_SpeakerIn</a></td>
+<td class="comment-1" rowspan="1">Call <a href="33238.html">Pull_SpeakerIn</a> to pull the speaker back in.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33224"></span>33224</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="33140.html">33140</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#33157">Map</a></td>
+<td class="next">
+Next: <a href="33225.html">33225</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../../asm/8185.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

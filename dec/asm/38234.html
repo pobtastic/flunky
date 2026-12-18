@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Routine at 38234</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Routine at 38234. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Routine at 38234" />
+<meta property="og:description" content="Flunky: Routine at 38234. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/38234.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/38234.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Routine at 38234",
+"name": "Flunky: Routine at 38234",
+"description": "Flunky: Routine at 38234. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/38234.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 38234"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/38234.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="38231.html">38231</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#38234">Map</a></td>
+<td class="next">
+Next: <a href="38295.html">38295</a>
+</td>
+</tr>
+</table>
+<div class="description">38234: Get Random Number</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="39514.html">Layout_SkipRandomEntries</a>, <a href="39563.html">Layout_SetRandomTile</a>, <a href="39631.html">Restart_LayoutTimer</a>, <a href="39741.html">Layout_JumpToRandomLayoutAfterDelay</a>, <a href="39823.html">Layout_JumpToRandomLayout</a>, <a href="43328.html">Walk_AroundObstacle</a>, <a href="43381.html">Change_GuardDepth</a>, <a href="51675.html">Update_Corgi</a>, <a href="52144.html">Script_MakeCorgiBark</a>, <a href="52185.html">Slow_CorgiDown</a>, <a href="53252.html">Script_HitPoloBall</a>, <a href="53998.html">Move_PoloBall</a> and <a href="55039.html">Script_ChooseHopDirection</a>.
+</div>
+<div class="paragraph">
+Generates a random number.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">Number of possible values, where anything less than 2 counts as 2</td>
+</tr>
+</table>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">Random number, from zero up to one less than the number of values</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Get_RandomNumber</td>
+<td class="address-2"><span id="38234"></span>38234</td>
+<td class="instruction">CP 2</td>
+<td class="comment-1" rowspan="2">Jump to <a href="38234.html#38241">Get_RandomNumber_Start</a> if there are at least 2 possible values.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38236"></span>38236</td>
+<td class="instruction">JP NC,<a href="38234.html#38241">Get_RandomNumber_Start</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38239"></span>38239</td>
+<td class="instruction">LD A,2</td>
+<td class="comment-1" rowspan="1">Use 2 instead.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="38241"></span>
+<div class="comments">
+<div class="paragraph">
+The number of values is at least 2 by now.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Get_RandomNumber_Start</td>
+<td class="address-2"><span id="38241"></span>38241</td>
+<td class="instruction">LD (38233),A</td>
+<td class="comment-1" rowspan="1">Write the number of values to *<a href="38231.html#38233">38233</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38244"></span>38244</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="3">Stash <span class="register">HL</span>, <span class="register">DE</span> and <span class="register">BC</span> on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38245"></span>38245</td>
+<td class="instruction">PUSH DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38246"></span>38246</td>
+<td class="instruction">PUSH BC</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="38247"></span>
+<div class="comments">
+<div class="paragraph">
+Multiply the last random number by 253, and find the remainder after dividing by 65537.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38247"></span>38247</td>
+<td class="instruction">LD DE,(38231)</td>
+<td class="comment-1" rowspan="1">Fetch the last random number.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38251"></span>38251</td>
+<td class="instruction">LD H,E</td>
+<td class="comment-1" rowspan="3">Set <span class="register">A</span> and <span class="register">HL</span> to 256 times the number, plus 253.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38252"></span>38252</td>
+<td class="instruction">LD L,253</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38254"></span>38254</td>
+<td class="instruction">LD A,D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38255"></span>38255</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="5">Subtract the number three times.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38256"></span>38256</td>
+<td class="instruction">SBC HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38258"></span>38258</td>
+<td class="instruction">SBC A,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38260"></span>38260</td>
+<td class="instruction">SBC HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38262"></span>38262</td>
+<td class="instruction">SBC A,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38264"></span>38264</td>
+<td class="instruction">LD E,A</td>
+<td class="comment-1" rowspan="3">Subtract the top byte of the result from the rest of it.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38265"></span>38265</td>
+<td class="instruction">LD D,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38267"></span>38267</td>
+<td class="instruction">SBC HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38269"></span>38269</td>
+<td class="instruction">JP NC,<a href="38234.html#38273">Get_RandomNumber_Save</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="38234.html#38273">Get_RandomNumber_Save</a> if the result isn't negative.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38272"></span>38272</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Add one to correct it.</td>
+</tr>
+<tr>
+<td class="asm-label">Get_RandomNumber_Save</td>
+<td class="address-2"><span id="38273"></span>38273</td>
+<td class="instruction">LD (38231),HL</td>
+<td class="comment-1" rowspan="1">Save the new random number.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="38276"></span>
+<div class="comments">
+<div class="paragraph">
+Scale it by the number of values, by counting how often it overflows when it is added to itself.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38276"></span>38276</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="2">Copy the random number to <span class="register">DE</span> (using the stack).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38277"></span>38277</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38278"></span>38278</td>
+<td class="instruction">LD A,(38233)</td>
+<td class="comment-1" rowspan="3">Set a counter of one less than the number of values.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38281"></span>38281</td>
+<td class="instruction">DEC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38282"></span>38282</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38283"></span>38283</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1">Start from 0.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="38284"></span>
+<div class="comments">
+<div class="paragraph">
+Each overflow adds one to the result, which starts at zero.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Get_RandomNumber_Loop</td>
+<td class="address-2"><span id="38284"></span>38284</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">Add the random number to the total.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38285"></span>38285</td>
+<td class="instruction">JP NC,<a href="38234.html#38289">Get_RandomNumber_Next</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="38234.html#38289">Get_RandomNumber_Next</a> if the total hasn't overflowed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38288"></span>38288</td>
+<td class="instruction">INC A</td>
+<td class="comment-1" rowspan="1">Count the overflow.</td>
+</tr>
+<tr>
+<td class="asm-label">Get_RandomNumber_Next</td>
+<td class="address-2"><span id="38289"></span>38289</td>
+<td class="instruction">DJNZ <a href="38234.html#38284">Get_RandomNumber_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the counter by one and loop back to <a href="38234.html#38284">Get_RandomNumber_Loop</a> until it is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38291"></span>38291</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="3">Restore <span class="register">BC</span>, <span class="register">DE</span> and <span class="register">HL</span> from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38292"></span>38292</td>
+<td class="instruction">POP DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38293"></span>38293</td>
+<td class="instruction">POP HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38294"></span>38294</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="38231.html">38231</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#38234">Map</a></td>
+<td class="next">
+Next: <a href="38295.html">38295</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../../asm/955A.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

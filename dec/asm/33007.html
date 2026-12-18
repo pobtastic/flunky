@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Routine at 33007</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Routine at 33007. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Routine at 33007" />
+<meta property="og:description" content="Flunky: Routine at 33007. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/33007.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/33007.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Routine at 33007",
+"name": "Flunky: Routine at 33007",
+"description": "Flunky: Routine at 33007. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/33007.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 33007"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/33007.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="32951.html">32951</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#33007">Map</a></td>
+<td class="next">
+Next: <a href="33140.html">33140</a>
+</td>
+</tr>
+</table>
+<div class="description">33007: Process Pen Instruction</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="32951.html">Draw_Autograph_Instantly</a>.
+</div>
+<div class="paragraph">
+Carries out one four-bit instruction from the pen data. See <a href="32951.html">Draw_Autograph_Instantly</a> for the list. Instructions that take parameters discard the return address and go straight back to <a href="32951.html#32980">Draw_Autograph_Loop</a>, so any instruction left in the same byte is skipped.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">Instruction</td>
+</tr>
+<tr>
+<td class="register">HL</td>
+<td class="register-desc">Pen position (<span class="register">H</span> is the x-coordinate and <span class="register">L</span> is the y-coordinate)</td>
+</tr>
+<tr>
+<td class="register">IX</td>
+<td class="register-desc">Address of the current byte of pen data</td>
+</tr>
+</table>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">HL</td>
+<td class="register-desc">Updated pen position</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Process_PenInstruction</td>
+<td class="address-2"><span id="33007"></span>33007</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="2">Return if there is nothing to do.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33008"></span>33008</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33009"></span>33009</td>
+<td class="instruction">CP 13</td>
+<td class="comment-1" rowspan="2">Jump to <a href="33007.html#33030">Process_PenInstruction_TestLift</a> if this is not instruction 13.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33011"></span>33011</td>
+<td class="instruction">JR NZ,<a href="33007.html#33030">Process_PenInstruction_TestLift</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="33013"></span>
+<div class="comments">
+<div class="paragraph">
+Instruction 13: set the pen delay.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33013"></span>33013</td>
+<td class="instruction">INC IX</td>
+<td class="comment-1" rowspan="1">Move to the parameter.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33015"></span>33015</td>
+<td class="instruction">LD A,(32950)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="33007.html#33024">Process_PenInstruction_StoreDelay</a> with a delay of zero if *<a href="32950.html">Pen_AnimationFlag</a> is not set.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33018"></span>33018</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33019"></span>33019</td>
+<td class="instruction">JR Z,<a href="33007.html#33024">Process_PenInstruction_StoreDelay</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33021"></span>33021</td>
+<td class="instruction">LD A,(IX+0)</td>
+<td class="comment-1" rowspan="1">Fetch the new delay.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="33024"></span>
+<div class="comments">
+<div class="paragraph">
+The delay applies to every pixel from now on.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Process_PenInstruction_StoreDelay</td>
+<td class="address-2"><span id="33024"></span>33024</td>
+<td class="instruction">LD (32949),A</td>
+<td class="comment-1" rowspan="1">Write the delay to *<a href="32949.html">Pen_Delay</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33027"></span>33027</td>
+<td class="instruction">JP <a href="33007.html#33107">Process_PenInstruction_Advance</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="33007.html#33107">Process_PenInstruction_Advance</a>.</td>
+</tr>
+<tr>
+<td class="asm-label">Process_PenInstruction_TestLift</td>
+<td class="address-2"><span id="33030"></span>33030</td>
+<td class="instruction">CP 14</td>
+<td class="comment-1" rowspan="2">Jump to <a href="33007.html#33042">Process_PenInstruction_TestPause</a> if this is not instruction 14.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33032"></span>33032</td>
+<td class="instruction">JR NZ,<a href="33007.html#33042">Process_PenInstruction_TestPause</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="33034"></span>
+<div class="comments">
+<div class="paragraph">
+Instruction 14: lift the pen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33034"></span>33034</td>
+<td class="instruction">INC IX</td>
+<td class="comment-1" rowspan="1">Move to the parameters.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33036"></span>33036</td>
+<td class="instruction">CALL <a href="33157.html">Lift_Pen</a></td>
+<td class="comment-1" rowspan="1">Call <a href="33157.html">Lift_Pen</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33039"></span>33039</td>
+<td class="instruction">JP <a href="33007.html#33107">Process_PenInstruction_Advance</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="33007.html#33107">Process_PenInstruction_Advance</a>.</td>
+</tr>
+<tr>
+<td class="asm-label">Process_PenInstruction_TestPause</td>
+<td class="address-2"><span id="33042"></span>33042</td>
+<td class="instruction">CP 12</td>
+<td class="comment-1" rowspan="2">Jump to <a href="33007.html#33056">Process_PenInstruction_TestLoopStart</a> if this is not instruction 12.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33044"></span>33044</td>
+<td class="instruction">JR NZ,<a href="33007.html#33056">Process_PenInstruction_TestLoopStart</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="33046"></span>
+<div class="comments">
+<div class="paragraph">
+Instruction 12: pause.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33046"></span>33046</td>
+<td class="instruction">INC IX</td>
+<td class="comment-1" rowspan="1">Move to the parameter.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33048"></span>33048</td>
+<td class="instruction">LD B,(IX+0)</td>
+<td class="comment-1" rowspan="1">Fetch the length of the pause.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33051"></span>33051</td>
+<td class="instruction">CALL <a href="33140.html">Pause_Pen</a></td>
+<td class="comment-1" rowspan="1">Call <a href="33140.html">Pause_Pen</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33054"></span>33054</td>
+<td class="instruction">JR <a href="33007.html#33107">Process_PenInstruction_Advance</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="33007.html#33107">Process_PenInstruction_Advance</a>.</td>
+</tr>
+<tr>
+<td class="asm-label">Process_PenInstruction_TestLoopStart</td>
+<td class="address-2"><span id="33056"></span>33056</td>
+<td class="instruction">CP 7</td>
+<td class="comment-1" rowspan="2">Jump to <a href="33007.html#33076">Process_PenInstruction_TestLoopEnd</a> if this is not instruction 7.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33058"></span>33058</td>
+<td class="instruction">JR NZ,<a href="33007.html#33076">Process_PenInstruction_TestLoopEnd</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="33060"></span>
+<div class="comments">
+<div class="paragraph">
+Instruction 7: start a loop.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33060"></span>33060</td>
+<td class="instruction">INC IX</td>
+<td class="comment-1" rowspan="1">Move to the parameter.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33062"></span>33062</td>
+<td class="instruction">LD A,(IX+0)</td>
+<td class="comment-1" rowspan="2">Copy the number of repeats to *<a href="32943.html">Pen_RepeatCounter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33065"></span>33065</td>
+<td class="instruction">LD (32943),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33068"></span>33068</td>
+<td class="instruction">INC IX</td>
+<td class="comment-1" rowspan="1">Move to the first stroke of the loop.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33070"></span>33070</td>
+<td class="instruction">LD (32944),IX</td>
+<td class="comment-1" rowspan="1">Write its address to *<a href="32944.html">Pen_LoopStart</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33074"></span>33074</td>
+<td class="instruction">JR <a href="33007.html#33109">Process_PenInstruction_Resume</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="33007.html#33109">Process_PenInstruction_Resume</a>.</td>
+</tr>
+<tr>
+<td class="asm-label">Process_PenInstruction_TestLoopEnd</td>
+<td class="address-2"><span id="33076"></span>33076</td>
+<td class="instruction">CP 11</td>
+<td class="comment-1" rowspan="2">Jump to <a href="33007.html#33095">Process_PenInstruction_TestOrigin</a> if this is not instruction 11.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33078"></span>33078</td>
+<td class="instruction">JR NZ,<a href="33007.html#33095">Process_PenInstruction_TestOrigin</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="33080"></span>
+<div class="comments">
+<div class="paragraph">
+Instruction 11: end a loop.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33080"></span>33080</td>
+<td class="instruction">LD A,(32943)</td>
+<td class="comment-1" rowspan="3">Return if *<a href="32943.html">Pen_RepeatCounter</a> shows that there are no repeats left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33083"></span>33083</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33084"></span>33084</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33085"></span>33085</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="2">Take one from the number of repeats.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33086"></span>33086</td>
+<td class="instruction">LD (32943),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33089"></span>33089</td>
+<td class="instruction">LD IX,(32944)</td>
+<td class="comment-1" rowspan="1">Return to the start of the loop at *<a href="32944.html">Pen_LoopStart</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33093"></span>33093</td>
+<td class="instruction">JR <a href="33007.html#33109">Process_PenInstruction_Resume</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="33007.html#33109">Process_PenInstruction_Resume</a>.</td>
+</tr>
+<tr>
+<td class="asm-label">Process_PenInstruction_TestOrigin</td>
+<td class="address-2"><span id="33095"></span>33095</td>
+<td class="instruction">CP 3</td>
+<td class="comment-1" rowspan="2">Jump to <a href="33007.html#33113">Process_PenInstruction_MovePen</a> if this is not instruction 3.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33097"></span>33097</td>
+<td class="instruction">JR NZ,<a href="33007.html#33113">Process_PenInstruction_MovePen</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="33099"></span>
+<div class="comments">
+<div class="paragraph">
+Instruction 3: lift the pen and move the origin.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33099"></span>33099</td>
+<td class="instruction">INC IX</td>
+<td class="comment-1" rowspan="1">Move to the parameters.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33101"></span>33101</td>
+<td class="instruction">CALL <a href="33157.html">Lift_Pen</a></td>
+<td class="comment-1" rowspan="1">Call <a href="33157.html">Lift_Pen</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33104"></span>33104</td>
+<td class="instruction">LD (32946),HL</td>
+<td class="comment-1" rowspan="1">Write the pen position to *<a href="32946.html">Pen_Origin</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="33107"></span>
+<div class="comments">
+<div class="paragraph">
+Carry on from the byte after the parameters.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Process_PenInstruction_Advance</td>
+<td class="address-2"><span id="33107"></span>33107</td>
+<td class="instruction">INC IX</td>
+<td class="comment-1" rowspan="1">Move to the next byte of pen data.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="33109"></span>
+<div class="comments">
+<div class="paragraph">
+Returning normally would run the second instruction in the old byte, so go straight back to the main loop instead.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Process_PenInstruction_Resume</td>
+<td class="address-2"><span id="33109"></span>33109</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Discard the return address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33110"></span>33110</td>
+<td class="instruction">JP <a href="32951.html#32980">Draw_Autograph_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="32951.html#32980">Draw_Autograph_Loop</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="33113"></span>
+<div class="comments">
+<div class="paragraph">
+Any other value moves the pen by one pixel and draws.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Process_PenInstruction_MovePen</td>
+<td class="address-2"><span id="33113"></span>33113</td>
+<td class="instruction">SRL A</td>
+<td class="comment-1" rowspan="3">Move right if bit 0 is set.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33115"></span>33115</td>
+<td class="instruction">JR NC,<a href="33007.html#33118">Process_PenInstruction_TestLeft</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33117"></span>33117</td>
+<td class="instruction">INC H</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="33118"></span>
+<div class="comments">
+<div class="paragraph">
+More than one bit can be set, which moves the pen diagonally.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Process_PenInstruction_TestLeft</td>
+<td class="address-2"><span id="33118"></span>33118</td>
+<td class="instruction">SRL A</td>
+<td class="comment-1" rowspan="3">Move left if bit 1 is set.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33120"></span>33120</td>
+<td class="instruction">JR NC,<a href="33007.html#33123">Process_PenInstruction_TestDown</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33122"></span>33122</td>
+<td class="instruction">DEC H</td>
+</tr>
+<tr>
+<td class="asm-label">Process_PenInstruction_TestDown</td>
+<td class="address-2"><span id="33123"></span>33123</td>
+<td class="instruction">SRL A</td>
+<td class="comment-1" rowspan="3">Move down if bit 2 is set.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33125"></span>33125</td>
+<td class="instruction">JR NC,<a href="33007.html#33128">Process_PenInstruction_TestUp</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33127"></span>33127</td>
+<td class="instruction">INC L</td>
+</tr>
+<tr>
+<td class="asm-label">Process_PenInstruction_TestUp</td>
+<td class="address-2"><span id="33128"></span>33128</td>
+<td class="instruction">SRL A</td>
+<td class="comment-1" rowspan="3">Move up if bit 3 is set.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33130"></span>33130</td>
+<td class="instruction">JR NC,<a href="33007.html#33133">Process_PenInstruction_Plot</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33132"></span>33132</td>
+<td class="instruction">DEC L</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="33133"></span>
+<div class="comments">
+<div class="paragraph">
+The pen is now in its new position.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Process_PenInstruction_Plot</td>
+<td class="address-2"><span id="33133"></span>33133</td>
+<td class="instruction">CALL <a href="33157.html#33179">Draw_PenPixel</a></td>
+<td class="comment-1" rowspan="1">Call <a href="33157.html#33179">Draw_PenPixel</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33136"></span>33136</td>
+<td class="instruction">LD A,(32949)</td>
+<td class="comment-1" rowspan="2">Fetch the length of the pause from *<a href="32949.html">Pen_Delay</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="33139"></span>33139</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+Continue on to <a href="33140.html">Pause_Pen</a>.
+</div>
+</div>
+</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="32951.html">32951</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#33007">Map</a></td>
+<td class="next">
+Next: <a href="33140.html">33140</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../../asm/80EF.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

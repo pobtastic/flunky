@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Routine at 34859</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Routine at 34859. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Routine at 34859" />
+<meta property="og:description" content="Flunky: Routine at 34859. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/34859.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/34859.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Routine at 34859",
+"name": "Flunky: Routine at 34859",
+"description": "Flunky: Routine at 34859. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/34859.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 34859"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/34859.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="34837.html">34837</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#34859">Map</a></td>
+<td class="next">
+Next: <a href="35014.html">35014</a>
+</td>
+</tr>
+</table>
+<div class="description">34859: Game Start</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="28000.html">GameStartAlias</a>.
+</div>
+<div class="paragraph">
+Sets up the game, and then runs the main loop. Each time round, this moves everything on the current level, draws the room and plays any sound.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">GameStart</td>
+<td class="address-2"><span id="34859"></span>34859</td>
+<td class="instruction">LD A,(23672)</td>
+<td class="comment-1" rowspan="1">Read the frame counter at *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23672.html">FRAMES</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34862"></span>34862</td>
+<td class="instruction">LD (38231),A</td>
+<td class="comment-1" rowspan="1">Use it to seed the random numbers at *<a href="38231.html">RandomNumber</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34865"></span>34865</td>
+<td class="instruction">DI</td>
+<td class="comment-1" rowspan="1">Disable interrupts.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="34866"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routines at <a href="32771.html">Sign_AutographBook</a>, <a href="34284.html">UseMenuOption</a> and <a href="35325.html">End_Game</a>.
+</div>
+<div class="paragraph">
+Every new game after the first one starts from here.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Start_NewGame</td>
+<td class="address-2"><span id="34866"></span>34866</td>
+<td class="instruction">LD SP,34857</td>
+<td class="comment-1" rowspan="1">Reset the stack pointer to <a href="34837.html">34857</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="34869"></span>
+<div class="comments">
+<div class="paragraph">
+Save the starting positions, and set up the first level.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34869"></span>34869</td>
+<td class="instruction">CALL <a href="35034.html">Save_Entities</a></td>
+<td class="comment-1" rowspan="1">Call <a href="35034.html">Save_Entities</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34872"></span>34872</td>
+<td class="instruction">CALL <a href="35234.html">SetUp_Level</a></td>
+<td class="comment-1" rowspan="1">Call <a href="35234.html">SetUp_Level</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34875"></span>34875</td>
+<td class="instruction">LD A,9</td>
+<td class="comment-1" rowspan="2">Set the border to blue.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34877"></span>34877</td>
+<td class="instruction">OUT (254),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34879"></span>34879</td>
+<td class="instruction">CALL <a href="37780.html">Get_CurrentRoom</a></td>
+<td class="comment-1" rowspan="1">Call <a href="37780.html">Get_CurrentRoom</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34882"></span>34882</td>
+<td class="instruction">CALL <a href="37834.html">SetUp_RoomDisplay</a></td>
+<td class="comment-1" rowspan="1">Call <a href="37834.html">SetUp_RoomDisplay</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34885"></span>34885</td>
+<td class="instruction">CALL <a href="34425.html">PrintMenuItems</a></td>
+<td class="comment-1" rowspan="1">Call <a href="34425.html">PrintMenuItems</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="34888"></span>
+<div class="comments">
+<div class="paragraph">
+This is the start of the main loop. These happen on every level.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Main_Loop</td>
+<td class="address-2"><span id="34888"></span>34888</td>
+<td class="instruction">CALL <a href="35264.html">Update_MessageTimer</a></td>
+<td class="comment-1" rowspan="1">Call <a href="35264.html">Update_MessageTimer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34891"></span>34891</td>
+<td class="instruction">CALL <a href="35283.html">Update_Timer</a></td>
+<td class="comment-1" rowspan="1">Call <a href="35283.html">Update_Timer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34894"></span>34894</td>
+<td class="instruction">CALL <a href="55844.html">Read_Controls</a></td>
+<td class="comment-1" rowspan="1">Call <a href="55844.html">Read_Controls</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34897"></span>34897</td>
+<td class="instruction">CALL <a href="42638.html">Run_Script_Guard</a></td>
+<td class="comment-1" rowspan="1">Call <a href="42638.html">Run_Script_Guard</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34900"></span>34900</td>
+<td class="instruction">CALL <a href="35911.html">Run_Script_Flunky</a></td>
+<td class="comment-1" rowspan="1">Call <a href="35911.html">Run_Script_Flunky</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34903"></span>34903</td>
+<td class="instruction">LD A,(28040)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="34859.html#34913">Main_Loop_LevelTwo</a> if *<a href="28040.html">Level</a> is not equal to 1.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34906"></span>34906</td>
+<td class="instruction">CP 1</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34908"></span>34908</td>
+<td class="instruction">JR NZ,<a href="34859.html#34913">Main_Loop_LevelTwo</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="34910"></span>
+<div class="comments">
+<div class="paragraph">
+Move everything that is only on level 1.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34910"></span>34910</td>
+<td class="instruction">CALL <a href="42032.html">Run_Script_Footman</a></td>
+<td class="comment-1" rowspan="1">Call <a href="42032.html">Run_Script_Footman</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="34913"></span>
+<div class="comments">
+<div class="paragraph">
+Move everything that is only on level 2.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Main_Loop_LevelTwo</td>
+<td class="address-2"><span id="34913"></span>34913</td>
+<td class="instruction">LD A,(28040)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="34859.html#34941">Main_Loop_LevelThree</a> if *<a href="28040.html">Level</a> is not equal to 2.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34916"></span>34916</td>
+<td class="instruction">CP 2</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34918"></span>34918</td>
+<td class="instruction">JR NZ,<a href="34859.html#34941">Main_Loop_LevelThree</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34920"></span>34920</td>
+<td class="instruction">CALL <a href="47286.html">Run_Script_Andrew</a></td>
+<td class="comment-1" rowspan="1">Call <a href="47286.html">Run_Script_Andrew</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34923"></span>34923</td>
+<td class="instruction">CALL <a href="46449.html">Run_Script_Helicopter</a></td>
+<td class="comment-1" rowspan="1">Call <a href="46449.html">Run_Script_Helicopter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34926"></span>34926</td>
+<td class="instruction">CALL <a href="46981.html">Slide_WallPanels</a></td>
+<td class="comment-1" rowspan="1">Call <a href="46981.html">Slide_WallPanels</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34929"></span>34929</td>
+<td class="instruction">CALL <a href="47037.html">Float_Boats</a></td>
+<td class="comment-1" rowspan="1">Call <a href="47037.html">Float_Boats</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34932"></span>34932</td>
+<td class="instruction">CALL <a href="47595.html">Run_Script_Fergie</a></td>
+<td class="comment-1" rowspan="1">Call <a href="47595.html">Run_Script_Fergie</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34935"></span>34935</td>
+<td class="instruction">CALL <a href="47741.html">Update_Bomb</a></td>
+<td class="comment-1" rowspan="1">Call <a href="47741.html">Update_Bomb</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34938"></span>34938</td>
+<td class="instruction">CALL <a href="37398.html">Lower_Portcullis</a></td>
+<td class="comment-1" rowspan="1">Call <a href="37398.html">Lower_Portcullis</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="34941"></span>
+<div class="comments">
+<div class="paragraph">
+Move everything that is only on level 3.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Main_Loop_LevelThree</td>
+<td class="address-2"><span id="34941"></span>34941</td>
+<td class="instruction">LD A,(28040)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="34859.html#34957">Main_Loop_LevelFour</a> if *<a href="28040.html">Level</a> is not equal to 3.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34944"></span>34944</td>
+<td class="instruction">CP 3</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34946"></span>34946</td>
+<td class="instruction">JR NZ,<a href="34859.html#34957">Main_Loop_LevelFour</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34948"></span>34948</td>
+<td class="instruction">CALL <a href="49446.html">Run_Script_Queen</a></td>
+<td class="comment-1" rowspan="1">Call <a href="49446.html">Run_Script_Queen</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34951"></span>34951</td>
+<td class="instruction">CALL <a href="51598.html">Run_Script_Corgis</a></td>
+<td class="comment-1" rowspan="1">Call <a href="51598.html">Run_Script_Corgis</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34954"></span>34954</td>
+<td class="instruction">CALL <a href="50215.html">Run_Script_Cook</a></td>
+<td class="comment-1" rowspan="1">Call <a href="50215.html">Run_Script_Cook</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="34957"></span>
+<div class="comments">
+<div class="paragraph">
+Move everything that is only on level 4.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Main_Loop_LevelFour</td>
+<td class="address-2"><span id="34957"></span>34957</td>
+<td class="instruction">LD A,(28040)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="34859.html#34976">Main_Loop_DrawRoom</a> if *<a href="28040.html">Level</a> is not equal to 4.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34960"></span>34960</td>
+<td class="instruction">CP 4</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34962"></span>34962</td>
+<td class="instruction">JR NZ,<a href="34859.html#34976">Main_Loop_DrawRoom</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34964"></span>34964</td>
+<td class="instruction">CALL <a href="53097.html">Run_Script_Charles</a></td>
+<td class="comment-1" rowspan="1">Call <a href="53097.html">Run_Script_Charles</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34967"></span>34967</td>
+<td class="instruction">CALL <a href="53943.html">Update_PoloBalls</a></td>
+<td class="comment-1" rowspan="1">Call <a href="53943.html">Update_PoloBalls</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34970"></span>34970</td>
+<td class="instruction">CALL <a href="54952.html">Run_Script_Wig</a></td>
+<td class="comment-1" rowspan="1">Call <a href="54952.html">Run_Script_Wig</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34973"></span>34973</td>
+<td class="instruction">CALL <a href="54462.html">Run_Script_Diana</a></td>
+<td class="comment-1" rowspan="1">Call <a href="54462.html">Run_Script_Diana</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="34976"></span>
+<div class="comments">
+<div class="paragraph">
+Draw the room, copy it to the screen and play any sound.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Main_Loop_DrawRoom</td>
+<td class="address-2"><span id="34976"></span>34976</td>
+<td class="instruction">CALL <a href="37780.html">Get_CurrentRoom</a></td>
+<td class="comment-1" rowspan="1">Call <a href="37780.html">Get_CurrentRoom</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34979"></span>34979</td>
+<td class="instruction">CALL <a href="37748.html">Clear_Room</a></td>
+<td class="comment-1" rowspan="1">Call <a href="37748.html">Clear_Room</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34982"></span>34982</td>
+<td class="instruction">CALL <a href="38966.html">PopulatePrimaryDisplay_LayoutData</a></td>
+<td class="comment-1" rowspan="1">Call <a href="38966.html">PopulatePrimaryDisplay_LayoutData</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34985"></span>34985</td>
+<td class="instruction">CALL <a href="38053.html">Draw_DisplayBuffer</a></td>
+<td class="comment-1" rowspan="1">Call <a href="38053.html">Draw_DisplayBuffer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34988"></span>34988</td>
+<td class="instruction">CALL <a href="55638.html">Play_PendingSound</a></td>
+<td class="comment-1" rowspan="1">Call <a href="55638.html">Play_PendingSound</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="34991"></span>
+<div class="comments">
+<div class="paragraph">
+Swap the two display buffers over, so that the next picture can be compared with this one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34991"></span>34991</td>
+<td class="instruction">LD HL,23296</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="23296.html">DisplayBuffer_First</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34994"></span>34994</td>
+<td class="instruction">LD DE,25600</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at <a href="23296.html#25600">DisplayBuffer_Second</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="34997"></span>34997</td>
+<td class="instruction">LD A,(28056)</td>
+<td class="comment-1" rowspan="1">Fetch the flag for which buffer is the primary one from *<a href="28043.html#28056">PrimaryDisplayBufferFlag</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35000"></span>35000</td>
+<td class="instruction">XOR %00000001</td>
+<td class="comment-1" rowspan="1">Flip bit 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35002"></span>35002</td>
+<td class="instruction">LD (28056),A</td>
+<td class="comment-1" rowspan="1">Save the flag for next time.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35005"></span>35005</td>
+<td class="instruction">JR Z,<a href="34859.html#35008">Main_Loop_SetPrimaryBuffer</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="34859.html#35008">Main_Loop_SetPrimaryBuffer</a> if the first buffer is now the primary one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35007"></span>35007</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1">Use the second buffer instead.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="35008"></span>
+<div class="comments">
+<div class="paragraph">
+<span class="register">HL</span> holds the address of the buffer to draw into next.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Main_Loop_SetPrimaryBuffer</td>
+<td class="address-2"><span id="35008"></span>35008</td>
+<td class="instruction">LD (28102),HL</td>
+<td class="comment-1" rowspan="1">Write the address of the primary buffer to *<a href="28102.html">PrimaryDisplayBuffer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="35011"></span>35011</td>
+<td class="instruction">JP <a href="34859.html#34888">Main_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="34859.html#34888">Main_Loop</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="34837.html">34837</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#34859">Map</a></td>
+<td class="next">
+Next: <a href="35014.html">35014</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../../asm/882B.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

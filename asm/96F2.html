@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Routine at 96F2</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Routine at 96F2. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Routine at 96F2" />
+<meta property="og:description" content="Flunky: Routine at 96F2. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/96F2.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/96F2.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Routine at 96F2",
+"name": "Flunky: Routine at 96F2",
+"description": "Flunky: Routine at 96F2. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/96F2.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 96F2"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/96F2.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="968A.html">968A</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#96f2">Map</a></td>
+<td class="next">
+Next: <a href="9763.html">9763</a>
+</td>
+</tr>
+</table>
+<div class="description">96F2: Find Entity Behind</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="CAC2.html">Walk_CorgiAway</a>.
+</div>
+<div class="paragraph">
+Looks for an entity that overlaps the one at <span class="register">IX</span> and can be used from in front. <a href="96F2.html">Find_EntityBehind</a> looks at the same depth, and <a href="96F2.html#96f6">Find_EntityOneStepBehind</a> looks one step further back. To carry on looking after finding one, <a href="96F2.html#9751">Find_EntityBehind_Continue</a> starts from the next entity.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">IX</td>
+<td class="register-desc">Address of the state data for the entity that is looking</td>
+</tr>
+</table>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">F</td>
+<td class="register-desc">Carry flag set if there is nothing there</td>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">Type of the entity that was found</td>
+</tr>
+<tr>
+<td class="register">IY</td>
+<td class="register-desc">Address of the state data for the entity that was found</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Find_EntityBehind</td>
+<td class="address-2"><span id="96f2"></span>96F2</td>
+<td class="instruction">LD C,$00</td>
+<td class="comment-1" rowspan="1">Look at the same depth.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="96f4"></span>96F4</td>
+<td class="instruction">JR <a href="96F2.html#96f8">Find_EntityBehind_Start</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="96F2.html#96f8">Find_EntityBehind_Start</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="96f6"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routines at <a href="8C47.html">Run_Script_Flunky</a>, <a href="90C2.html">Use_Hands</a>, <a href="A8B9.html">Walk_GuardAway</a>, <a href="BA7D.html">Update_Bomb</a> and <a href="CAC2.html">Walk_CorgiAway</a>.
+</div>
+<div class="paragraph">
+This entry point looks one step further back.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Find_EntityOneStepBehind</td>
+<td class="address-2"><span id="96f6"></span>96F6</td>
+<td class="instruction">LD C,$01</td>
+<td class="comment-1" rowspan="1">Look one step further back.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="96f8"></span>
+<div class="comments">
+<div class="paragraph">
+Start from the last entity.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Find_EntityBehind_Start</td>
+<td class="address-2"><span id="96f8"></span>96F8</td>
+<td class="instruction">LD DE,$FFF4</td>
+<td class="comment-1" rowspan="1">Work backwards through the entities, which use 000C bytes each.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="96fb"></span>96FB</td>
+<td class="instruction">LD IY,($6D79)</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IY</span> at the last complex entity.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="96ff"></span>
+<div class="comments">
+<div class="paragraph">
+Rule out any entity that can't be used, or that doesn't overlap.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Find_EntityBehind_Loop</td>
+<td class="address-2"><span id="96ff"></span>96FF</td>
+<td class="instruction">LD A,(IX+$00)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="96F2.html#9754">Find_EntityBehind_Next</a> if it is in a different room.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9702"></span>9702</td>
+<td class="instruction">CP (IY+$00)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9705"></span>9705</td>
+<td class="instruction">JR NZ,<a href="96F2.html#9754">Find_EntityBehind_Next</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9707"></span>9707</td>
+<td class="instruction">LD A,(IY+$01)</td>
+<td class="comment-1" rowspan="4">Jump to <a href="96F2.html#9754">Find_EntityBehind_Next</a> if it isn't at the right depth.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="970a"></span>970A</td>
+<td class="instruction">SUB C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="970b"></span>970B</td>
+<td class="instruction">CP (IX+$01)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="970e"></span>970E</td>
+<td class="instruction">JR NZ,<a href="96F2.html#9754">Find_EntityBehind_Next</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9710"></span>9710</td>
+<td class="instruction">LD A,(IY+$08)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="96F2.html#9754">Find_EntityBehind_Next</a> if it is the entity that is looking.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9713"></span>9713</td>
+<td class="instruction">CP (IX+$08)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9716"></span>9716</td>
+<td class="instruction">JR Z,<a href="96F2.html#9754">Find_EntityBehind_Next</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9718"></span>9718</td>
+<td class="instruction">LD A,(IY+$0A)</td>
+<td class="comment-1" rowspan="1">Load <span class="register">A</span> with the second set of flags.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="971b"></span>971B</td>
+<td class="instruction">AND %00011000</td>
+<td class="comment-1" rowspan="1">Keep only bits 3-4.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="971d"></span>971D</td>
+<td class="instruction">JP NZ,<a href="96F2.html#9754">Find_EntityBehind_Next</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="96F2.html#9754">Find_EntityBehind_Next</a> if it is being carried, or is on a surface.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9720"></span>9720</td>
+<td class="instruction">LD A,(IY+$0B)</td>
+<td class="comment-1" rowspan="1">Load <span class="register">A</span> with the contact flags.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9723"></span>9723</td>
+<td class="instruction">AND %10000000</td>
+<td class="comment-1" rowspan="1">Keep only bit 7.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9725"></span>9725</td>
+<td class="instruction">JP Z,<a href="96F2.html#9754">Find_EntityBehind_Next</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="96F2.html#9754">Find_EntityBehind_Next</a> if it can't be used from in front.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9728"></span>9728</td>
+<td class="instruction">LD A,(IX+$06)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="96F2.html#9754">Find_EntityBehind_Next</a> if it is completely below.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="972b"></span>972B</td>
+<td class="instruction">CP (IY+$04)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="972e"></span>972E</td>
+<td class="instruction">JR C,<a href="96F2.html#9754">Find_EntityBehind_Next</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9730"></span>9730</td>
+<td class="instruction">LD A,(IY+$06)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="96F2.html#9754">Find_EntityBehind_Next</a> if it is completely above.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9733"></span>9733</td>
+<td class="instruction">CP (IX+$04)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9736"></span>9736</td>
+<td class="instruction">JR C,<a href="96F2.html#9754">Find_EntityBehind_Next</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9738"></span>9738</td>
+<td class="instruction">LD A,(IX+$07)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="96F2.html#9754">Find_EntityBehind_Next</a> if it is completely to the right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="973b"></span>973B</td>
+<td class="instruction">CP (IY+$05)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="973e"></span>973E</td>
+<td class="instruction">JR C,<a href="96F2.html#9754">Find_EntityBehind_Next</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9740"></span>9740</td>
+<td class="instruction">LD A,(IY+$07)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="96F2.html#9754">Find_EntityBehind_Next</a> if it is completely to the left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9743"></span>9743</td>
+<td class="instruction">CP (IX+$05)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9746"></span>9746</td>
+<td class="instruction">JR C,<a href="96F2.html#9754">Find_EntityBehind_Next</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9748"></span>9748</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1">Reset the carry flag to show that something was found.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9749"></span>9749</td>
+<td class="instruction">LD ($6DBE),IY</td>
+<td class="comment-1" rowspan="1">Write the address of the entity to *<a href="6DB0.html#6dbe">EntityTouched</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="974d"></span>974D</td>
+<td class="instruction">LD A,(IY+$08)</td>
+<td class="comment-1" rowspan="1">Return with its type in <span class="register">A</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9750"></span>9750</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9751"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="8C47.html">Run_Script_Flunky</a>.
+</div>
+<div class="paragraph">
+This entry point carries on from the entity at <span class="register">IY</span>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Find_EntityBehind_Continue</td>
+<td class="address-2"><span id="9751"></span>9751</td>
+<td class="instruction">LD DE,$FFF4</td>
+<td class="comment-1" rowspan="1">Work backwards through the entities.</td>
+</tr>
+<tr>
+<td class="asm-label">Find_EntityBehind_Next</td>
+<td class="address-2"><span id="9754"></span>9754</td>
+<td class="instruction">LD A,(IY-$01)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="96F2.html#9761">Find_EntityBehind_Fail</a> if this was the first entity (the byte before it is FE).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9757"></span>9757</td>
+<td class="instruction">CP $FE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9759"></span>9759</td>
+<td class="instruction">JP Z,<a href="96F2.html#9761">Find_EntityBehind_Fail</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="975c"></span>975C</td>
+<td class="instruction">ADD IY,DE</td>
+<td class="comment-1" rowspan="1">Move back to the previous entity.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="975e"></span>975E</td>
+<td class="instruction">JP <a href="96F2.html#96ff">Find_EntityBehind_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="96F2.html#96ff">Find_EntityBehind_Loop</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9761"></span>
+<div class="comments">
+<div class="paragraph">
+There are no more entities to check.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Find_EntityBehind_Fail</td>
+<td class="address-2"><span id="9761"></span>9761</td>
+<td class="instruction">SCF</td>
+<td class="comment-1" rowspan="1">Set the carry flag to show that nothing was found.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9762"></span>9762</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="968A.html">968A</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#96f2">Map</a></td>
+<td class="next">
+Next: <a href="9763.html">9763</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../dec/asm/38642.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

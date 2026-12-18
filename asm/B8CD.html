@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Routine at B8CD</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Routine at B8CD. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Routine at B8CD" />
+<meta property="og:description" content="Flunky: Routine at B8CD. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/B8CD.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/B8CD.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Routine at B8CD",
+"name": "Flunky: Routine at B8CD",
+"description": "Flunky: Routine at B8CD. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/B8CD.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at B8CD"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/B8CD.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="B8B6.html">B8B6</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#b8cd">Map</a></td>
+<td class="next">
+Next: <a href="B934.html">B934</a>
+</td>
+</tr>
+</table>
+<div class="description">B8CD: Update Andrew</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Script instruction 31: lets Andrew react once Flunky is in the room: first to ask for a boat, and later when something has been put in the bath.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Script_UpdateAndrew</td>
+<td class="address-2"><span id="b8cd"></span>B8CD</td>
+<td class="instruction">BIT 0,(IX+$09)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="9CCE.html">AdvanceScriptInstruction</a> if Andrew is busy.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b8d1"></span>B8D1</td>
+<td class="instruction">JP NZ,<a href="9CCE.html">AdvanceScriptInstruction</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b8d4"></span>B8D4</td>
+<td class="instruction">LD A,($6D8A)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="B8CD.html#b8e3">Script_UpdateAndrew_FirstVisit</a> if Flunky is in the same room.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b8d7"></span>B8D7</td>
+<td class="instruction">CP (IX+$00)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b8da"></span>B8DA</td>
+<td class="instruction">JR Z,<a href="B8CD.html#b8e3">Script_UpdateAndrew_FirstVisit</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b8dc"></span>B8DC</td>
+<td class="instruction">SET 2,(IX+$09)</td>
+<td class="comment-1" rowspan="1">Show that Flunky has been away, so that he can bring something back.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b8e0"></span>B8E0</td>
+<td class="instruction">JP <a href="9CCE.html">AdvanceScriptInstruction</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="9CCE.html">AdvanceScriptInstruction</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b8e3"></span>
+<div class="comments">
+<div class="paragraph">
+Flunky is in the room, so see what Andrew is waiting for.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Script_UpdateAndrew_FirstVisit</td>
+<td class="address-2"><span id="b8e3"></span>B8E3</td>
+<td class="instruction">BIT 1,(IX+$09)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="B8CD.html#b8ee">Script_UpdateAndrew_Waiting</a> if Andrew has already asked for a boat.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b8e7"></span>B8E7</td>
+<td class="instruction">JR NZ,<a href="B8CD.html#b8ee">Script_UpdateAndrew_Waiting</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b8e9"></span>B8E9</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="1">Use reaction 01, to ask for one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b8eb"></span>B8EB</td>
+<td class="instruction">JP <a href="B8CD.html#b92b">Script_UpdateAndrew_React</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="B8CD.html#b92b">Script_UpdateAndrew_React</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b8ee"></span>
+<div class="comments">
+<div class="paragraph">
+Andrew has already asked for a boat.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Script_UpdateAndrew_Waiting</td>
+<td class="address-2"><span id="b8ee"></span>B8EE</td>
+<td class="instruction">LD A,($6D83)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="B8CD.html#b8fc">Script_UpdateAndrew_TestBath</a> if the timer is still running.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b8f1"></span>B8F1</td>
+<td class="instruction">BIT 4,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b8f3"></span>B8F3</td>
+<td class="instruction">JR NZ,<a href="B8CD.html#b8fc">Script_UpdateAndrew_TestBath</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b8f5"></span>B8F5</td>
+<td class="instruction">SET 0,(IX+$09)</td>
+<td class="comment-1" rowspan="1">Set the busy flag, because Andrew has nothing more to say.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b8f9"></span>B8F9</td>
+<td class="instruction">JP <a href="B934.html#b962">Script_MakeAndrewSpeak_LowerArm</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="B934.html#b962">Script_MakeAndrewSpeak_LowerArm</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b8fc"></span>
+<div class="comments">
+<div class="paragraph">
+There is still time, so see what Flunky has put down.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Script_UpdateAndrew_TestBath</td>
+<td class="address-2"><span id="b8fc"></span>B8FC</td>
+<td class="instruction">LD IY,$AF7C</td>
+<td class="comment-1" rowspan="4">Jump to <a href="9CCE.html">AdvanceScriptInstruction</a> if there is nothing on the edge of the bath at <a href="AEA4.html#af7c">StateData_EdgeOfBath</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b900"></span>B900</td>
+<td class="instruction">LD A,(IY+$09)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b903"></span>B903</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b904"></span>B904</td>
+<td class="instruction">JP Z,<a href="9CCE.html">AdvanceScriptInstruction</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b907"></span>B907</td>
+<td class="instruction">CP $02</td>
+<td class="comment-1" rowspan="2">Jump to <a href="B8CD.html#b922">Script_UpdateAndrew_Book</a> if it is the autograph book (02).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b909"></span>B909</td>
+<td class="instruction">JR Z,<a href="B8CD.html#b922">Script_UpdateAndrew_Book</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b90b"></span>B90B</td>
+<td class="instruction">BIT 3,(IX+$09)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="9CCE.html">AdvanceScriptInstruction</a> if Andrew already has his boat.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b90f"></span>B90F</td>
+<td class="instruction">JP NZ,<a href="9CCE.html">AdvanceScriptInstruction</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b912"></span>B912</td>
+<td class="instruction">BIT 2,(IX+$09)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="9CCE.html">AdvanceScriptInstruction</a> if Flunky hasn't been away.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b916"></span>B916</td>
+<td class="instruction">JP Z,<a href="9CCE.html">AdvanceScriptInstruction</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b919"></span>B919</td>
+<td class="instruction">RES 2,(IX+$09)</td>
+<td class="comment-1" rowspan="1">Show that Flunky is back.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b91d"></span>B91D</td>
+<td class="instruction">LD A,$02</td>
+<td class="comment-1" rowspan="1">Use reaction 02, to look at what he has brought.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b91f"></span>B91F</td>
+<td class="instruction">JP <a href="B8CD.html#b92b">Script_UpdateAndrew_React</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="B8CD.html#b92b">Script_UpdateAndrew_React</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b922"></span>
+<div class="comments">
+<div class="paragraph">
+Andrew only signs the book once he has his boat.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Script_UpdateAndrew_Book</td>
+<td class="address-2"><span id="b922"></span>B922</td>
+<td class="instruction">BIT 3,(IX+$09)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="9CCE.html">AdvanceScriptInstruction</a> if Andrew doesn't have his boat yet.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b926"></span>B926</td>
+<td class="instruction">JP Z,<a href="9CCE.html">AdvanceScriptInstruction</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b929"></span>B929</td>
+<td class="instruction">LD A,$03</td>
+<td class="comment-1" rowspan="1">Use reaction 03, to sign the book.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b92b"></span>
+<div class="comments">
+<div class="paragraph">
+The script runs <a href="B934.html">Script_MakeAndrewSpeak</a>, which uses this reaction to choose what he says.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Script_UpdateAndrew_React</td>
+<td class="address-2"><span id="b92b"></span>B92B</td>
+<td class="instruction">LD ($6DAB),A</td>
+<td class="comment-1" rowspan="1">Write the reaction to *<a href="6DA7.html#6dab">AndrewReaction</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b92e"></span>B92E</td>
+<td class="instruction">LD HL,$B876</td>
+<td class="comment-1" rowspan="2">Switch to the script at <a href="B86E.html#b876">B876</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b931"></span>B931</td>
+<td class="instruction">JP <a href="9CCE.html#9cd0">ScriptInstruction</a></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="B8B6.html">B8B6</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#b8cd">Map</a></td>
+<td class="next">
+Next: <a href="B934.html">B934</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../dec/asm/47309.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

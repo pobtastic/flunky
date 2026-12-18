@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Data at A3E6</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Data at A3E6. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Data at A3E6" />
+<meta property="og:description" content="Flunky: Data at A3E6. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/A3E6.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/A3E6.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Data at A3E6",
+"name": "Flunky: Data at A3E6",
+"description": "Flunky: Data at A3E6. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/A3E6.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at A3E6"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/A3E6.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="A33D.html">A33D</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#a3e6">Map</a></td>
+<td class="next">
+Next: <a href="A404.html">A404</a>
+</td>
+</tr>
+</table>
+<div class="description">A3E6: Room Data: Level 1</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Five bytes for each room, copied to <a href="6D9F.html">TempStore_RoomDimension_Depth</a> by <a href="9394.html">Get_CurrentRoom</a>: the number of depth levels, then the left, right, top and bottom edges of the room in character cells. Each picture is drawn by the game's own routines: <a href="89A2.html">SetUp_Level</a>, <a href="9394.html">Get_CurrentRoom</a>, <a href="93CA.html">SetUp_RoomDisplay</a>, <a href="9374.html">Clear_Room</a>, <a href="9836.html">PopulatePrimaryDisplay_LayoutData</a> and <a href="94A5.html">Draw_DisplayBuffer</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">RoomData_Level1</td>
+<td class="address-1"><span id="a3e6"></span>A3E6</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1">Room 00 (no dimensions on this level).</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a3eb"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="level-1-room-01" src="../images/scr/level-1-room-01.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a3eb"></span>A3EB</td>
+<td class="instruction">DEFB $04,$00,$17,$06,$17</td>
+<td class="comment-1" rowspan="1">Room 01.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a3f0"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="level-1-room-02" src="../images/scr/level-1-room-02.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a3f0"></span>A3F0</td>
+<td class="instruction">DEFB $02,$00,$11,$06,$17</td>
+<td class="comment-1" rowspan="1">Room 02.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a3f5"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="level-1-room-03" src="../images/scr/level-1-room-03.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a3f5"></span>A3F5</td>
+<td class="instruction">DEFB $02,$0E,$1F,$06,$17</td>
+<td class="comment-1" rowspan="1">Room 03.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a3fa"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="level-1-room-04" src="../images/scr/level-1-room-04.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a3fa"></span>A3FA</td>
+<td class="instruction">DEFB $02,$00,$1F,$06,$17</td>
+<td class="comment-1" rowspan="1">Room 04.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a3ff"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="level-1-room-05" src="../images/scr/level-1-room-05.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a3ff"></span>A3FF</td>
+<td class="instruction">DEFB $02,$00,$11,$0C,$17</td>
+<td class="comment-1" rowspan="1">Room 05.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="A33D.html">A33D</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#a3e6">Map</a></td>
+<td class="next">
+Next: <a href="A404.html">A404</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../dec/asm/41958.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

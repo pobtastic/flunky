@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Routine at 90C2</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Routine at 90C2. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Routine at 90C2" />
+<meta property="og:description" content="Flunky: Routine at 90C2. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/90C2.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/90C2.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Routine at 90C2",
+"name": "Flunky: Routine at 90C2",
+"description": "Flunky: Routine at 90C2. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/90C2.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 90C2"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/90C2.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="9075.html">9075</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#90c2">Map</a></td>
+<td class="next">
+Next: <a href="913E.html">913E</a>
+</td>
+</tr>
+</table>
+<div class="description">90C2: Use Hands</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="8C47.html">Run_Script_Flunky</a>.
+</div>
+<div class="paragraph">
+Handles the "fire" control. Empty hands take an object out of a pocket. An object that has just been picked up goes into a pocket if it fits, and any other is put down.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">IX</td>
+<td class="register-desc">Address of Flunky's state data</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Use_Hands</td>
+<td class="address-2"><span id="90c2"></span>90C2</td>
+<td class="instruction">BIT 4,(IX+$09)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="90C2.html#90f2">Use_Hands_TakeFromPocket</a> if Flunky's hands are empty.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="90c6"></span>90C6</td>
+<td class="instruction">JR Z,<a href="90C2.html#90f2">Use_Hands_TakeFromPocket</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="90c8"></span>90C8</td>
+<td class="instruction">LD A,($6D83)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="90C2.html#9113">Use_Hands_PutInPocket</a> if he hasn't moved since he picked the object up.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="90cb"></span>90CB</td>
+<td class="instruction">BIT 1,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="90cd"></span>90CD</td>
+<td class="instruction">JR Z,<a href="90C2.html#9113">Use_Hands_PutInPocket</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="90cf"></span>90CF</td>
+<td class="instruction">RES 1,A</td>
+<td class="comment-1" rowspan="2">Reset the flag that shows he has moved.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="90d1"></span>90D1</td>
+<td class="instruction">LD ($6D83),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="90d4"></span>
+<div class="comments">
+<div class="paragraph">
+Put the object down on the side that Flunky is facing.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Use_Hands_PutDown</td>
+<td class="address-2"><span id="90d4"></span>90D4</td>
+<td class="instruction">BIT 1,(IX+$09)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="90C2.html#90e6">Use_Hands_PutDownBehind</a> if he is facing into the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="90d8"></span>90D8</td>
+<td class="instruction">JR NZ,<a href="90C2.html#90e6">Use_Hands_PutDownBehind</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="90da"></span>90DA</td>
+<td class="instruction">CALL <a href="968A.html">Find_EntityInFront</a></td>
+<td class="comment-1" rowspan="1">Call <a href="968A.html">Find_EntityInFront</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="90dd"></span>90DD</td>
+<td class="instruction">JP NC,<a href="8C47.html#8c8b">Stop_Flunky</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="8C47.html#8c8b">Stop_Flunky</a> if there is already something in front of him.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="90e0"></span>90E0</td>
+<td class="instruction">LD HL,$8BBD</td>
+<td class="comment-1" rowspan="2">Switch to the script at <a href="8A37.html#8bbd">8BBD</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="90e3"></span>90E3</td>
+<td class="instruction">JP <a href="9CCE.html#9cd0">ScriptInstruction</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="90e6"></span>
+<div class="comments">
+<div class="paragraph">
+Flunky is facing into the screen, so the object goes behind him.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Use_Hands_PutDownBehind</td>
+<td class="address-2"><span id="90e6"></span>90E6</td>
+<td class="instruction">CALL <a href="96F2.html#96f6">Find_EntityOneStepBehind</a></td>
+<td class="comment-1" rowspan="1">Call <a href="96F2.html#96f6">Find_EntityOneStepBehind</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="90e9"></span>90E9</td>
+<td class="instruction">JP NC,<a href="8C47.html#8c8b">Stop_Flunky</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="8C47.html#8c8b">Stop_Flunky</a> if there is already something behind him.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="90ec"></span>90EC</td>
+<td class="instruction">LD HL,$8BD1</td>
+<td class="comment-1" rowspan="2">Switch to the script at <a href="8A37.html#8bd1">8BD1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="90ef"></span>90EF</td>
+<td class="instruction">JP <a href="9CCE.html#9cd0">ScriptInstruction</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="90f2"></span>
+<div class="comments">
+<div class="paragraph">
+Take an object out of the first pocket.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Use_Hands_TakeFromPocket</td>
+<td class="address-2"><span id="90f2"></span>90F2</td>
+<td class="instruction">LD A,($6DB9)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="8C47.html#8c8b">Stop_Flunky</a> if the pocket is empty.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="90f5"></span>90F5</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="90f6"></span>90F6</td>
+<td class="instruction">JP Z,<a href="8C47.html#8c8b">Stop_Flunky</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="90f9"></span>90F9</td>
+<td class="instruction">PUSH AF</td>
+<td class="comment-1" rowspan="1">Stash the type of the object on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="90fa"></span>90FA</td>
+<td class="instruction">LD DE,$6DB9</td>
+<td class="comment-1" rowspan="4">Move the contents of the other pockets down by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="90fd"></span>90FD</td>
+<td class="instruction">LD HL,$6DBA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9100"></span>9100</td>
+<td class="instruction">LD BC,$0003</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9103"></span>9103</td>
+<td class="instruction">LDIR</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9105"></span>9105</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="1">Restore the type of the object from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9106"></span>9106</td>
+<td class="instruction">LD ($6D92),A</td>
+<td class="comment-1" rowspan="1">Record which object Flunky is carrying.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9109"></span>9109</td>
+<td class="instruction">CALL <a href="9466.html">Find_EntityByType</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9466.html">Find_EntityByType</a> to find it.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="910c"></span>910C</td>
+<td class="instruction">LD ($6DC0),IY</td>
+<td class="comment-1" rowspan="1">Write its address to *<a href="6DB0.html#6dc0">ObjectCarried</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9110"></span>9110</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1">Set <span class="register">A</span> to 00 to take the object out.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9111"></span>9111</td>
+<td class="instruction">JR <a href="90C2.html#9135">Use_Hands_SetPocketFlag</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="90C2.html#9135">Use_Hands_SetPocketFlag</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9113"></span>
+<div class="comments">
+<div class="paragraph">
+Put the object into a free pocket.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Use_Hands_PutInPocket</td>
+<td class="address-2"><span id="9113"></span>9113</td>
+<td class="instruction">LD IY,($6DC0)</td>
+<td class="comment-1" rowspan="2">Point <span class="register">IY</span> at the object being carried, and load <span class="register">A</span> with its type.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9117"></span>9117</td>
+<td class="instruction">LD A,($6D92)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="911a"></span>911A</td>
+<td class="instruction">BIT 5,(IY+$0A)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="90C2.html#90d4">Use_Hands_PutDown</a> if it doesn't fit in a pocket.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="911e"></span>911E</td>
+<td class="instruction">JP Z,<a href="90C2.html#90d4">Use_Hands_PutDown</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9121"></span>9121</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1">Store the type of the object in <span class="register">C</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9122"></span>9122</td>
+<td class="instruction">LD DE,$6DB9</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at the pockets at <a href="6DB0.html#6db9">Pockets</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9125"></span>9125</td>
+<td class="instruction">LD B,$03</td>
+<td class="comment-1" rowspan="1">There are 03 pockets to check.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9127"></span>
+<div class="comments">
+<div class="paragraph">
+Look for the first free pocket.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Use_Hands_PutInPocket_Loop</td>
+<td class="address-2"><span id="9127"></span>9127</td>
+<td class="instruction">LD A,(DE)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="90C2.html#9131">Use_Hands_PutInPocket_Found</a> if this pocket is empty.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9128"></span>9128</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9129"></span>9129</td>
+<td class="instruction">JR Z,<a href="90C2.html#9131">Use_Hands_PutInPocket_Found</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="912b"></span>912B</td>
+<td class="instruction">INC DE</td>
+<td class="comment-1" rowspan="1">Move on to the next pocket.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="912c"></span>912C</td>
+<td class="instruction">DJNZ <a href="90C2.html#9127">Use_Hands_PutInPocket_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the pocket counter by one and loop back to <a href="90C2.html#9127">Use_Hands_PutInPocket_Loop</a> until all of the pockets have been checked.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="912e"></span>912E</td>
+<td class="instruction">JP <a href="90C2.html#90d4">Use_Hands_PutDown</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="90C2.html#90d4">Use_Hands_PutDown</a>.</td>
+</tr>
+<tr>
+<td class="asm-label">Use_Hands_PutInPocket_Found</td>
+<td class="address-2"><span id="9131"></span>9131</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="2">Put the object into this pocket.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9132"></span>9132</td>
+<td class="instruction">LD (DE),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9133"></span>9133</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="1">Set <span class="register">A</span> to 01 to put the object away.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9135"></span>
+<div class="comments">
+<div class="paragraph">
+The script uses this flag to tell which way the object is going.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Use_Hands_SetPocketFlag</td>
+<td class="address-2"><span id="9135"></span>9135</td>
+<td class="instruction">LD ($6DAD),A</td>
+<td class="comment-1" rowspan="1">Write the flag to *<a href="6DAD.html">PocketFlag</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9138"></span>9138</td>
+<td class="instruction">LD HL,$8C2B</td>
+<td class="comment-1" rowspan="2">Switch to the script at <a href="8A37.html#8c2b">8C2B</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="913b"></span>913B</td>
+<td class="instruction">JP <a href="9CCE.html#9cd0">ScriptInstruction</a></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="9075.html">9075</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#90c2">Map</a></td>
+<td class="next">
+Next: <a href="913E.html">913E</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../dec/asm/37058.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

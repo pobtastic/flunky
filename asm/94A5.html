@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Routine at 94A5</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Routine at 94A5. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Routine at 94A5" />
+<meta property="og:description" content="Flunky: Routine at 94A5. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/94A5.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/94A5.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Routine at 94A5",
+"name": "Flunky: Routine at 94A5",
+"description": "Flunky: Routine at 94A5. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/94A5.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 94A5"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/94A5.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="9475.html">9475</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#94a5">Map</a></td>
+<td class="next">
+Next: <a href="950C.html">950C</a>
+</td>
+</tr>
+</table>
+<div class="description">94A5: Draw Display Buffer</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="809F.html">Draw_CurrentRoom</a>, <a href="882B.html">GameStart</a> and <a href="9338.html">Flash_RoomWhite</a>.
+</div>
+<div class="paragraph">
+Copies the primary display buffer to the screen. Each cell has three bytes, for the graphic set, the tile and the attribute. Cells that are the same as they were last time are skipped, by comparing them with the other buffer.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_DisplayBuffer</td>
+<td class="address-2"><span id="94a5"></span>94A5</td>
+<td class="instruction">LD IX,$5800</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at 5800 (attribute buffer).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="94a9"></span>94A9</td>
+<td class="instruction">LD HL,$5B00</td>
+<td class="comment-1" rowspan="2">Point <span class="register">HL</span> at the first display buffer (<a href="5B00.html">DisplayBuffer_First</a>), and <span class="register">DE</span> at the second one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="94ac"></span>94AC</td>
+<td class="instruction">LD DE,$6400</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="94af"></span>94AF</td>
+<td class="instruction">LD A,($6D98)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="94A5.html#94b7">Draw_DisplayBuffer_Start</a> if the first buffer is the primary one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="94b2"></span>94B2</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="94b3"></span>94B3</td>
+<td class="instruction">JP Z,<a href="94A5.html#94b7">Draw_DisplayBuffer_Start</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="94b6"></span>94B6</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1">Swap the two buffers over.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="94b7"></span>
+<div class="comments">
+<div class="paragraph">
+From here, <span class="register">HL</span> is the primary buffer and <span class="register">IY</span> is the other one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_DisplayBuffer_Start</td>
+<td class="address-2"><span id="94b7"></span>94B7</td>
+<td class="instruction">PUSH DE</td>
+<td class="comment-1" rowspan="2">Copy the address of the other buffer to <span class="register">IY</span> (using the stack).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="94b8"></span>94B8</td>
+<td class="instruction">POP IY</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="94ba"></span>
+<div class="comments">
+<div class="paragraph">
+Compare the cell with the one that was drawn last time.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_DisplayBuffer_Loop</td>
+<td class="address-2"><span id="94ba"></span>94BA</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">Fetch the graphic set.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="94bb"></span>94BB</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move on to the tile.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="94bc"></span>94BC</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="94A5.html#94fe">Draw_DisplayBuffer_Empty</a> if the cell is empty.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="94bd"></span>94BD</td>
+<td class="instruction">JP Z,<a href="94A5.html#94fe">Draw_DisplayBuffer_Empty</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="94c0"></span>94C0</td>
+<td class="instruction">CP $FF</td>
+<td class="comment-1" rowspan="2">Jump to <a href="94A5.html#9508">Draw_DisplayBuffer_Outside</a> if the cell is outside the room (FF).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="94c2"></span>94C2</td>
+<td class="instruction">JP Z,<a href="94A5.html#9508">Draw_DisplayBuffer_Outside</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="94c5"></span>94C5</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">Store the graphic set in <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="94c6"></span>94C6</td>
+<td class="instruction">LD E,$00</td>
+<td class="comment-1" rowspan="1">Start counting the bytes that haven't changed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="94c8"></span>94C8</td>
+<td class="instruction">CP (IY+$00)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="94A5.html#94cf">Draw_DisplayBuffer_Tile</a> if the graphic set has changed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="94cb"></span>94CB</td>
+<td class="instruction">JP NZ,<a href="94A5.html#94cf">Draw_DisplayBuffer_Tile</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="94ce"></span>94CE</td>
+<td class="instruction">INC E</td>
+<td class="comment-1" rowspan="1">Count this byte as the same.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="94cf"></span>
+<div class="comments">
+<div class="paragraph">
+The tile comes next.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_DisplayBuffer_Tile</td>
+<td class="address-2"><span id="94cf"></span>94CF</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">Fetch the tile.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="94d0"></span>94D0</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="94A5.html#94fe">Draw_DisplayBuffer_Empty</a> if there is no tile.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="94d1"></span>94D1</td>
+<td class="instruction">JP Z,<a href="94A5.html#94fe">Draw_DisplayBuffer_Empty</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="94d4"></span>94D4</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1">Store the tile in <span class="register">C</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="94d5"></span>94D5</td>
+<td class="instruction">CP (IY+$01)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="94A5.html#94dc">Draw_DisplayBuffer_Attribute</a> if the tile has changed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="94d8"></span>94D8</td>
+<td class="instruction">JP NZ,<a href="94A5.html#94dc">Draw_DisplayBuffer_Attribute</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="94db"></span>94DB</td>
+<td class="instruction">INC E</td>
+<td class="comment-1" rowspan="1">Count this byte as the same.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="94dc"></span>
+<div class="comments">
+<div class="paragraph">
+The attribute comes last. The cell can only be skipped if all three bytes are the same.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_DisplayBuffer_Attribute</td>
+<td class="address-2"><span id="94dc"></span>94DC</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move on to the attribute.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="94dd"></span>94DD</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="94A5.html#94e9">Draw_DisplayBuffer_DrawTile</a> if the attribute has changed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="94de"></span>94DE</td>
+<td class="instruction">CP (IY+$02)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="94e1"></span>94E1</td>
+<td class="instruction">JP NZ,<a href="94A5.html#94e9">Draw_DisplayBuffer_DrawTile</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="94e4"></span>94E4</td>
+<td class="instruction">BIT 1,E</td>
+<td class="comment-1" rowspan="2">Jump to <a href="94A5.html#94ee">Draw_DisplayBuffer_Next</a> if the other two bytes are the same as well.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="94e6"></span>94E6</td>
+<td class="instruction">JP NZ,<a href="94A5.html#94ee">Draw_DisplayBuffer_Next</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="94e9"></span>
+<div class="comments">
+<div class="paragraph">
+Something has changed, so draw the cell again.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_DisplayBuffer_DrawTile</td>
+<td class="address-2"><span id="94e9"></span>94E9</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the buffer address on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="94ea"></span>94EA</td>
+<td class="instruction">CALL <a href="950C.html">Draw_Tile</a></td>
+<td class="comment-1" rowspan="1">Call <a href="950C.html">Draw_Tile</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="94ed"></span>94ED</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the buffer address from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_DisplayBuffer_Next</td>
+<td class="address-2"><span id="94ee"></span>94EE</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="2">Move on to the next cell.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="94ef"></span>94EF</td>
+<td class="instruction">INC IX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="94f1"></span>94F1</td>
+<td class="instruction">LD A,IXh</td>
+<td class="comment-1" rowspan="3">Return if this is the end of the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="94f3"></span>94F3</td>
+<td class="instruction">CP $5B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="94f5"></span>94F5</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="94f6"></span>94F6</td>
+<td class="instruction">LD DE,$0003</td>
+<td class="comment-1" rowspan="2">Move on to the next cell of the other buffer.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="94f9"></span>94F9</td>
+<td class="instruction">ADD IY,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="94fb"></span>94FB</td>
+<td class="instruction">JP <a href="94A5.html#94ba">Draw_DisplayBuffer_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="94A5.html#94ba">Draw_DisplayBuffer_Loop</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="94fe"></span>
+<div class="comments">
+<div class="paragraph">
+An empty cell only needs its attribute.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_DisplayBuffer_Empty</td>
+<td class="address-2"><span id="94fe"></span>94FE</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move on to the attribute.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="94ff"></span>94FF</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="3">Write the attribute to the screen, with bit 6 set to make it bright.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9500"></span>9500</td>
+<td class="instruction">SET 6,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9502"></span>9502</td>
+<td class="instruction">LD (IX+$00),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9505"></span>9505</td>
+<td class="instruction">JP <a href="94A5.html#94ee">Draw_DisplayBuffer_Next</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="94A5.html#94ee">Draw_DisplayBuffer_Next</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9508"></span>
+<div class="comments">
+<div class="paragraph">
+Leave cells alone when they are outside the room.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_DisplayBuffer_Outside</td>
+<td class="address-2"><span id="9508"></span>9508</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move on to the attribute.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9509"></span>9509</td>
+<td class="instruction">JP <a href="94A5.html#94ee">Draw_DisplayBuffer_Next</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="94A5.html#94ee">Draw_DisplayBuffer_Next</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="9475.html">9475</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#94a5">Map</a></td>
+<td class="next">
+Next: <a href="950C.html">950C</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../dec/asm/38053.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

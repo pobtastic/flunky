@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Routine at 9394</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Routine at 9394. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Routine at 9394" />
+<meta property="og:description" content="Flunky: Routine at 9394. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/9394.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/9394.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Routine at 9394",
+"name": "Flunky: Routine at 9394",
+"description": "Flunky: Routine at 9394. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/9394.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 9394"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/9394.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="9374.html">9374</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#9394">Map</a></td>
+<td class="next">
+Next: <a href="93CA.html">93CA</a>
+</td>
+</tr>
+</table>
+<div class="description">9394: Get Current Room</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="809F.html">Draw_CurrentRoom</a>, <a href="8571.html">Wipe_Room</a>, <a href="882B.html">GameStart</a>, <a href="8C47.html">Run_Script_Flunky</a> and <a href="9328.html">StartRoom_Again</a>.
+</div>
+<div class="paragraph">
+Finds out which room the current character is in, and fetches its dimensions. <a href="9394.html#93a4">Get_RoomOfEntity</a> does this for any other entity.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">IX</td>
+<td class="register-desc">Address of the state data for the entity (only for <a href="9394.html#93a4">Get_RoomOfEntity</a>)</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Get_CurrentRoom</td>
+<td class="address-2"><span id="9394"></span>9394</td>
+<td class="instruction">LD IX,($6D73)</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the current character.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9398"></span>9398</td>
+<td class="instruction">LD A,(IX+$00)</td>
+<td class="comment-1" rowspan="2">Write its room to *<a href="6D8A.html">CurrentRoomIndex</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="939b"></span>939B</td>
+<td class="instruction">LD ($6D8A),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="939e"></span>939E</td>
+<td class="instruction">LD A,(IX+$09)</td>
+<td class="comment-1" rowspan="2">Write its flags to *<a href="6DDC.html">CopyOfFlunkyFlags</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93a1"></span>93A1</td>
+<td class="instruction">LD ($6DDC),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="93a4"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routines at <a href="97DD.html">Change_RoomOfEntity</a>, <a href="9FB8.html">Find_MatchingDoor</a>, <a href="A68E.html">Run_Script_Guard</a>, <a href="C98E.html">Run_Script_Corgis</a>, <a href="D2EE.html">Move_PoloBall</a> and <a href="D6A8.html">Run_Script_Wig</a>.
+</div>
+<div class="paragraph">
+This entry point finds the room for the entity at <span class="register">IX</span>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Get_RoomOfEntity</td>
+<td class="address-2"><span id="93a4"></span>93A4</td>
+<td class="instruction">LD A,(IX+$00)</td>
+<td class="comment-1" rowspan="7">Multiply the room number by five, because each room has five bytes of data.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93a7"></span>93A7</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93a8"></span>93A8</td>
+<td class="instruction">ADD A,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93a9"></span>93A9</td>
+<td class="instruction">ADD A,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93aa"></span>93AA</td>
+<td class="instruction">ADD A,E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93ab"></span>93AB</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93ac"></span>93AC</td>
+<td class="instruction">LD B,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93ae"></span>93AE</td>
+<td class="instruction">LD HL,($6D6D)</td>
+<td class="comment-1" rowspan="2">Point <span class="register">HL</span> at the data for the room.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93b1"></span>93B1</td>
+<td class="instruction">ADD HL,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93b2"></span>93B2</td>
+<td class="instruction">LD ($6DC8),HL</td>
+<td class="comment-1" rowspan="1">Write this address to *<a href="6DC6.html#6dc8">6DC8</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93b5"></span>93B5</td>
+<td class="instruction">LD C,$05</td>
+<td class="comment-1" rowspan="3">Copy the five bytes to <a href="6D9F.html">TempStore_RoomDimension_Depth</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93b7"></span>93B7</td>
+<td class="instruction">LD DE,$6D9F</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93ba"></span>93BA</td>
+<td class="instruction">LDIR</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93bc"></span>93BC</td>
+<td class="instruction">LD A,($6DA0)</td>
+<td class="comment-1" rowspan="5">Find the right-hand edge of the room, as a position for entities.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93bf"></span>93BF</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93c0"></span>93C0</td>
+<td class="instruction">LD A,($6DA1)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93c3"></span>93C3</td>
+<td class="instruction">SUB E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93c4"></span>93C4</td>
+<td class="instruction">ADD A,$64</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93c6"></span>93C6</td>
+<td class="instruction">LD ($6DA4),A</td>
+<td class="comment-1" rowspan="1">Write this to *<a href="6DA4.html">RightEdgeOfRoom</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93c9"></span>93C9</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="9374.html">9374</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#9394">Map</a></td>
+<td class="next">
+Next: <a href="93CA.html">93CA</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../dec/asm/37780.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

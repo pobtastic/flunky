@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Routine at 9188</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Routine at 9188. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Routine at 9188" />
+<meta property="og:description" content="Flunky: Routine at 9188. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/9188.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/9188.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Routine at 9188",
+"name": "Flunky: Routine at 9188",
+"description": "Flunky: Routine at 9188. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/9188.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 9188"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/9188.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="9183.html">9183</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#9188">Map</a></td>
+<td class="next">
+Next: <a href="91AD.html">91AD</a>
+</td>
+</tr>
+</table>
+<div class="description">9188: Select Next Menu Option</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Script instruction 27: moves on to the next option in *<a href="85EB.html">SelectedMenuOption</a>, and shows the lever in its lower position.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Script_SelectNextMenuOption</td>
+<td class="address-2"><span id="9188"></span>9188</td>
+<td class="instruction">LD A,($85EB)</td>
+<td class="comment-1" rowspan="3">Move the bit at *<a href="85EB.html">SelectedMenuOption</a> round to the next option.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="918b"></span>918B</td>
+<td class="instruction">RLC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="918d"></span>918D</td>
+<td class="instruction">LD ($85EB),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9190"></span>9190</td>
+<td class="instruction">LD A,($6D83)</td>
+<td class="comment-1" rowspan="3">Set bit 3 of *<a href="6D83.html">GameFlags</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9193"></span>9193</td>
+<td class="instruction">SET 3,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9195"></span>9195</td>
+<td class="instruction">LD ($6D83),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9198"></span>9198</td>
+<td class="instruction">LD BC,$77BD</td>
+<td class="comment-1" rowspan="1">Point <span class="register">BC</span> at the layout for the lowered lever, at <a href="76EF.html#77bd">77BD</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="919b"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routines at <a href="9183.html">Script_RaiseLever</a> and <a href="91C0.html">Script_RaisePortcullisWithLever</a>.
+</div>
+<div class="paragraph">
+The script instructions for both positions of the lever finish here.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Set_LeverLayout</td>
+<td class="address-2"><span id="919b"></span>919B</td>
+<td class="instruction">LD IY,($6D65)</td>
+<td class="comment-1" rowspan="3">Change the layout of the lever that Flunky is using.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="919f"></span>919F</td>
+<td class="instruction">LD (IY+$02),C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="91a2"></span>91A2</td>
+<td class="instruction">LD (IY+$03),B</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="91a5"></span>
+<div class="comments">
+<div class="paragraph">
+<audio controls="" src="../audio/lever.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/lever.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="91a5"></span>91A5</td>
+<td class="instruction">LD A,$09</td>
+<td class="comment-1" rowspan="2">Request sound 09 using <a href="D899.html">Set_PendingSound</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="91a7"></span>91A7</td>
+<td class="instruction">CALL <a href="D899.html">Set_PendingSound</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="91aa"></span>91AA</td>
+<td class="instruction">JP <a href="9CCE.html">AdvanceScriptInstruction</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="9CCE.html">AdvanceScriptInstruction</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="9183.html">9183</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#9188">Map</a></td>
+<td class="next">
+Next: <a href="91AD.html">91AD</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../dec/asm/37256.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

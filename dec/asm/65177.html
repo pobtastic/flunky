@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Flunky: Routine at 65177</title>
+<meta charset="utf-8" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="65142.html">65142</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#65177">Map</a></td>
+<td class="next">
+Next: <a href="65230.html">65230</a>
+</td>
+</tr>
+</table>
+<div class="description">65177: Routine at FE99</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="65140.html">65140</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="65177"></span>65177</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore <span class="register">BC</span> from the stack.</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65178"></span>65178</td>
+<td class="instruction">LD HL,(23728)</td>
+<td class="comment-1" rowspan="1"><span class="register">HL</span>=*<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5CB0.html">NMIADD</a>.</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65181"></span>65181</td>
+<td class="instruction">LD DE,(23670)</td>
+<td class="comment-1" rowspan="1"><span class="register">DE</span>=*<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C76.html">SEED</a>.</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65185"></span>65185</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1"><span class="register">HL</span>+=<span class="register">DE</span>.</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65186"></span>65186</td>
+<td class="instruction">LD DE,28000</td>
+<td class="comment-1" rowspan="1"><span class="register">DE</span>=<a href="28000.html">28000</a>.</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65189"></span>65189</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1">Exchange the <span class="register">DE</span> and <span class="register">HL</span> registers.</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65190"></span>65190</td>
+<td class="instruction">LD BC,36850</td>
+<td class="comment-1" rowspan="1"><span class="register">BC</span>=36850.</td>
+</tr>
+<tr>
+<td class="address-2"><span id="65193"></span>65193</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">HL</span>.</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65194"></span>65194</td>
+<td class="instruction">XOR D</td>
+<td class="comment-1" rowspan="1"><span class="register">D</span>=0.</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65195"></span>65195</td>
+<td class="instruction">ADD A,E</td>
+<td class="comment-1" rowspan="1"><span class="register">A</span>+=<span class="register">E</span>.</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65196"></span>65196</td>
+<td class="instruction">CPL</td>
+<td class="comment-1" rowspan="1">Invert the bits in <span class="register">A</span>.</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65197"></span>65197</td>
+<td class="instruction">LD D,A</td>
+<td class="comment-1" rowspan="1"><span class="register">D</span>=<span class="register">A</span>.</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65198"></span>65198</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<span class="register">HL</span>.</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65199"></span>65199</td>
+<td class="instruction">OUT (254),A</td>
+<td class="comment-1" rowspan="1">Send <span class="register">A</span> to the speaker.</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65201"></span>65201</td>
+<td class="instruction">INC E</td>
+<td class="comment-1" rowspan="1">Increment <span class="register">E</span> by one.</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65202"></span>65202</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65203"></span>65203</td>
+<td class="instruction">DEC BC</td>
+<td class="comment-1" rowspan="1">Decrease <span class="register">BC</span> by one.</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65204"></span>65204</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="3">Jump to <a href="65177.html#65193">65193</a> until <span class="register">BC</span> is zero.</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65205"></span>65205</td>
+<td class="instruction">OR C</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65206"></span>65206</td>
+<td class="instruction">JR NZ,<a href="65177.html#65193">65193</a></td>
+</tr>
+<tr>
+<td class="address-1"><span id="65208"></span>65208</td>
+<td class="instruction">OUT (254),A</td>
+<td class="comment-1" rowspan="1">Send <span class="register">A</span> to the speaker.</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65210"></span>65210</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore <span class="register">BC</span> from the stack.</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65211"></span>65211</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="1"><span class="register">A</span>=<span class="register">C</span>.</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65212"></span>65212</td>
+<td class="instruction">ADD A,50</td>
+<td class="comment-1" rowspan="1"><span class="register">A</span>+=50.</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65214"></span>65214</td>
+<td class="instruction">LD (65227),A</td>
+<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<a href="65177.html#65227">65227</a>.</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65217"></span>65217</td>
+<td class="instruction">EX (SP),IY</td>
+<td class="comment-1" rowspan="1">Exchange the *<span class="register">SP</span> and <span class="register">IY</span> registers.</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65219"></span>65219</td>
+<td class="instruction">LD IY,23610</td>
+<td class="comment-1" rowspan="1"><span class="register">IY</span>=<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C3A.html">ERR_NR</a>.</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65223"></span>65223</td>
+<td class="instruction">LD SP,27998</td>
+<td class="comment-1" rowspan="1"><span class="register">SP</span>=<a href="27998.html">27998</a>.</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65226"></span>65226</td>
+<td class="instruction">EI</td>
+<td class="comment-1" rowspan="1">Enable interrupts.</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65227"></span>65227</td>
+<td class="instruction">JP <a href="57500.html">57500</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="57500.html">57500</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="65142.html">65142</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#65177">Map</a></td>
+<td class="next">
+Next: <a href="65230.html">65230</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha &copy; 2024 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 9.2b1.</div>
+<div class="repository">Link to <a href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="asm/65177.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

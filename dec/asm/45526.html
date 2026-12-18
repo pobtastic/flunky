@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Data at 45526</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Data at 45526. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Data at 45526" />
+<meta property="og:description" content="Flunky: Data at 45526. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/45526.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/45526.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Data at 45526",
+"name": "Flunky: Data at 45526",
+"description": "Flunky: Data at 45526. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/45526.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at 45526"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/45526.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="45492.html">45492</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#45526">Map</a></td>
+<td class="next">
+Next: <a href="45926.html">45926</a>
+</td>
+</tr>
+</table>
+<div class="description">45526: Graphic Layout: Bathroom</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Signs, a bath, a towel rail, a water heater, two kinds of bomb and an explosion.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="45526"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="layout-b1d6" src="../../images/scr/layout-b1d6.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">GraphicLayout_Bathroom</td>
+<td class="address-1"><span id="45526"></span>45526</td>
+<td class="instruction">DEFB 244,5</td>
+<td class="comment-1" rowspan="1">Set the graphic set to <a href="61005.html">5</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45528"></span>45528</td>
+<td class="instruction">DEFB 242,6</td>
+<td class="comment-1" rowspan="1">Set the current attribute to yellow ink on black paper (6).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45530"></span>45530</td>
+<td class="instruction">DEFB 58,36</td>
+<td class="comment-1" rowspan="1">Draw tile 58, then move right by 4, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45532"></span>45532</td>
+<td class="instruction">DEFB 58,28</td>
+<td class="comment-1" rowspan="1">Draw tile 58, then move left by 4 and down by 1, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45534"></span>45534</td>
+<td class="instruction">DEFB 12,33</td>
+<td class="comment-1" rowspan="1">Draw tile 12, then move right by 1, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45536"></span>45536</td>
+<td class="instruction">DEFB 13,33</td>
+<td class="comment-1" rowspan="1">Draw tile 13, then move right by 1, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45538"></span>45538</td>
+<td class="instruction">DEFB 13,33</td>
+<td class="comment-1" rowspan="1">Draw tile 13, then move right by 1, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45540"></span>45540</td>
+<td class="instruction">DEFB 13,33</td>
+<td class="comment-1" rowspan="1">Draw tile 13, then move right by 1, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45542"></span>45542</td>
+<td class="instruction">DEFB 13,33</td>
+<td class="comment-1" rowspan="1">Draw tile 13, then move right by 1, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45544"></span>45544</td>
+<td class="instruction">DEFB 20,27</td>
+<td class="comment-1" rowspan="1">Draw tile 20, then move left by 5 and down by 1, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45546"></span>45546</td>
+<td class="instruction">DEFB 15,37</td>
+<td class="comment-1" rowspan="1">Draw tile 15, then move right by 5, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45548"></span>45548</td>
+<td class="instruction">DEFB 21,27</td>
+<td class="comment-1" rowspan="1">Draw tile 21, then move left by 5 and down by 1, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45550"></span>45550</td>
+<td class="instruction">DEFB 15,37</td>
+<td class="comment-1" rowspan="1">Draw tile 15, then move right by 5, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45552"></span>45552</td>
+<td class="instruction">DEFB 21,27</td>
+<td class="comment-1" rowspan="1">Draw tile 21, then move left by 5 and down by 1, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45554"></span>45554</td>
+<td class="instruction">DEFB 17,33</td>
+<td class="comment-1" rowspan="1">Draw tile 17, then move right by 1, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45556"></span>45556</td>
+<td class="instruction">DEFB 18,33</td>
+<td class="comment-1" rowspan="1">Draw tile 18, then move right by 1, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45558"></span>45558</td>
+<td class="instruction">DEFB 18,33</td>
+<td class="comment-1" rowspan="1">Draw tile 18, then move right by 1, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45560"></span>45560</td>
+<td class="instruction">DEFB 18,33</td>
+<td class="comment-1" rowspan="1">Draw tile 18, then move right by 1, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45562"></span>45562</td>
+<td class="instruction">DEFB 18,33</td>
+<td class="comment-1" rowspan="1">Draw tile 18, then move right by 1, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45564"></span>45564</td>
+<td class="instruction">DEFB 22,33</td>
+<td class="comment-1" rowspan="1">Draw tile 22, then move right by 1, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45566"></span>45566</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Load the stored coordinates and return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="45567"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="layout-b1ff" src="../../images/scr/layout-b1ff.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45567"></span>45567</td>
+<td class="instruction">DEFB 244,5</td>
+<td class="comment-1" rowspan="1">Set the graphic set to <a href="61005.html">5</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45569"></span>45569</td>
+<td class="instruction">DEFB 242,6</td>
+<td class="comment-1" rowspan="1">Set the current attribute to yellow ink on black paper (6).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45571"></span>45571</td>
+<td class="instruction">DEFB 12,33</td>
+<td class="comment-1" rowspan="1">Draw tile 12, then move right by 1, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45573"></span>45573</td>
+<td class="instruction">DEFB 13,33</td>
+<td class="comment-1" rowspan="1">Draw tile 13, then move right by 1, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45575"></span>45575</td>
+<td class="instruction">DEFB 13,33</td>
+<td class="comment-1" rowspan="1">Draw tile 13, then move right by 1, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45577"></span>45577</td>
+<td class="instruction">DEFB 20,29</td>
+<td class="comment-1" rowspan="1">Draw tile 20, then move left by 3 and down by 1, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45579"></span>45579</td>
+<td class="instruction">DEFB 15,35</td>
+<td class="comment-1" rowspan="1">Draw tile 15, then move right by 3, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45581"></span>45581</td>
+<td class="instruction">DEFB 21,29</td>
+<td class="comment-1" rowspan="1">Draw tile 21, then move left by 3 and down by 1, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45583"></span>45583</td>
+<td class="instruction">DEFB 17,33</td>
+<td class="comment-1" rowspan="1">Draw tile 17, then move right by 1, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45585"></span>45585</td>
+<td class="instruction">DEFB 18,33</td>
+<td class="comment-1" rowspan="1">Draw tile 18, then move right by 1, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45587"></span>45587</td>
+<td class="instruction">DEFB 18,33</td>
+<td class="comment-1" rowspan="1">Draw tile 18, then move right by 1, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45589"></span>45589</td>
+<td class="instruction">DEFB 22,33</td>
+<td class="comment-1" rowspan="1">Draw tile 22, then move right by 1, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45591"></span>45591</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Load the stored coordinates and return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="45592"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="layout-b218" src="../../images/scr/layout-b218.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45592"></span>45592</td>
+<td class="instruction">DEFB 244,3</td>
+<td class="comment-1" rowspan="1">Set the graphic set to <a href="59477.html">3</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45594"></span>45594</td>
+<td class="instruction">DEFB 118,4,33</td>
+<td class="comment-1" rowspan="1">Draw tile 118 in green ink on black paper (4), then move right by 1, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45597"></span>45597</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Load the stored coordinates and return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="45598"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="layout-b21e" src="../../images/scr/layout-b21e.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45598"></span>45598</td>
+<td class="instruction">DEFB 244,5</td>
+<td class="comment-1" rowspan="1">Set the graphic set to <a href="61005.html">5</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45600"></span>45600</td>
+<td class="instruction">DEFB 242,65</td>
+<td class="comment-1" rowspan="1">Set the current attribute to bright blue ink on black paper (65).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45602"></span>45602</td>
+<td class="instruction">DEFB 238,5</td>
+<td class="comment-1" rowspan="1">Start a loop of count 5.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45604"></span>45604</td>
+<td class="instruction">DEFB 117,165</td>
+<td class="comment-1" rowspan="1">Draw tile 117, then move right by 5, keeping black paper.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45606"></span>45606</td>
+<td class="instruction">DEFB 117,155</td>
+<td class="comment-1" rowspan="1">Draw tile 117, then move left by 5 and down by 1, keeping black paper.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45608"></span>45608</td>
+<td class="instruction">DEFB 118,161</td>
+<td class="comment-1" rowspan="1">Draw tile 118, then move right by 1, keeping black paper.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45610"></span>45610</td>
+<td class="instruction">DEFB 119,33</td>
+<td class="comment-1" rowspan="1">Draw tile 119, then move right by 1, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45612"></span>45612</td>
+<td class="instruction">DEFB 119,33</td>
+<td class="comment-1" rowspan="1">Draw tile 119, then move right by 1, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45614"></span>45614</td>
+<td class="instruction">DEFB 119,33</td>
+<td class="comment-1" rowspan="1">Draw tile 119, then move right by 1, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45616"></span>45616</td>
+<td class="instruction">DEFB 119,33</td>
+<td class="comment-1" rowspan="1">Draw tile 119, then move right by 1, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45618"></span>45618</td>
+<td class="instruction">DEFB 118,155</td>
+<td class="comment-1" rowspan="1">Draw tile 118, then move left by 5 and down by 1, keeping black paper.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45620"></span>45620</td>
+<td class="instruction">DEFB 239</td>
+<td class="comment-1" rowspan="1">End the current loop.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45621"></span>45621</td>
+<td class="instruction">DEFB 242,1</td>
+<td class="comment-1" rowspan="1">Set the current attribute to blue ink on black paper (1).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45623"></span>45623</td>
+<td class="instruction">DEFB 238,6</td>
+<td class="comment-1" rowspan="1">Start a loop of count 6.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45625"></span>45625</td>
+<td class="instruction">DEFB 120,33</td>
+<td class="comment-1" rowspan="1">Draw tile 120, then move right by 1, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45627"></span>45627</td>
+<td class="instruction">DEFB 239</td>
+<td class="comment-1" rowspan="1">End the current loop.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45628"></span>45628</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Load the stored coordinates and return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="45629"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="layout-b23d" src="../../images/scr/layout-b23d.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45629"></span>45629</td>
+<td class="instruction">DEFB 244,5</td>
+<td class="comment-1" rowspan="1">Set the graphic set to <a href="61005.html">5</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45631"></span>45631</td>
+<td class="instruction">DEFB 250,254,0</td>
+<td class="comment-1" rowspan="1">Move the cursor up by 2.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45634"></span>45634</td>
+<td class="instruction">DEFB 89,6,33</td>
+<td class="comment-1" rowspan="1">Draw tile 89 in yellow ink on black paper (6), then move right by 1, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45637"></span>45637</td>
+<td class="instruction">DEFB 89,134,31</td>
+<td class="comment-1" rowspan="1">Draw tile 89 in yellow ink on black paper, mirrored (134), then move left by 1 and down by 1, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45640"></span>45640</td>
+<td class="instruction">DEFB 90,6,33</td>
+<td class="comment-1" rowspan="1">Draw tile 90 in yellow ink on black paper (6), then move right by 1, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45643"></span>45643</td>
+<td class="instruction">DEFB 91,6,33</td>
+<td class="comment-1" rowspan="1">Draw tile 91 in yellow ink on black paper (6), then move right by 1, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45646"></span>45646</td>
+<td class="instruction">DEFB 93,6,30</td>
+<td class="comment-1" rowspan="1">Draw tile 93 in yellow ink on black paper (6), then move left by 2 and down by 1, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45649"></span>45649</td>
+<td class="instruction">DEFB 101,71,161</td>
+<td class="comment-1" rowspan="1">Draw tile 101 in bright white ink on black paper (71), then move right by 1, keeping black paper.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45652"></span>45652</td>
+<td class="instruction">DEFB 238,9</td>
+<td class="comment-1" rowspan="1">Start a loop of count 9.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45654"></span>45654</td>
+<td class="instruction">DEFB 100,71,161</td>
+<td class="comment-1" rowspan="1">Draw tile 100 in bright white ink on black paper (71), then move right by 1, keeping black paper.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45657"></span>45657</td>
+<td class="instruction">DEFB 239</td>
+<td class="comment-1" rowspan="1">End the current loop.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45658"></span>45658</td>
+<td class="instruction">DEFB 101,199,150</td>
+<td class="comment-1" rowspan="1">Draw tile 101 in bright white ink on black paper, mirrored (199), then move left by 10 and down by 1, keeping black paper.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45661"></span>45661</td>
+<td class="instruction">DEFB 98,6,33</td>
+<td class="comment-1" rowspan="1">Draw tile 98 in yellow ink on black paper (6), then move right by 1, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45664"></span>45664</td>
+<td class="instruction">DEFB 238,8</td>
+<td class="comment-1" rowspan="1">Start a loop of count 8.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45666"></span>45666</td>
+<td class="instruction">DEFB 0,63,33</td>
+<td class="comment-1" rowspan="1">Draw tile 0 in white ink on white paper (63), then move right by 1.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45669"></span>45669</td>
+<td class="instruction">DEFB 239</td>
+<td class="comment-1" rowspan="1">End the current loop.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45670"></span>45670</td>
+<td class="instruction">DEFB 106,7,22</td>
+<td class="comment-1" rowspan="1">Draw tile 106 in white ink on black paper (7), then move left by 10 and down by 1, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45673"></span>45673</td>
+<td class="instruction">DEFB 96,134,33</td>
+<td class="comment-1" rowspan="1">Draw tile 96 in yellow ink on black paper, mirrored (134), then move right by 1, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45676"></span>45676</td>
+<td class="instruction">DEFB 97,6,33</td>
+<td class="comment-1" rowspan="1">Draw tile 97 in yellow ink on black paper (6), then move right by 1, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45679"></span>45679</td>
+<td class="instruction">DEFB 238,8</td>
+<td class="comment-1" rowspan="1">Start a loop of count 8.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45681"></span>45681</td>
+<td class="instruction">DEFB 0,63,33</td>
+<td class="comment-1" rowspan="1">Draw tile 0 in white ink on white paper (63), then move right by 1.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45684"></span>45684</td>
+<td class="instruction">DEFB 239</td>
+<td class="comment-1" rowspan="1">End the current loop.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45685"></span>45685</td>
+<td class="instruction">DEFB 107,7,22</td>
+<td class="comment-1" rowspan="1">Draw tile 107 in white ink on black paper (7), then move left by 10 and down by 1, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45688"></span>45688</td>
+<td class="instruction">DEFB 98,6,34</td>
+<td class="comment-1" rowspan="1">Draw tile 98 in yellow ink on black paper (6), then move right by 2, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45691"></span>45691</td>
+<td class="instruction">DEFB 104,71,33</td>
+<td class="comment-1" rowspan="1">Draw tile 104 in bright white ink on black paper (71), then move right by 1, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45694"></span>45694</td>
+<td class="instruction">DEFB 102,126,33</td>
+<td class="comment-1" rowspan="1">Draw tile 102 in bright yellow ink on white paper (126), then move right by 1.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45697"></span>45697</td>
+<td class="instruction">DEFB 238,4</td>
+<td class="comment-1" rowspan="1">Start a loop of count 4.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45699"></span>45699</td>
+<td class="instruction">DEFB 0,63,33</td>
+<td class="comment-1" rowspan="1">Draw tile 0 in white ink on white paper (63), then move right by 1.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45702"></span>45702</td>
+<td class="instruction">DEFB 239</td>
+<td class="comment-1" rowspan="1">End the current loop.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45703"></span>45703</td>
+<td class="instruction">DEFB 102,254,33</td>
+<td class="comment-1" rowspan="1">Draw tile 102 in bright yellow ink on white paper, mirrored (254), then move right by 1.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45706"></span>45706</td>
+<td class="instruction">DEFB 108,71,23</td>
+<td class="comment-1" rowspan="1">Draw tile 108 in bright white ink on black paper (71), then move left by 9 and down by 1, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45709"></span>45709</td>
+<td class="instruction">DEFB 99,6,35</td>
+<td class="comment-1" rowspan="1">Draw tile 99 in yellow ink on black paper (6), then move right by 3, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45712"></span>45712</td>
+<td class="instruction">DEFB 103,70,37</td>
+<td class="comment-1" rowspan="1">Draw tile 103 in bright yellow ink on black paper (70), then move right by 5, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45715"></span>45715</td>
+<td class="instruction">DEFB 103,198,33</td>
+<td class="comment-1" rowspan="1">Draw tile 103 in bright yellow ink on black paper, mirrored (198), then move right by 1, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45718"></span>45718</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Load the stored coordinates and return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="45719"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="layout-b297" src="../../images/scr/layout-b297.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45719"></span>45719</td>
+<td class="instruction">DEFB 244,5</td>
+<td class="comment-1" rowspan="1">Set the graphic set to <a href="61005.html">5</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45721"></span>45721</td>
+<td class="instruction">DEFB 96,135,33</td>
+<td class="comment-1" rowspan="1">Draw tile 96 in white ink on black paper, mirrored (135), then move right by 1, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45724"></span>45724</td>
+<td class="instruction">DEFB 92,7,33</td>
+<td class="comment-1" rowspan="1">Draw tile 92 in white ink on black paper (7), then move right by 1, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45727"></span>45727</td>
+<td class="instruction">DEFB 0,54,33</td>
+<td class="comment-1" rowspan="1">Draw tile 0 in yellow ink on yellow paper (54), then move right by 1.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45730"></span>45730</td>
+<td class="instruction">DEFB 85,22,33</td>
+<td class="comment-1" rowspan="1">Draw tile 85 in yellow ink on red paper (22), then move right by 1.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45733"></span>45733</td>
+<td class="instruction">DEFB 0,54,33</td>
+<td class="comment-1" rowspan="1">Draw tile 0 in yellow ink on yellow paper (54), then move right by 1.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45736"></span>45736</td>
+<td class="instruction">DEFB 92,7,33</td>
+<td class="comment-1" rowspan="1">Draw tile 92 in white ink on black paper (7), then move right by 1, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45739"></span>45739</td>
+<td class="instruction">DEFB 96,7,26</td>
+<td class="comment-1" rowspan="1">Draw tile 96 in white ink on black paper (7), then move left by 6 and down by 1, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45742"></span>45742</td>
+<td class="instruction">DEFB 238,3</td>
+<td class="comment-1" rowspan="1">Start a loop of count 3.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45744"></span>45744</td>
+<td class="instruction">DEFB 98,7,34</td>
+<td class="comment-1" rowspan="1">Draw tile 98 in white ink on black paper (7), then move right by 2, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45747"></span>45747</td>
+<td class="instruction">DEFB 0,54,33</td>
+<td class="comment-1" rowspan="1">Draw tile 0 in yellow ink on yellow paper (54), then move right by 1.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45750"></span>45750</td>
+<td class="instruction">DEFB 85,22,33</td>
+<td class="comment-1" rowspan="1">Draw tile 85 in yellow ink on red paper (22), then move right by 1.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45753"></span>45753</td>
+<td class="instruction">DEFB 0,54,34</td>
+<td class="comment-1" rowspan="1">Draw tile 0 in yellow ink on yellow paper (54), then move right by 2.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45756"></span>45756</td>
+<td class="instruction">DEFB 98,7,26</td>
+<td class="comment-1" rowspan="1">Draw tile 98 in white ink on black paper (7), then move left by 6 and down by 1, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45759"></span>45759</td>
+<td class="instruction">DEFB 239</td>
+<td class="comment-1" rowspan="1">End the current loop.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45760"></span>45760</td>
+<td class="instruction">DEFB 94,7,33</td>
+<td class="comment-1" rowspan="1">Draw tile 94 in white ink on black paper (7), then move right by 1, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45763"></span>45763</td>
+<td class="instruction">DEFB 92,7,33</td>
+<td class="comment-1" rowspan="1">Draw tile 92 in white ink on black paper (7), then move right by 1, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45766"></span>45766</td>
+<td class="instruction">DEFB 0,54,33</td>
+<td class="comment-1" rowspan="1">Draw tile 0 in yellow ink on yellow paper (54), then move right by 1.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45769"></span>45769</td>
+<td class="instruction">DEFB 85,22,33</td>
+<td class="comment-1" rowspan="1">Draw tile 85 in yellow ink on red paper (22), then move right by 1.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45772"></span>45772</td>
+<td class="instruction">DEFB 0,54,33</td>
+<td class="comment-1" rowspan="1">Draw tile 0 in yellow ink on yellow paper (54), then move right by 1.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45775"></span>45775</td>
+<td class="instruction">DEFB 92,7,33</td>
+<td class="comment-1" rowspan="1">Draw tile 92 in white ink on black paper (7), then move right by 1, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45778"></span>45778</td>
+<td class="instruction">DEFB 94,135,26</td>
+<td class="comment-1" rowspan="1">Draw tile 94 in white ink on black paper, mirrored (135), then move left by 6 and down by 1, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45781"></span>45781</td>
+<td class="instruction">DEFB 98,7,34</td>
+<td class="comment-1" rowspan="1">Draw tile 98 in white ink on black paper (7), then move right by 2, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45784"></span>45784</td>
+<td class="instruction">DEFB 84,6,33</td>
+<td class="comment-1" rowspan="1">Draw tile 84 in yellow ink on black paper (6), then move right by 1, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45787"></span>45787</td>
+<td class="instruction">DEFB 84,6,33</td>
+<td class="comment-1" rowspan="1">Draw tile 84 in yellow ink on black paper (6), then move right by 1, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45790"></span>45790</td>
+<td class="instruction">DEFB 84,6,34</td>
+<td class="comment-1" rowspan="1">Draw tile 84 in yellow ink on black paper (6), then move right by 2, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45793"></span>45793</td>
+<td class="instruction">DEFB 98,7,26</td>
+<td class="comment-1" rowspan="1">Draw tile 98 in white ink on black paper (7), then move left by 6 and down by 1, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45796"></span>45796</td>
+<td class="instruction">DEFB 98,7,38</td>
+<td class="comment-1" rowspan="1">Draw tile 98 in white ink on black paper (7), then move right by 6, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45799"></span>45799</td>
+<td class="instruction">DEFB 98,7,26</td>
+<td class="comment-1" rowspan="1">Draw tile 98 in white ink on black paper (7), then move left by 6 and down by 1, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45802"></span>45802</td>
+<td class="instruction">DEFB 99,7,38</td>
+<td class="comment-1" rowspan="1">Draw tile 99 in white ink on black paper (7), then move right by 6, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45805"></span>45805</td>
+<td class="instruction">DEFB 99,7,33</td>
+<td class="comment-1" rowspan="1">Draw tile 99 in white ink on black paper (7), then move right by 1, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45808"></span>45808</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Load the stored coordinates and return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="45809"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="layout-b2f1" src="../../images/scr/layout-b2f1.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45809"></span>45809</td>
+<td class="instruction">DEFB 244,5</td>
+<td class="comment-1" rowspan="1">Set the graphic set to <a href="61005.html">5</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45811"></span>45811</td>
+<td class="instruction">DEFB 238,4</td>
+<td class="comment-1" rowspan="1">Start a loop of count 4.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45813"></span>45813</td>
+<td class="instruction">DEFB 0,63,33</td>
+<td class="comment-1" rowspan="1">Draw tile 0 in white ink on white paper (63), then move right by 1.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45816"></span>45816</td>
+<td class="instruction">DEFB 0,63,33</td>
+<td class="comment-1" rowspan="1">Draw tile 0 in white ink on white paper (63), then move right by 1.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45819"></span>45819</td>
+<td class="instruction">DEFB 0,63,30</td>
+<td class="comment-1" rowspan="1">Draw tile 0 in white ink on white paper (63), then move left by 2 and down by 1.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45822"></span>45822</td>
+<td class="instruction">DEFB 239</td>
+<td class="comment-1" rowspan="1">End the current loop.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45823"></span>45823</td>
+<td class="instruction">DEFB 104,71,33</td>
+<td class="comment-1" rowspan="1">Draw tile 104 in bright white ink on black paper (71), then move right by 1, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45826"></span>45826</td>
+<td class="instruction">DEFB 100,71,33</td>
+<td class="comment-1" rowspan="1">Draw tile 100 in bright white ink on black paper (71), then move right by 1, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45829"></span>45829</td>
+<td class="instruction">DEFB 104,199,31</td>
+<td class="comment-1" rowspan="1">Draw tile 104 in bright white ink on black paper, mirrored (199), then move left by 1 and down by 1, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45832"></span>45832</td>
+<td class="instruction">DEFB 95,6,33</td>
+<td class="comment-1" rowspan="1">Draw tile 95 in yellow ink on black paper (6), then move right by 1, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45835"></span>45835</td>
+<td class="instruction">DEFB 238,3</td>
+<td class="comment-1" rowspan="1">Start a loop of count 3.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45837"></span>45837</td>
+<td class="instruction">DEFB 92,6,33</td>
+<td class="comment-1" rowspan="1">Draw tile 92 in yellow ink on black paper (6), then move right by 1, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45840"></span>45840</td>
+<td class="instruction">DEFB 239</td>
+<td class="comment-1" rowspan="1">End the current loop.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45841"></span>45841</td>
+<td class="instruction">DEFB 96,6,32</td>
+<td class="comment-1" rowspan="1">Draw tile 96 in yellow ink on black paper (6), then move down by 1, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45844"></span>45844</td>
+<td class="instruction">DEFB 98,6,33</td>
+<td class="comment-1" rowspan="1">Draw tile 98 in yellow ink on black paper (6), then move right by 1, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45847"></span>45847</td>
+<td class="instruction">DEFB 250,252,251</td>
+<td class="comment-1" rowspan="1">Move the cursor left by 5 and up by 4.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45850"></span>45850</td>
+<td class="instruction">DEFB 105,2,161</td>
+<td class="comment-1" rowspan="1">Draw tile 105 in red ink on black paper (2), then move right by 1, keeping black paper.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45853"></span>45853</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Load the stored coordinates and return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="45854"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="layout-b31e" src="../../images/scr/layout-b31e.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45854"></span>45854</td>
+<td class="instruction">DEFB 242,1</td>
+<td class="comment-1" rowspan="1">Set the current attribute to blue ink on black paper (1).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45856"></span>45856</td>
+<td class="instruction">DEFB 248,37,179</td>
+<td class="comment-1" rowspan="1">Jump to the layout at <a href="45526.html#45861">45861</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="45859"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="layout-b323" src="../../images/scr/layout-b323.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45859"></span>45859</td>
+<td class="instruction">DEFB 242,2</td>
+<td class="comment-1" rowspan="1">Set the current attribute to red ink on black paper (2).</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="45861"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="layout-b325" src="../../images/scr/layout-b325.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45861"></span>45861</td>
+<td class="instruction">DEFB 244,6</td>
+<td class="comment-1" rowspan="1">Set the graphic set to <a href="62541.html">6</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45863"></span>45863</td>
+<td class="instruction">DEFB 250,255,0</td>
+<td class="comment-1" rowspan="1">Move the cursor up by 1.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45866"></span>45866</td>
+<td class="instruction">DEFB 79,32</td>
+<td class="comment-1" rowspan="1">Draw tile 79, then move down by 1, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45868"></span>45868</td>
+<td class="instruction">DEFB 80,33</td>
+<td class="comment-1" rowspan="1">Draw tile 80, then move right by 1, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45870"></span>45870</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Load the stored coordinates and return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="45871"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="layout-b32f" src="../../images/scr/layout-b32f.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45871"></span>45871</td>
+<td class="instruction">DEFB 244,6</td>
+<td class="comment-1" rowspan="1">Set the graphic set to <a href="62541.html">6</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45873"></span>45873</td>
+<td class="instruction">DEFB 250,255,0</td>
+<td class="comment-1" rowspan="1">Move the cursor up by 1.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45876"></span>45876</td>
+<td class="instruction">DEFB 236,2,81,82</td>
+<td class="comment-1" rowspan="1">Set the next graphic index from a random list.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45880"></span>45880</td>
+<td class="instruction">DEFB 81,7,32</td>
+<td class="comment-1" rowspan="1">Draw a random tile from the list at <a href="45526.html#45876">45876</a> in white ink on black paper (7), then move down by 1, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45883"></span>45883</td>
+<td class="instruction">DEFB 246,2,1,2,71,67</td>
+<td class="comment-1" rowspan="1">On every pass, set the next attribute from a random list.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45889"></span>45889</td>
+<td class="instruction">DEFB 80,66,33</td>
+<td class="comment-1" rowspan="1">Draw tile 80 in a random attribute from the list at <a href="45526.html#45883">45883</a>, then move right by 1, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45892"></span>45892</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Load the stored coordinates and return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="45893"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="layout-b345" src="../../images/scr/layout-b345.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45893"></span>45893</td>
+<td class="instruction">DEFB 244,6</td>
+<td class="comment-1" rowspan="1">Set the graphic set to <a href="62541.html">6</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45895"></span>45895</td>
+<td class="instruction">DEFB 250,255,255</td>
+<td class="comment-1" rowspan="1">Move the cursor left by 1 and up by 1.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45898"></span>45898</td>
+<td class="instruction">DEFB 73,7,33</td>
+<td class="comment-1" rowspan="1">Draw tile 73 in white ink on black paper (7), then move right by 1, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45901"></span>45901</td>
+<td class="instruction">DEFB 74,7,33</td>
+<td class="comment-1" rowspan="1">Draw tile 74 in white ink on black paper (7), then move right by 1, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45904"></span>45904</td>
+<td class="instruction">DEFB 73,135,30</td>
+<td class="comment-1" rowspan="1">Draw tile 73 in white ink on black paper, mirrored (135), then move left by 2 and down by 1, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45907"></span>45907</td>
+<td class="instruction">DEFB 75,7,33</td>
+<td class="comment-1" rowspan="1">Draw tile 75 in white ink on black paper (7), then move right by 1, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45910"></span>45910</td>
+<td class="instruction">DEFB 72,7,33</td>
+<td class="comment-1" rowspan="1">Draw tile 72 in white ink on black paper (7), then move right by 1, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45913"></span>45913</td>
+<td class="instruction">DEFB 75,135,30</td>
+<td class="comment-1" rowspan="1">Draw tile 75 in white ink on black paper, mirrored (135), then move left by 2 and down by 1, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45916"></span>45916</td>
+<td class="instruction">DEFB 77,7,33</td>
+<td class="comment-1" rowspan="1">Draw tile 77 in white ink on black paper (7), then move right by 1, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45919"></span>45919</td>
+<td class="instruction">DEFB 78,7,33</td>
+<td class="comment-1" rowspan="1">Draw tile 78 in white ink on black paper (7), then move right by 1, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45922"></span>45922</td>
+<td class="instruction">DEFB 77,135,33</td>
+<td class="comment-1" rowspan="1">Draw tile 77 in white ink on black paper, mirrored (135), then move right by 1, taking the paper from the background.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45925"></span>45925</td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Load the stored coordinates and return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="45492.html">45492</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#45526">Map</a></td>
+<td class="next">
+Next: <a href="45926.html">45926</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../../asm/B1D6.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

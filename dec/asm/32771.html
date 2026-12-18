@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Routine at 32771</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Routine at 32771. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Routine at 32771" />
+<meta property="og:description" content="Flunky: Routine at 32771. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/32771.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/32771.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Routine at 32771",
+"name": "Flunky: Routine at 32771",
+"description": "Flunky: Routine at 32771. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/32771.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 32771"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/32771.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="32756.html">32756</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#32771">Map</a></td>
+<td class="next">
+Next: <a href="32927.html">32927</a>
+</td>
+</tr>
+</table>
+<div class="description">32771: Sign Autograph Book</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="47412.html">Script_MakeAndrewSpeak</a>, <a href="47632.html">Script_UpdateFergie</a>, <a href="49469.html">Script_UpdateQueen</a>, <a href="53120.html">Script_UpdateCharles</a> and <a href="54482.html">Update_Diana</a>.
+</div>
+<div class="paragraph">
+Shows the open book with the autographs collected so far, draws the new one stroke by stroke, and then returns to the game. The fifth autograph ends the game instead.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="32771"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="">
+<tr>
+<th colspan="1" rowspan="1">The completed autograph book.</th>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="autograph-book" src="../../images/scr/autograph-book.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Sign_AutographBook</td>
+<td class="address-2"><span id="32771"></span>32771</td>
+<td class="instruction">LD A,6</td>
+<td class="comment-1" rowspan="2">Write 6 to *<a href="28070.html">Lives</a>, which restores all of Flunky's lives.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32773"></span>32773</td>
+<td class="instruction">LD (28070),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32776"></span>32776</td>
+<td class="instruction">PUSH IX</td>
+<td class="comment-1" rowspan="2">Stash <span class="register">IX</span> and <span class="register">HL</span> on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32778"></span>32778</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32779"></span>32779</td>
+<td class="instruction">LD HL,28057</td>
+<td class="comment-1" rowspan="2">Add one to the number of autographs collected at *<a href="28043.html#28057">AutographsCollected</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32782"></span>32782</td>
+<td class="instruction">INC (HL)</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="32783"></span>
+<div class="comments">
+<div class="paragraph">
+Open the book, which is room 0.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32783"></span>32783</td>
+<td class="instruction">LD IX,(28019)</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the current character.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32787"></span>32787</td>
+<td class="instruction">LD L,(IX+1)</td>
+<td class="comment-1" rowspan="3">Store the current character's depth and room at *<a href="35909.html">TemporaryStore</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32790"></span>32790</td>
+<td class="instruction">LD H,(IX+0)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32793"></span>32793</td>
+<td class="instruction">LD (35909),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32796"></span>32796</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="3">Write 0 to the current character's depth and room.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32797"></span>32797</td>
+<td class="instruction">LD (IX+1),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32800"></span>32800</td>
+<td class="instruction">LD (IX+0),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32803"></span>32803</td>
+<td class="instruction">CALL <a href="32927.html">Draw_CurrentRoom</a></td>
+<td class="comment-1" rowspan="1">Call <a href="32927.html">Draw_CurrentRoom</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="32806"></span>
+<div class="comments">
+<div class="paragraph">
+Redraw the autographs that were collected earlier.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32806"></span>32806</td>
+<td class="instruction">LD IY,32756</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IY</span> at <a href="32756.html">Autograph_Records</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32810"></span>32810</td>
+<td class="instruction">LD B,5</td>
+<td class="comment-1" rowspan="1">Set a counter of 5 autographs.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="32812"></span>
+<div class="comments">
+<div class="paragraph">
+Draw each collected autograph in full, with no delay.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Sign_AutographBook_Loop</td>
+<td class="address-2"><span id="32812"></span>32812</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Stash the counter on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32813"></span>32813</td>
+<td class="instruction">BIT 0,(IY+0)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="32771.html#32831">Sign_AutographBook_Next</a> if this autograph has not been collected.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32817"></span>32817</td>
+<td class="instruction">JR Z,<a href="32771.html#32831">Sign_AutographBook_Next</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32819"></span>32819</td>
+<td class="instruction">LD E,(IY+1)</td>
+<td class="comment-1" rowspan="4">Point <span class="register">IX</span> at the pen data (using the stack).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32822"></span>32822</td>
+<td class="instruction">LD D,(IY+2)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32825"></span>32825</td>
+<td class="instruction">PUSH DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32826"></span>32826</td>
+<td class="instruction">POP IX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32828"></span>32828</td>
+<td class="instruction">CALL <a href="32951.html">Draw_Autograph_Instantly</a></td>
+<td class="comment-1" rowspan="1">Call <a href="32951.html">Draw_Autograph_Instantly</a>.</td>
+</tr>
+<tr>
+<td class="asm-label">Sign_AutographBook_Next</td>
+<td class="address-2"><span id="32831"></span>32831</td>
+<td class="instruction">LD DE,3</td>
+<td class="comment-1" rowspan="2">Move to the next record.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32834"></span>32834</td>
+<td class="instruction">ADD IY,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32836"></span>32836</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the counter from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32837"></span>32837</td>
+<td class="instruction">DJNZ <a href="32771.html#32812">Sign_AutographBook_Loop</a></td>
+<td class="comment-1" rowspan="1">Loop back to <a href="32771.html#32812">Sign_AutographBook_Loop</a> until all five records have been checked.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32839"></span>32839</td>
+<td class="instruction">LD B,5</td>
+<td class="comment-1" rowspan="2">Call <a href="35014.html">Pause_Game</a> to wait for a moment.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32841"></span>32841</td>
+<td class="instruction">CALL <a href="35014.html">Pause_Game</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="32844"></span>
+<div class="comments">
+<div class="paragraph">
+Draw the new autograph.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32844"></span>32844</td>
+<td class="instruction">LD A,(28076)</td>
+<td class="comment-1" rowspan="8">Point <span class="register">IY</span> at the record for the autograph at *<a href="28076.html">AutographIndex</a>. The index counts from 1, so the base address is one record before <a href="32756.html">Autograph_Records</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32847"></span>32847</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32848"></span>32848</td>
+<td class="instruction">ADD A,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32849"></span>32849</td>
+<td class="instruction">ADD A,E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32850"></span>32850</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32851"></span>32851</td>
+<td class="instruction">LD D,0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32853"></span>32853</td>
+<td class="instruction">LD IY,32753</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32857"></span>32857</td>
+<td class="instruction">ADD IY,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32859"></span>32859</td>
+<td class="instruction">LD (IY+0),1</td>
+<td class="comment-1" rowspan="1">Mark the autograph as collected.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32863"></span>32863</td>
+<td class="instruction">LD E,(IY+1)</td>
+<td class="comment-1" rowspan="4">Point <span class="register">IX</span> at the pen data (using the stack).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32866"></span>32866</td>
+<td class="instruction">LD D,(IY+2)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32869"></span>32869</td>
+<td class="instruction">PUSH DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32870"></span>32870</td>
+<td class="instruction">POP IX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32872"></span>32872</td>
+<td class="instruction">CALL <a href="32951.html#32954">Draw_Autograph_Animated</a></td>
+<td class="comment-1" rowspan="1">Call <a href="32951.html#32954">Draw_Autograph_Animated</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32875"></span>32875</td>
+<td class="instruction">LD A,(28076)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="32771.html#32902">Sign_AutographBook_Close</a> if this is not the Queen's autograph.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32878"></span>32878</td>
+<td class="instruction">CP 5</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32880"></span>32880</td>
+<td class="instruction">JR NZ,<a href="32771.html#32902">Sign_AutographBook_Close</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="32882"></span>
+<div class="comments">
+<div class="paragraph">
+The Queen has signed, so the game is complete.
+</div>
+<div class="paragraph">
+<audio controls="" src="../../audio/game-complete.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../../audio/game-complete.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32882"></span>32882</td>
+<td class="instruction">LD A,20</td>
+<td class="comment-1" rowspan="2">Request sound 20 using <a href="55449.html">Set_PendingSound</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32884"></span>32884</td>
+<td class="instruction">CALL <a href="55449.html">Set_PendingSound</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32887"></span>32887</td>
+<td class="instruction">CALL <a href="55638.html">Play_PendingSound</a></td>
+<td class="comment-1" rowspan="1">Call <a href="55638.html">Play_PendingSound</a> to play it.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32890"></span>32890</td>
+<td class="instruction">CALL <a href="37517.html">Add_TimeBonus</a></td>
+<td class="comment-1" rowspan="1">Call <a href="37517.html">Add_TimeBonus</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32893"></span>32893</td>
+<td class="instruction">CALL <a href="34161.html">Wipe_Room</a></td>
+<td class="comment-1" rowspan="1">Call <a href="34161.html">Wipe_Room</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32896"></span>32896</td>
+<td class="instruction">CALL <a href="35094.html">Reset_Game</a></td>
+<td class="comment-1" rowspan="1">Call <a href="35094.html">Reset_Game</a> to reset the game.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32899"></span>32899</td>
+<td class="instruction">JP <a href="34859.html#34866">Start_NewGame</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="34859.html#34866">Start_NewGame</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="32902"></span>
+<div class="comments">
+<div class="paragraph">
+Close the book and return to the game.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Sign_AutographBook_Close</td>
+<td class="address-2"><span id="32902"></span>32902</td>
+<td class="instruction">LD B,15</td>
+<td class="comment-1" rowspan="2">Call <a href="35014.html">Pause_Game</a> to wait for a while.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32904"></span>32904</td>
+<td class="instruction">CALL <a href="35014.html">Pause_Game</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32907"></span>32907</td>
+<td class="instruction">LD HL,(35909)</td>
+<td class="comment-1" rowspan="4">Restore the current character's depth and room from *<a href="35909.html">TemporaryStore</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32910"></span>32910</td>
+<td class="instruction">LD IX,(28019)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32914"></span>32914</td>
+<td class="instruction">LD (IX+1),L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32917"></span>32917</td>
+<td class="instruction">LD (IX+0),H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32920"></span>32920</td>
+<td class="instruction">CALL <a href="32927.html">Draw_CurrentRoom</a></td>
+<td class="comment-1" rowspan="1">Call <a href="32927.html">Draw_CurrentRoom</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32923"></span>32923</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="2">Restore <span class="register">HL</span> and <span class="register">IX</span> from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32924"></span>32924</td>
+<td class="instruction">POP IX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="32926"></span>32926</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="32756.html">32756</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#32771">Map</a></td>
+<td class="next">
+Next: <a href="32927.html">32927</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../../asm/8003.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

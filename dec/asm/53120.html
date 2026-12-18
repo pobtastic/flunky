@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Routine at 53120</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Routine at 53120. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Routine at 53120" />
+<meta property="og:description" content="Flunky: Routine at 53120. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/53120.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/53120.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Routine at 53120",
+"name": "Flunky: Routine at 53120",
+"description": "Flunky: Routine at 53120. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/53120.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 53120"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/53120.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="53097.html">53097</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#53120">Map</a></td>
+<td class="next">
+Next: <a href="53252.html">53252</a>
+</td>
+</tr>
+</table>
+<div class="description">53120: Update Charles</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Script instruction 71: lets Charles react to Flunky. He asks for his polo balls, then asks for one to be placed, and signs the book once he has hit all three and it is on the ground in front of him.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Script_UpdateCharles</td>
+<td class="address-2"><span id="53120"></span>53120</td>
+<td class="instruction">LD A,(IX+9)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="40142.html">AdvanceScriptInstruction</a> if Charles is busy.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53123"></span>53123</td>
+<td class="instruction">BIT 0,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53125"></span>53125</td>
+<td class="instruction">JP NZ,<a href="40142.html">AdvanceScriptInstruction</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53128"></span>53128</td>
+<td class="instruction">BIT 7,A</td>
+<td class="comment-1" rowspan="2">Return if he has already signed the book.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53130"></span>53130</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53131"></span>53131</td>
+<td class="instruction">BIT 1,A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="53120.html#53161">Script_UpdateCharles_FirstBall</a> if he has already asked for his polo balls.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53133"></span>53133</td>
+<td class="instruction">JR NZ,<a href="53120.html#53161">Script_UpdateCharles_FirstBall</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53135"></span>53135</td>
+<td class="instruction">LD A,(28042)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="40142.html">AdvanceScriptInstruction</a> if Flunky isn't in room 2.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53138"></span>53138</td>
+<td class="instruction">CP 2</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53140"></span>53140</td>
+<td class="instruction">JP NZ,<a href="40142.html">AdvanceScriptInstruction</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53143"></span>53143</td>
+<td class="instruction">LD DE,601</td>
+<td class="comment-1" rowspan="2">Start the timer with 601 using <a href="37497.html">Start_Timer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53146"></span>53146</td>
+<td class="instruction">CALL <a href="37497.html">Start_Timer</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53149"></span>53149</td>
+<td class="instruction">JP NZ,<a href="40142.html">AdvanceScriptInstruction</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="40142.html">AdvanceScriptInstruction</a> if another task has already been started.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53152"></span>53152</td>
+<td class="instruction">SET 1,(IX+9)</td>
+<td class="comment-1" rowspan="1">Show that he has asked for his polo balls.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53156"></span>53156</td>
+<td class="instruction">LD B,11</td>
+<td class="comment-1" rowspan="1">Use message 11 ("Flunky get my polo balls").</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53158"></span>53158</td>
+<td class="instruction">JP <a href="53120.html#53187">Script_UpdateCharles_Speak</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="53120.html#53187">Script_UpdateCharles_Speak</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53161"></span>
+<div class="comments">
+<div class="paragraph">
+Charles has asked for his polo balls, so see whether Flunky has brought one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Script_UpdateCharles_FirstBall</td>
+<td class="address-2"><span id="53161"></span>53161</td>
+<td class="instruction">BIT 2,(IX+9)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="53120.html#53201">Script_UpdateCharles_TestBalls</a> if he has already asked Flunky to place the ball.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53165"></span>53165</td>
+<td class="instruction">JR NZ,<a href="53120.html#53201">Script_UpdateCharles_TestBalls</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53167"></span>53167</td>
+<td class="instruction">LD A,(28050)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="53120.html#53201">Script_UpdateCharles_TestBalls</a> if Flunky isn't carrying a polo ball (14).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53170"></span>53170</td>
+<td class="instruction">CP 14</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53172"></span>53172</td>
+<td class="instruction">JR NZ,<a href="53120.html#53201">Script_UpdateCharles_TestBalls</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53174"></span>53174</td>
+<td class="instruction">LD A,(28042)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="53120.html#53201">Script_UpdateCharles_TestBalls</a> if Flunky isn't in room 2.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53177"></span>53177</td>
+<td class="instruction">CP 2</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53179"></span>53179</td>
+<td class="instruction">JR NZ,<a href="53120.html#53201">Script_UpdateCharles_TestBalls</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53181"></span>53181</td>
+<td class="instruction">SET 2,(IX+9)</td>
+<td class="comment-1" rowspan="1">Show that he has asked Flunky to place the ball.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53185"></span>53185</td>
+<td class="instruction">LD B,12</td>
+<td class="comment-1" rowspan="1">Use message 12 ("Place the ball for me").</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53187"></span>
+<div class="comments">
+<div class="paragraph">
+Every message from Charles is printed in the same place.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Script_UpdateCharles_Speak</td>
+<td class="address-2"><span id="53187"></span>53187</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the script pointer on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53188"></span>53188</td>
+<td class="instruction">LD HL,23232</td>
+<td class="comment-1" rowspan="3">Print the message at 23232 (attribute buffer) using <a href="55944.html">Handler_Messaging</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53191"></span>53191</td>
+<td class="instruction">LD (28098),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53194"></span>53194</td>
+<td class="instruction">CALL <a href="55944.html">Handler_Messaging</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53197"></span>53197</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the script pointer from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53198"></span>53198</td>
+<td class="instruction">JP <a href="40142.html">AdvanceScriptInstruction</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="40142.html">AdvanceScriptInstruction</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53201"></span>
+<div class="comments">
+<div class="paragraph">
+See whether there is a ball for Charles to hit.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Script_UpdateCharles_TestBalls</td>
+<td class="address-2"><span id="53201"></span>53201</td>
+<td class="instruction">LD A,(28082)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="53120.html#53221">Script_UpdateCharles_TestBook</a> if he has hit all three polo balls.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53204"></span>53204</td>
+<td class="instruction">CP 3</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53206"></span>53206</td>
+<td class="instruction">JR Z,<a href="53120.html#53221">Script_UpdateCharles_TestBook</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53208"></span>53208</td>
+<td class="instruction">CALL <a href="53292.html">Find_PlacedBall</a></td>
+<td class="comment-1" rowspan="1">Call <a href="53292.html">Find_PlacedBall</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53211"></span>53211</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="40142.html">AdvanceScriptInstruction</a> if there isn't a ball in front of him.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53212"></span>53212</td>
+<td class="instruction">JP Z,<a href="40142.html">AdvanceScriptInstruction</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53215"></span>53215</td>
+<td class="instruction">LD HL,53075</td>
+<td class="comment-1" rowspan="2">Switch to the script at <a href="53055.html#53075">53075</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53218"></span>53218</td>
+<td class="instruction">JP <a href="40142.html#40144">ScriptInstruction</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53221"></span>
+<div class="comments">
+<div class="paragraph">
+Look for the autograph book.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Script_UpdateCharles_TestBook</td>
+<td class="address-2"><span id="53221"></span>53221</td>
+<td class="instruction">LD IY,52965</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IY</span> at <a href="52665.html#52965">StateData_AutographBook_LevelFour</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53225"></span>53225</td>
+<td class="instruction">LD B,1</td>
+<td class="comment-1" rowspan="2">Check whether it is in front of him using <a href="53292.html#53319">Find_PlacedBall_Loop</a>, with only one object to look at.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53227"></span>53227</td>
+<td class="instruction">CALL <a href="53292.html#53319">Find_PlacedBall_Loop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53230"></span>53230</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="40142.html">AdvanceScriptInstruction</a> if it isn't.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53231"></span>53231</td>
+<td class="instruction">JP Z,<a href="40142.html">AdvanceScriptInstruction</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53234"></span>53234</td>
+<td class="instruction">CALL <a href="37517.html">Add_TimeBonus</a></td>
+<td class="comment-1" rowspan="1">Call <a href="37517.html">Add_TimeBonus</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53237"></span>53237</td>
+<td class="instruction">LD A,4</td>
+<td class="comment-1" rowspan="3">Sign autograph 4 using <a href="32771.html">Sign_AutographBook</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53239"></span>53239</td>
+<td class="instruction">LD (28076),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53242"></span>53242</td>
+<td class="instruction">CALL <a href="32771.html">Sign_AutographBook</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53245"></span>53245</td>
+<td class="instruction">SET 7,(IX+9)</td>
+<td class="comment-1" rowspan="1">Show that he has signed the book.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53249"></span>53249</td>
+<td class="instruction">JP <a href="40142.html">AdvanceScriptInstruction</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="40142.html">AdvanceScriptInstruction</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="53097.html">53097</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#53120">Map</a></td>
+<td class="next">
+Next: <a href="53252.html">53252</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../../asm/CF80.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

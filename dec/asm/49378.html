@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Data at 49378</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Data at 49378. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Data at 49378" />
+<meta property="og:description" content="Flunky: Data at 49378. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/49378.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/49378.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Data at 49378",
+"name": "Flunky: Data at 49378",
+"description": "Flunky: Data at 49378. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/49378.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at 49378"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/49378.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="49376.html">49376</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#49378">Map</a></td>
+<td class="next">
+Next: <a href="49446.html">49446</a>
+</td>
+</tr>
+</table>
+<div class="description">49378: Script Data: Queen</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+The Queen, who asks for her corgis. See <a href="39980.html">TableScriptHandlers</a> for the instructions.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49378"></span>
+<div class="comments">
+<div class="paragraph">
+Speak to Flunky.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">ScriptData_Queen</td>
+<td class="address-1"><span id="49378"></span>49378</td>
+<td class="instruction">DEFW 8</td>
+<td class="comment-1" rowspan="1">Set the busy flag.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49380"></span>49380</td>
+<td class="instruction">DEFW 15,10</td>
+<td class="comment-1" rowspan="1">Start a loop with 10 repeats.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49384"></span>49384</td>
+<td class="instruction">DEFW <a href="49709.html#49728">49728</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="49709.html#49728">49728</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49386"></span>49386</td>
+<td class="instruction">DEFW 16</td>
+<td class="comment-1" rowspan="1">End the loop.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49388"></span>49388</td>
+<td class="instruction">DEFW 1,49436</td>
+<td class="comment-1" rowspan="1">Jump to <a href="49378.html#49436">49436</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49392"></span>
+<div class="comments">
+<div class="paragraph">
+Close the curtains, because Flunky has moved away or turned his back.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49392"></span>49392</td>
+<td class="instruction">DEFW 8</td>
+<td class="comment-1" rowspan="1">Set the busy flag.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49394"></span>49394</td>
+<td class="instruction">DEFW 15,4</td>
+<td class="comment-1" rowspan="1">Start a loop with 4 repeats.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49398"></span>49398</td>
+<td class="instruction">DEFW 56</td>
+<td class="comment-1" rowspan="1">Close the curtains a little.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49400"></span>49400</td>
+<td class="instruction">DEFW <a href="49709.html">GraphicLayout_Queen</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="49709.html">GraphicLayout_Queen</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49402"></span>49402</td>
+<td class="instruction">DEFW 16</td>
+<td class="comment-1" rowspan="1">End the loop.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49404"></span>49404</td>
+<td class="instruction">DEFW 15,20</td>
+<td class="comment-1" rowspan="1">Start a loop with 20 repeats.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49408"></span>49408</td>
+<td class="instruction">DEFW <a href="49709.html">GraphicLayout_Queen</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="49709.html">GraphicLayout_Queen</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49410"></span>49410</td>
+<td class="instruction">DEFW 16</td>
+<td class="comment-1" rowspan="1">End the loop.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49412"></span>49412</td>
+<td class="instruction">DEFW 1,49436</td>
+<td class="comment-1" rowspan="1">Jump to <a href="49378.html#49436">49436</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49416"></span>
+<div class="comments">
+<div class="paragraph">
+Open the curtains, because Flunky is standing in front of the throne.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49416"></span>49416</td>
+<td class="instruction">DEFW 8</td>
+<td class="comment-1" rowspan="1">Set the busy flag.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49418"></span>49418</td>
+<td class="instruction">DEFW 15,4</td>
+<td class="comment-1" rowspan="1">Start a loop with 4 repeats.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49422"></span>49422</td>
+<td class="instruction">DEFW 57</td>
+<td class="comment-1" rowspan="1">Open the curtains a little.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49424"></span>49424</td>
+<td class="instruction">DEFW <a href="49709.html">GraphicLayout_Queen</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="49709.html">GraphicLayout_Queen</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49426"></span>49426</td>
+<td class="instruction">DEFW 16</td>
+<td class="comment-1" rowspan="1">End the loop.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49428"></span>49428</td>
+<td class="instruction">DEFW 15,20</td>
+<td class="comment-1" rowspan="1">Start a loop with 20 repeats.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49432"></span>49432</td>
+<td class="instruction">DEFW <a href="49709.html">GraphicLayout_Queen</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="49709.html">GraphicLayout_Queen</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49434"></span>49434</td>
+<td class="instruction">DEFW 16</td>
+<td class="comment-1" rowspan="1">End the loop.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="49436"></span>
+<div class="comments">
+<div class="paragraph">
+Wait.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49436"></span>49436</td>
+<td class="instruction">DEFW 9</td>
+<td class="comment-1" rowspan="1">Clear the busy flag.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49438"></span>49438</td>
+<td class="instruction">DEFW 55</td>
+<td class="comment-1" rowspan="1">Decide whether to react.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49440"></span>49440</td>
+<td class="instruction">DEFW <a href="49709.html">GraphicLayout_Queen</a></td>
+<td class="comment-1" rowspan="1">Show the layout at <a href="49709.html">GraphicLayout_Queen</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49442"></span>49442</td>
+<td class="instruction">DEFW 1,49436</td>
+<td class="comment-1" rowspan="1">Jump to <a href="49378.html#49436">49436</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="49376.html">49376</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#49378">Map</a></td>
+<td class="next">
+Next: <a href="49446.html">49446</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../../asm/C0E2.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

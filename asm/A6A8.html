@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Routine at A6A8</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Routine at A6A8. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Routine at A6A8" />
+<meta property="og:description" content="Flunky: Routine at A6A8. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/A6A8.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/A6A8.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Routine at A6A8",
+"name": "Flunky: Routine at A6A8",
+"description": "Flunky: Routine at A6A8. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/A6A8.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at A6A8"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/A6A8.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="A68E.html">A68E</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#a6a8">Map</a></td>
+<td class="next">
+Next: <a href="A794.html">A794</a>
+</td>
+</tr>
+</table>
+<div class="description">A6A8: Update Guard</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="A68E.html">Run_Script_Guard</a>.
+</div>
+<div class="paragraph">
+Decides what the guard does next. While the timer at <a href="6DB0.html">GuardAlertTimer</a> is running he follows Flunky from room to room, and shoots when they are level. Otherwise he goes back to room 01.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">IX</td>
+<td class="register-desc">Address of the guard's state data</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a6a8"></span>
+<div class="comments">
+<div class="paragraph">
+See <a href="../reference/pokes.html#freeze_guards">Freeze Guards</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Update_Guard</td>
+<td class="address-2"><span id="a6a8"></span>A6A8</td>
+<td class="instruction">BIT 1,(IX+$0A)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="A6A8.html#a72c">Update_Guard_Caught</a> if Flunky has been caught.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6ac"></span>A6AC</td>
+<td class="instruction">JP NZ,<a href="A6A8.html#a72c">Update_Guard_Caught</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6af"></span>A6AF</td>
+<td class="instruction">BIT 0,(IX+$09)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="9CCE.html">AdvanceScriptInstruction</a> if the guard is busy.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6b3"></span>A6B3</td>
+<td class="instruction">JP NZ,<a href="9CCE.html">AdvanceScriptInstruction</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6b6"></span>A6B6</td>
+<td class="instruction">CALL <a href="A9CB.html">Test_SafeRoom</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A9CB.html">Test_SafeRoom</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6b9"></span>A6B9</td>
+<td class="instruction">LD A,($6DAF)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="A6A8.html#a6c7">Update_Guard_SameDirection</a> if he has steps left to take.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6bc"></span>A6BC</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6bd"></span>A6BD</td>
+<td class="instruction">JR NZ,<a href="A6A8.html#a6c7">Update_Guard_SameDirection</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6bf"></span>A6BF</td>
+<td class="instruction">LD A,($6DAE)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="A6A8.html#a6dc">Update_Guard_Chase</a> if he has nothing planned.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6c2"></span>A6C2</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6c3"></span>A6C3</td>
+<td class="instruction">JR Z,<a href="A6A8.html#a6dc">Update_Guard_Chase</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6c5"></span>A6C5</td>
+<td class="instruction">JR <a href="A6A8.html#a6ca">Update_Guard_Walk</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="A6A8.html#a6ca">Update_Guard_Walk</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a6c7"></span>
+<div class="comments">
+<div class="paragraph">
+The guard has already planned where he is going.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Update_Guard_SameDirection</td>
+<td class="address-2"><span id="a6c7"></span>A6C7</td>
+<td class="instruction">LD A,(IX+$0B)</td>
+<td class="comment-1" rowspan="1">Carry on in the same direction.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a6ca"></span>
+<div class="comments">
+<div class="paragraph">
+Follow the direction in <span class="register">A</span>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Update_Guard_Walk</td>
+<td class="address-2"><span id="a6ca"></span>A6CA</td>
+<td class="instruction">SRL A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="A843.html">Walk_GuardRight</a> if bit 0 is set, to walk right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6cc"></span>A6CC</td>
+<td class="instruction">JP C,<a href="A843.html">Walk_GuardRight</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6cf"></span>A6CF</td>
+<td class="instruction">SRL A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="A880.html">Walk_GuardLeft</a> if bit 1 is set, to walk left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6d1"></span>A6D1</td>
+<td class="instruction">JP C,<a href="A880.html">Walk_GuardLeft</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6d4"></span>A6D4</td>
+<td class="instruction">SRL A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="A8F5.html">Walk_GuardCloser</a> if bit 2 is set, to walk out of the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6d6"></span>A6D6</td>
+<td class="instruction">JP C,<a href="A8F5.html">Walk_GuardCloser</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6d9"></span>A6D9</td>
+<td class="instruction">JP <a href="A8B9.html">Walk_GuardAway</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="A8B9.html">Walk_GuardAway</a> to walk into the screen.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a6dc"></span>
+<div class="comments">
+<div class="paragraph">
+Decide whether to chase Flunky.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Update_Guard_Chase</td>
+<td class="address-2"><span id="a6dc"></span>A6DC</td>
+<td class="instruction">LD A,($6DB1)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="A6A8.html#a743">Update_Guard_GoHome</a> if the guard has fired all five of his shots.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6df"></span>A6DF</td>
+<td class="instruction">CP $05</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6e1"></span>A6E1</td>
+<td class="instruction">JP Z,<a href="A6A8.html#a743">Update_Guard_GoHome</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6e4"></span>A6E4</td>
+<td class="instruction">LD A,($6DB0)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="A6A8.html#a743">Update_Guard_GoHome</a> if he isn't looking for Flunky.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6e7"></span>A6E7</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6e8"></span>A6E8</td>
+<td class="instruction">JP Z,<a href="A6A8.html#a743">Update_Guard_GoHome</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6eb"></span>A6EB</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="2">Decrease the time left at *<a href="6DB0.html">GuardAlertTimer</a> by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6ec"></span>A6EC</td>
+<td class="instruction">LD ($6DB0),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6ef"></span>A6EF</td>
+<td class="instruction">LD A,($6D8A)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="A6A8.html#a75f">Update_Guard_Travel</a> if he isn't in the same room as Flunky.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6f2"></span>A6F2</td>
+<td class="instruction">CP (IX+$00)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6f5"></span>A6F5</td>
+<td class="instruction">JR NZ,<a href="A6A8.html#a75f">Update_Guard_Travel</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6f7"></span>A6F7</td>
+<td class="instruction">CALL <a href="A794.html">Bring_GuardIntoView</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A794.html">Bring_GuardIntoView</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6fa"></span>A6FA</td>
+<td class="instruction">LD IY,($6D73)</td>
+<td class="comment-1" rowspan="4">Jump to <a href="A6A8.html#a70c">Update_Guard_Aim</a> if Flunky is at the same depth.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a6fe"></span>A6FE</td>
+<td class="instruction">LD A,(IX+$01)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a701"></span>A701</td>
+<td class="instruction">CP (IY+$01)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a704"></span>A704</td>
+<td class="instruction">JR Z,<a href="A6A8.html#a70c">Update_Guard_Aim</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a706"></span>A706</td>
+<td class="instruction">JP NC,<a href="A8F5.html">Walk_GuardCloser</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="A8F5.html">Walk_GuardCloser</a> if Flunky is closer to the front.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a709"></span>A709</td>
+<td class="instruction">JP <a href="A8B9.html">Walk_GuardAway</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="A8B9.html">Walk_GuardAway</a> to walk into the screen.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a70c"></span>
+<div class="comments">
+<div class="paragraph">
+The two of them are level.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Update_Guard_Aim</td>
+<td class="address-2"><span id="a70c"></span>A70C</td>
+<td class="instruction">LD A,(IX+$07)</td>
+<td class="comment-1" rowspan="4">Jump to <a href="A6A8.html#a720">Update_Guard_FireRight</a> if Flunky is further to the right than the end of the gun.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a70f"></span>A70F</td>
+<td class="instruction">ADD A,$02</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a711"></span>A711</td>
+<td class="instruction">CP (IY+$05)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a714"></span>A714</td>
+<td class="instruction">JR C,<a href="A6A8.html#a720">Update_Guard_FireRight</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a716"></span>A716</td>
+<td class="instruction">SUB $08</td>
+<td class="comment-1" rowspan="3">Jump to <a href="A6A8.html#a726">Update_Guard_FireLeft</a> if Flunky is further to the left than the end of the gun.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a718"></span>A718</td>
+<td class="instruction">CP (IY+$07)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a71b"></span>A71B</td>
+<td class="instruction">JR NC,<a href="A6A8.html#a726">Update_Guard_FireLeft</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a71d"></span>A71D</td>
+<td class="instruction">JP <a href="92FD.html">Catch_Flunky</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="92FD.html">Catch_Flunky</a>, because the guard can reach Flunky.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a720"></span>
+<div class="comments">
+<div class="paragraph">
+Flunky is to the right of the gun.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Update_Guard_FireRight</td>
+<td class="address-2"><span id="a720"></span>A720</td>
+<td class="instruction">LD HL,$A586</td>
+<td class="comment-1" rowspan="2">Switch to the script at <a href="A574.html#a586">A586</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a723"></span>A723</td>
+<td class="instruction">JP <a href="9CCE.html#9cd0">ScriptInstruction</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a726"></span>
+<div class="comments">
+<div class="paragraph">
+Flunky is to the left of the gun.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Update_Guard_FireLeft</td>
+<td class="address-2"><span id="a726"></span>A726</td>
+<td class="instruction">LD HL,$A574</td>
+<td class="comment-1" rowspan="2">Switch to the script at <a href="A574.html">ScriptData_Guards</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a729"></span>A729</td>
+<td class="instruction">JP <a href="9CCE.html#9cd0">ScriptInstruction</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a72c"></span>
+<div class="comments">
+<div class="paragraph">
+Flunky has been caught.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Update_Guard_Caught</td>
+<td class="address-2"><span id="a72c"></span>A72C</td>
+<td class="instruction">RES 1,(IX+$0A)</td>
+<td class="comment-1" rowspan="1">Reset the flag that shows Flunky has been caught.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a730"></span>A730</td>
+<td class="instruction">LD A,($6D88)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="89FD.html">End_Game</a> to end the game if this is level 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a733"></span>A733</td>
+<td class="instruction">CP $01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a735"></span>A735</td>
+<td class="instruction">JP Z,<a href="89FD.html">End_Game</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a738"></span>A738</td>
+<td class="instruction">LD A,($6DA6)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="89FD.html">End_Game</a> to end the game if this was the last life.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a73b"></span>A73B</td>
+<td class="instruction">CP $01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a73d"></span>A73D</td>
+<td class="instruction">JP Z,<a href="89FD.html">End_Game</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a740"></span>A740</td>
+<td class="instruction">JP <a href="9328.html">StartRoom_Again</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="9328.html">StartRoom_Again</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a743"></span>
+<div class="comments">
+<div class="paragraph">
+Stop chasing, and go back to room 01.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Update_Guard_GoHome</td>
+<td class="address-2"><span id="a743"></span>A743</td>
+<td class="instruction">LD A,($6D88)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="A9DD.html#a9e0">Stop_Guard_SetScript</a> if this is level 01.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a746"></span>A746</td>
+<td class="instruction">CP $01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a748"></span>A748</td>
+<td class="instruction">JP Z,<a href="A9DD.html#a9e0">Stop_Guard_SetScript</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a74b"></span>A74B</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="3">Clear *<a href="6DB0.html">GuardAlertTimer</a> and the number of shots at *<a href="6DB0.html#6db1">6DB1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a74c"></span>A74C</td>
+<td class="instruction">LD ($6DB0),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a74f"></span>A74F</td>
+<td class="instruction">LD ($6DB1),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a752"></span>A752</td>
+<td class="instruction">LD A,$01</td>
+<td class="comment-1" rowspan="3">Jump to <a href="A6A8.html#a75f">Update_Guard_Travel</a> if the guard isn't in room 01 yet.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a754"></span>A754</td>
+<td class="instruction">CP (IX+$00)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a757"></span>A757</td>
+<td class="instruction">JR NZ,<a href="A6A8.html#a75f">Update_Guard_Travel</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a759"></span>A759</td>
+<td class="instruction">CALL <a href="A794.html">Bring_GuardIntoView</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A794.html">Bring_GuardIntoView</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a75c"></span>A75C</td>
+<td class="instruction">JP <a href="A9DD.html#a9e0">Stop_Guard_SetScript</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="A9DD.html#a9e0">Stop_Guard_SetScript</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a75f"></span>
+<div class="comments">
+<div class="paragraph">
+Head for the room in <span class="register">A</span>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Update_Guard_Travel</td>
+<td class="address-2"><span id="a75f"></span>A75F</td>
+<td class="instruction">CALL <a href="A221.html">Find_RouteToRoom</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A221.html">Find_RouteToRoom</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a762"></span>A762</td>
+<td class="instruction">SRL A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="A843.html">Walk_GuardRight</a> if the route is to the right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a764"></span>A764</td>
+<td class="instruction">JP C,<a href="A843.html">Walk_GuardRight</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a767"></span>A767</td>
+<td class="instruction">SRL A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="A880.html">Walk_GuardLeft</a> if the route is to the left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a769"></span>A769</td>
+<td class="instruction">JP C,<a href="A880.html">Walk_GuardLeft</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a76c"></span>A76C</td>
+<td class="instruction">SRL A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="A6A8.html#a774">Update_Guard_TravelFrontDoor</a> if the route is through a door at the front.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a76e"></span>A76E</td>
+<td class="instruction">JR C,<a href="A6A8.html#a774">Update_Guard_TravelFrontDoor</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a770"></span>A770</td>
+<td class="instruction">LD B,$81</td>
+<td class="comment-1" rowspan="1">Look for a door at the back (81).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a772"></span>A772</td>
+<td class="instruction">JR <a href="A6A8.html#a776">Update_Guard_FindDoor</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="A6A8.html#a776">Update_Guard_FindDoor</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a774"></span>
+<div class="comments">
+<div class="paragraph">
+The route is through a door at the front.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Update_Guard_TravelFrontDoor</td>
+<td class="address-2"><span id="a774"></span>A774</td>
+<td class="instruction">LD B,$80</td>
+<td class="comment-1" rowspan="1">Look for a door at the front (80).</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a776"></span>
+<div class="comments">
+<div class="paragraph">
+Line the guard up with the door before he goes through it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Update_Guard_FindDoor</td>
+<td class="address-2"><span id="a776"></span>A776</td>
+<td class="instruction">CALL <a href="A1C2.html">Find_EntityTypeInRoom</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A1C2.html">Find_EntityTypeInRoom</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a779"></span>A779</td>
+<td class="instruction">LD A,(IY+$07)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="A880.html">Walk_GuardLeft</a> if the door is to the left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a77c"></span>A77C</td>
+<td class="instruction">CP (IX+$05)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a77f"></span>A77F</td>
+<td class="instruction">JP C,<a href="A880.html">Walk_GuardLeft</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a782"></span>A782</td>
+<td class="instruction">LD A,(IX+$07)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="A843.html">Walk_GuardRight</a> if the door is to the right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a785"></span>A785</td>
+<td class="instruction">CP (IY+$05)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a788"></span>A788</td>
+<td class="instruction">JP C,<a href="A843.html">Walk_GuardRight</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a78b"></span>A78B</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="3">Jump to <a href="A8F5.html">Walk_GuardCloser</a> if the door is at the front.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a78c"></span>A78C</td>
+<td class="instruction">CP $80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a78e"></span>A78E</td>
+<td class="instruction">JP Z,<a href="A8F5.html">Walk_GuardCloser</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a791"></span>A791</td>
+<td class="instruction">JP <a href="A8B9.html">Walk_GuardAway</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="A8B9.html">Walk_GuardAway</a> to walk towards the door at the back.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="A68E.html">A68E</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#a6a8">Map</a></td>
+<td class="next">
+Next: <a href="A794.html">A794</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../dec/asm/42664.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

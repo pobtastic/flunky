@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Routine at 903A</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Routine at 903A. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Routine at 903A" />
+<meta property="og:description" content="Flunky: Routine at 903A. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/903A.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/903A.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Routine at 903A",
+"name": "Flunky: Routine at 903A",
+"description": "Flunky: Routine at 903A. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/903A.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 903A"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/903A.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="901D.html">901D</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#903a">Map</a></td>
+<td class="next">
+Next: <a href="9075.html">9075</a>
+</td>
+</tr>
+</table>
+<div class="description">903A: Walk Left</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="8C47.html">Run_Script_Flunky</a> and <a href="9006.html">LineUp_WithEntity</a>.
+</div>
+<div class="paragraph">
+Walks to the left, unless something is in the way. This carries on into the next room if Flunky has left this one.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">IX</td>
+<td class="register-desc">Address of Flunky's state data</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Walk_Left</td>
+<td class="address-2"><span id="903a"></span>903A</td>
+<td class="instruction">BIT 5,(IX+$09)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="8C47.html#8c8b">Stop_Flunky</a> if Flunky is on the stairs.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="903e"></span>903E</td>
+<td class="instruction">JP NZ,<a href="8C47.html#8c8b">Stop_Flunky</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9041"></span>9041</td>
+<td class="instruction">CALL <a href="9610.html">Find_ObstacleOnLeft</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9610.html">Find_ObstacleOnLeft</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9044"></span>9044</td>
+<td class="instruction">JP C,<a href="903A.html#904f">Walk_Left_TestEdge</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="903A.html#904f">Walk_Left_TestEdge</a> if there is nothing in the way.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9047"></span>9047</td>
+<td class="instruction">CP $22</td>
+<td class="comment-1" rowspan="2">Jump to <a href="913E.html">Walk_IntoGuard</a> if the guard is in the way.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9049"></span>9049</td>
+<td class="instruction">JP Z,<a href="913E.html">Walk_IntoGuard</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="904c"></span>904C</td>
+<td class="instruction">JP <a href="8C47.html#8c8b">Stop_Flunky</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="8C47.html#8c8b">Stop_Flunky</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="904f"></span>
+<div class="comments">
+<div class="paragraph">
+The way is clear, so see whether Flunky is leaving the room.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Walk_Left_TestEdge</td>
+<td class="address-2"><span id="904f"></span>904F</td>
+<td class="instruction">LD A,$64</td>
+<td class="comment-1" rowspan="3">Jump to <a href="903A.html#9068">Walk_Left_SetScript</a> if Flunky is still inside the room.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9051"></span>9051</td>
+<td class="instruction">CP (IX+$05)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9054"></span>9054</td>
+<td class="instruction">JR C,<a href="903A.html#9068">Walk_Left_SetScript</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9056"></span>9056</td>
+<td class="instruction">CALL <a href="9812.html#9818">Find_RoomOnLeft_OfEntity</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9812.html#9818">Find_RoomOnLeft_OfEntity</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9059"></span>9059</td>
+<td class="instruction">JP Z,<a href="8C47.html#8c8b">Stop_Flunky</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="8C47.html#8c8b">Stop_Flunky</a> if there is no room to the left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="905c"></span>905C</td>
+<td class="instruction">CALL <a href="89CE.html">Cancel_MessageTimer</a></td>
+<td class="comment-1" rowspan="1">Call <a href="89CE.html">Cancel_MessageTimer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="905f"></span>905F</td>
+<td class="instruction">CALL <a href="9796.html">Enter_RoomOnLeft</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9796.html">Enter_RoomOnLeft</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9062"></span>9062</td>
+<td class="instruction">CALL <a href="9610.html">Find_ObstacleOnLeft</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9610.html">Find_ObstacleOnLeft</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9065"></span>9065</td>
+<td class="instruction">JP NC,<a href="8C47.html#8c8b">Stop_Flunky</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="8C47.html#8c8b">Stop_Flunky</a> if something is in the way in the new room.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9068"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="8C47.html">Run_Script_Flunky</a>.
+</div>
+<div class="paragraph">
+Carry on walking, or start if he isn't already.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Walk_Left_SetScript</td>
+<td class="address-2"><span id="9068"></span>9068</td>
+<td class="instruction">BIT 1,(IX+$0B)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="9CCE.html">AdvanceScriptInstruction</a> if he is already walking left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="906c"></span>906C</td>
+<td class="instruction">JP NZ,<a href="9CCE.html">AdvanceScriptInstruction</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="906f"></span>906F</td>
+<td class="instruction">LD HL,$8A9D</td>
+<td class="comment-1" rowspan="2">Switch to the script at <a href="8A37.html#8a9d">8A9D</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9072"></span>9072</td>
+<td class="instruction">JP <a href="9CCE.html#9cd0">ScriptInstruction</a></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="901D.html">901D</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#903a">Map</a></td>
+<td class="next">
+Next: <a href="9075.html">9075</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../dec/asm/36922.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Routine at A940</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Routine at A940. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Routine at A940" />
+<meta property="og:description" content="Flunky: Routine at A940. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/A940.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/A940.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Routine at A940",
+"name": "Flunky: Routine at A940",
+"description": "Flunky: Routine at A940. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/A940.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at A940"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/A940.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="A93A.html">A93A</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#a940">Map</a></td>
+<td class="next">
+Next: <a href="A975.html">A975</a>
+</td>
+</tr>
+</table>
+<div class="description">A940: Walk Around Obstacle</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="A8B9.html">Walk_GuardAway</a> and <a href="A8F5.html">Walk_GuardCloser</a>.
+</div>
+<div class="paragraph">
+Plans enough sideways steps to get past something that is in front of the guard or behind him. The side is chosen at random, unless there is no room on that side.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">IX</td>
+<td class="register-desc">Address of the guard's state data</td>
+</tr>
+<tr>
+<td class="register">IY</td>
+<td class="register-desc">Address of the state data for the obstacle</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Walk_AroundObstacle</td>
+<td class="address-2"><span id="a940"></span>A940</td>
+<td class="instruction">LD A,$02</td>
+<td class="comment-1" rowspan="2">Pick a random number from 00 to 01 using <a href="955A.html">Get_RandomNumber</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a942"></span>A942</td>
+<td class="instruction">CALL <a href="955A.html">Get_RandomNumber</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a945"></span>A945</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="A940.html#a95e">Walk_AroundObstacle_Right</a> if it is 00, to try the right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a946"></span>A946</td>
+<td class="instruction">JR Z,<a href="A940.html#a95e">Walk_AroundObstacle_Right</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a948"></span>
+<div class="comments">
+<div class="paragraph">
+Try to go around the left-hand side.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Walk_AroundObstacle_Left</td>
+<td class="address-2"><span id="a948"></span>A948</td>
+<td class="instruction">LD A,(IY+$05)</td>
+<td class="comment-1" rowspan="4">Jump to <a href="A940.html#a95e">Walk_AroundObstacle_Right</a> if there is no room on the left of the obstacle.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a94b"></span>A94B</td>
+<td class="instruction">SUB $05</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a94d"></span>A94D</td>
+<td class="instruction">CP $64</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a94f"></span>A94F</td>
+<td class="instruction">JR C,<a href="A940.html#a95e">Walk_AroundObstacle_Right</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a951"></span>A951</td>
+<td class="instruction">LD A,(IX+$07)</td>
+<td class="comment-1" rowspan="4">Plan enough steps to pass its left-hand side.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a954"></span>A954</td>
+<td class="instruction">SUB (IY+$05)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a957"></span>A957</td>
+<td class="instruction">INC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a958"></span>A958</td>
+<td class="instruction">LD ($6DAF),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a95b"></span>A95B</td>
+<td class="instruction">JP <a href="A880.html">Walk_GuardLeft</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="A880.html">Walk_GuardLeft</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a95e"></span>
+<div class="comments">
+<div class="paragraph">
+Try to go around the right-hand side.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Walk_AroundObstacle_Right</td>
+<td class="address-2"><span id="a95e"></span>A95E</td>
+<td class="instruction">LD A,($6DA4)</td>
+<td class="comment-1" rowspan="4">Jump to <a href="A940.html#a948">Walk_AroundObstacle_Left</a> if there is no room on the right of the obstacle.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a961"></span>A961</td>
+<td class="instruction">SUB $05</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a963"></span>A963</td>
+<td class="instruction">CP (IY+$07)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a966"></span>A966</td>
+<td class="instruction">JR C,<a href="A940.html#a948">Walk_AroundObstacle_Left</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a968"></span>A968</td>
+<td class="instruction">LD A,(IY+$07)</td>
+<td class="comment-1" rowspan="4">Plan enough steps to pass its right-hand side.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a96b"></span>A96B</td>
+<td class="instruction">SUB (IX+$05)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a96e"></span>A96E</td>
+<td class="instruction">INC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a96f"></span>A96F</td>
+<td class="instruction">LD ($6DAF),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="a972"></span>A972</td>
+<td class="instruction">JP <a href="A843.html">Walk_GuardRight</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="A843.html">Walk_GuardRight</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="A93A.html">A93A</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#a940">Map</a></td>
+<td class="next">
+Next: <a href="A975.html">A975</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../dec/asm/43328.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

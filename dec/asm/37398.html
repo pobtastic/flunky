@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Routine at 37398</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Routine at 37398. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Routine at 37398" />
+<meta property="og:description" content="Flunky: Routine at 37398. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/asm/37398.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/asm/37398.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Routine at 37398",
+"name": "Flunky: Routine at 37398",
+"description": "Flunky: Routine at 37398. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/asm/37398.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 37398"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/asm/37398.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="37376.html">37376</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#37398">Map</a></td>
+<td class="next">
+Next: <a href="37465.html">37465</a>
+</td>
+</tr>
+</table>
+<div class="description">37398: Lower Portcullis</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="34859.html">GameStart</a>.
+</div>
+<div class="paragraph">
+Lets the portcullis drop by one character when Flunky isn't holding the skeleton down. Once it has been fully raised it drops all the way, whatever he does.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Lower_Portcullis</td>
+<td class="address-2"><span id="37398"></span>37398</td>
+<td class="instruction">LD A,(28060)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="37398.html#37430">Lower_Portcullis_Drop</a> if the portcullis is dropping after being fully raised.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37401"></span>37401</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37402"></span>37402</td>
+<td class="instruction">JR NZ,<a href="37398.html#37430">Lower_Portcullis_Drop</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37404"></span>37404</td>
+<td class="instruction">LD A,(28072)</td>
+<td class="comment-1" rowspan="3">Return if it is already closed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37407"></span>37407</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37408"></span>37408</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37409"></span>37409</td>
+<td class="instruction">LD A,(28042)</td>
+<td class="comment-1" rowspan="3">Return if Flunky isn't in room 11.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37412"></span>37412</td>
+<td class="instruction">CP 11</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37414"></span>37414</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37415"></span>37415</td>
+<td class="instruction">LD IX,(28019)</td>
+<td class="comment-1" rowspan="4">Return if he is at the back of the room, under the portcullis.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37419"></span>37419</td>
+<td class="instruction">LD A,(IX+1)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37422"></span>37422</td>
+<td class="instruction">CP 4</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37424"></span>37424</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37425"></span>37425</td>
+<td class="instruction">BIT 1,(IX+9)</td>
+<td class="comment-1" rowspan="2">Return if he is facing into the screen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37429"></span>37429</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="37430"></span>
+<div class="comments">
+<div class="paragraph">
+Nothing is holding the portcullis up.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Lower_Portcullis_Drop</td>
+<td class="address-2"><span id="37430"></span>37430</td>
+<td class="instruction">LD A,(28072)</td>
+<td class="comment-1" rowspan="3">Decrease the height of the portcullis by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37433"></span>37433</td>
+<td class="instruction">DEC A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37434"></span>37434</td>
+<td class="instruction">LD (28072),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37437"></span>37437</td>
+<td class="instruction">LD (28060),A</td>
+<td class="comment-1" rowspan="1">Keep dropping until the height is 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37440"></span>37440</td>
+<td class="instruction">LD IY,45236</td>
+<td class="comment-1" rowspan="3">Move the portcullis (<a href="44708.html#45236">StateData_Portcullis</a>) down by one character.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37444"></span>37444</td>
+<td class="instruction">INC (IY+4)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37447"></span>37447</td>
+<td class="instruction">INC (IY+6)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37450"></span>37450</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="37398.html#37459">Lower_Portcullis_Closed</a> if it has reached the ground.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37451"></span>37451</td>
+<td class="instruction">JR Z,<a href="37398.html#37459">Lower_Portcullis_Closed</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="37453"></span>
+<div class="comments">
+<div class="paragraph">
+<audio controls="" src="../../audio/lever.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../../audio/lever.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37453"></span>37453</td>
+<td class="instruction">LD A,9</td>
+<td class="comment-1" rowspan="2">Request sound 9 using <a href="55449.html">Set_PendingSound</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37455"></span>37455</td>
+<td class="instruction">CALL <a href="55449.html">Set_PendingSound</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37458"></span>37458</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="37459"></span>
+<div class="comments">
+<div class="paragraph">
+The portcullis has hit the ground, which makes a different sound.
+</div>
+<div class="paragraph">
+<audio controls="" src="../../audio/portcullis-closed.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../../audio/portcullis-closed.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Lower_Portcullis_Closed</td>
+<td class="address-2"><span id="37459"></span>37459</td>
+<td class="instruction">LD A,5</td>
+<td class="comment-1" rowspan="2">Request sound 5 using <a href="55449.html">Set_PendingSound</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37461"></span>37461</td>
+<td class="instruction">CALL <a href="55449.html">Set_PendingSound</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37464"></span>37464</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="37376.html">37376</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#37398">Map</a></td>
+<td class="next">
+Next: <a href="37465.html">37465</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../../asm/9216.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>
