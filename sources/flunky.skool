@@ -1,6 +1,9 @@
 @start
+@expand=#IF({asm})(#DEF(#TRAPDOOR(addr)(link=The Trap Door)$link))
+@expand=#IF({asm}==0)(#DEF1(#TRAPDOOR(addr)#HTML(<a href="https://skoolkit.arcadegeek.co.uk/trapdoor/#IF({{mode[base]}}==16)(,dec/)asm/#IF({{mode[base]}}==16)(#EVAL({addr},16,4),#EVAL({addr})).html">The Trap Door</a>)))
 @expand=#DEF1(#SKOOLKID(addr,anchor=0)(name)#HTML(<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/#IF({{mode[base]}}==16)(hex/)asm/#IF({{mode[base]}}==16)(#EVAL({addr},16,4),#EVAL({addr})).html#IF({anchor})(#CHR(35)#IF({{mode[base]}}==16)(#EVAL({anchor},16,4),#EVAL({anchor})))">){name}#HTML(</a>))
 @expand=#DEF(#POKE()(anchor,text) #LINK(Pokes#$anchor)($text))
+@expand=#DEF(#COLOUR(id)#LET(ink=$id&$07)#IF({ink}>=$00)(INK:#MAP({ink})(UNKNOWN,0:BLACK,1:BLUE,2:RED,3:MAGENTA,4:GREEN,5:CYAN,6:YELLOW,7:WHITE)), #LET(paper=$id>>$03&$07)#IF({paper}>=$00)(PAPER:#MAP({paper})(UNKNOWN,0:BLACK,1:BLUE,2:RED,3:MAGENTA,4:GREEN,5:CYAN,6:YELLOW,7:WHITE))#LET(bright=$id&$40)#IF({bright}>$00)( (BRIGHT))#LET(flash=$id&$80)#IF({flash}>$00)( (FLASH: ON)))
 @expand=#DEF(#INK(id)#LET(bright=$id&$40)#LET(flash=$id&$80)#LET(ink=$id&$07)#IF({ink}>=$00)(#MAP({ink})(UNKNOWN,0:BLACK,1:BLUE,2:RED,3:MAGENTA,4:GREEN,5:CYAN,6:YELLOW,7:WHITE))#IF({bright}>$00)( (BRIGHT))#IF({flash}>$00)( (FLASH: ON)))
 @set-handle-unsupported-macros=1
 @rom
@@ -441,6 +444,10 @@ i$6D00
 ; Jumps to the start of the game.
 @label=GameStartAlias
 c$6D60 JP $882B      ; Jump to #R$882B.
+; View the equivalent code in;
+; #LIST
+; { #TRAPDOOR$72A0 }
+; LIST#
 
 ; Unused
 u$6D63 DEFW $E09C
@@ -684,7 +691,9 @@ g$6DC4 DEFW $0000
 ; Addresses and positions that are used when the room is drawn.
 @label=PrimaryDisplayBuffer
 g$6DC6 DEFW $0000    ; Start address of primary display buffer.
- $6DC8 DEFW $0000
+@label=CurrentRoomData
+ $6DC8 DEFW $0000    ; Address of the data for the room, written by #R$93A4 but
+                     ; never read.
 @label=DrawingYCo-Ordinate
  $6DCA DEFB $00      ; Base y-coordinate for graphic drawing.
 @label=DrawingXCo-Ordinate
@@ -696,11 +705,17 @@ g$6DC6 DEFW $0000    ; Start address of primary display buffer.
 ; kinds of loop that a script can use.
 @label=ScriptLoops
 g$6DCC DEFW $0000
+@label=FirstScriptLoopRepeats
  $6DCE DEFB $00      ; First loop.
+@label=FirstScriptLoopAddress
  $6DCF DEFW $0000
+@label=SecondScriptLoopRepeats
  $6DD1 DEFB $00      ; Second loop.
+@label=SecondScriptLoopAddress
  $6DD2 DEFW $0000
+@label=ThirdScriptLoopRepeats
  $6DD4 DEFB $00      ; Third loop.
+@label=ThirdScriptLoopAddress
  $6DD5 DEFW $0000
 
 ; Graphic Layout Loops
@@ -3180,28 +3195,23 @@ b$76EF DEFB $FE,$00,$0A ; Move the cursor right by #N$0A and store it as the
 ; #UDGTABLE
 ; { #LAYOUT$F2,$76,$01,$0C,$07,$0A,$0D,$00,$07,$0C(layout-76f2) }
 ; UDGTABLE#
- $76F2 DEFB $F2,$06     ; Set the current attribute to yellow ink on black
-                        ; paper (#N$06).
+ $76F2 DEFB $F2,$06     ; Set the current attribute to #COLOUR$06.
  $76F4 DEFB $FB,$72,$77 ; Process the nested layout at #R$7772, then return to the base
                         ; coordinates.
- $76F7 DEFB $F2,$06     ; Set the current attribute to yellow ink on black
-                        ; paper (#N$06).
+ $76F7 DEFB $F2,$06     ; Set the current attribute to #COLOUR$06.
  $76F9 DEFB $FB,$4A,$77 ; Process the nested layout at #R$774A, then return to the base
                         ; coordinates.
- $76FC DEFB $F2,$06     ; Set the current attribute to yellow ink on black
-                        ; paper (#N$06).
+ $76FC DEFB $F2,$06     ; Set the current attribute to #COLOUR$06.
  $76FE DEFB $F8,$22,$77 ; Jump to the layout at #R$7722.
 ; #UDGTABLE
 ; { #LAYOUT$01,$77,$01,$10,$07,$02,$11,$00,$07,$10(layout-7701) }
 ; UDGTABLE#
  $7701 DEFB $F4,$03     ; Set the graphic set to #R$E855(#N$03).
- $7703 DEFB $F2,$06     ; Set the current attribute to yellow ink on black
-                        ; paper (#N$06).
+ $7703 DEFB $F2,$06     ; Set the current attribute to #COLOUR$06.
  $7705 DEFB $FB,$25,$77 ; Process the nested layout at #R$7725, then return to the base
                         ; coordinates.
  $7708 DEFB $FA,$09,$00 ; Move the cursor down by #N$09.
- $770B DEFB $F2,$06     ; Set the current attribute to yellow ink on black
-                        ; paper (#N$06).
+ $770B DEFB $F2,$06     ; Set the current attribute to #COLOUR$06.
  $770D DEFB $F8,$4D,$77 ; Jump to the layout at #R$774D.
 ; #UDGTABLE
 ; { #LAYOUT$10,$77,$01,$0C,$07,$0A,$0D,$00,$07,$0C(layout-7710) }
@@ -3209,16 +3219,13 @@ b$76EF DEFB $FE,$00,$0A ; Move the cursor right by #N$0A and store it as the
  $7710 DEFB $FA,$02,$02 ; Move the cursor right by #N$02 and down by #N$02.
  $7713 DEFB $FB,$FD,$7D ; Process the nested layout at #R$7DFD, then return to the base
                         ; coordinates.
- $7716 DEFB $F2,$04     ; Set the current attribute to green ink on black paper
-                        ; (#N$04).
+ $7716 DEFB $F2,$04     ; Set the current attribute to #COLOUR$04.
  $7718 DEFB $FB,$72,$77 ; Process the nested layout at #R$7772, then return to the base
                         ; coordinates.
- $771B DEFB $F2,$04     ; Set the current attribute to green ink on black paper
-                        ; (#N$04).
+ $771B DEFB $F2,$04     ; Set the current attribute to #COLOUR$04.
  $771D DEFB $FB,$4A,$77 ; Process the nested layout at #R$774A, then return to the base
                         ; coordinates.
- $7720 DEFB $F2,$04     ; Set the current attribute to green ink on black paper
-                        ; (#N$04).
+ $7720 DEFB $F2,$04     ; Set the current attribute to #COLOUR$04.
 ; #UDGTABLE
 ; { #LAYOUT$22,$77,$03,$10,$09,$02,$09,$06,$05,$08(layout-7722) }
 ; UDGTABLE#
@@ -3368,8 +3375,7 @@ b$76EF DEFB $FE,$00,$0A ; Move the cursor right by #N$0A and store it as the
  $77AA DEFB $FB,$02,$78 ; Process the nested layout at #R$7802, then return to the base
                         ; coordinates.
  $77AD DEFB $FA,$02,$01 ; Move the cursor right by #N$01 and down by #N$02.
- $77B0 DEFB $F2,$06     ; Set the current attribute to yellow ink on black
-                        ; paper (#N$06).
+ $77B0 DEFB $F2,$06     ; Set the current attribute to #COLOUR$06.
  $77B2 DEFB $EE,$06     ; Start a loop of count #N$06.
  $77B4 DEFB $49,$21     ; Draw tile #N($49), then move right by #N($01), taking the paper from
                         ; the background.
@@ -3383,8 +3389,7 @@ b$76EF DEFB $FE,$00,$0A ; Move the cursor right by #N$0A and store it as the
  $77BF DEFB $FB,$02,$78 ; Process the nested layout at #R$7802, then return to the base
                         ; coordinates.
  $77C2 DEFB $FA,$03,$01 ; Move the cursor right by #N$01 and down by #N$03.
- $77C5 DEFB $F2,$06     ; Set the current attribute to yellow ink on black
-                        ; paper (#N$06).
+ $77C5 DEFB $F2,$06     ; Set the current attribute to #COLOUR$06.
  $77C7 DEFB $EE,$06     ; Start a loop of count #N$06.
  $77C9 DEFB $43,$21     ; Draw tile #N($43), then move right by #N($01), taking the paper from
                         ; the background.
@@ -3393,8 +3398,7 @@ b$76EF DEFB $FE,$00,$0A ; Move the cursor right by #N$0A and store it as the
 ; #UDGTABLE
 ; { #LAYOUT$CF,$77,$03,$10,$0C,$08,$06,$06(layout-77cf) }
 ; UDGTABLE#
- $77CF DEFB $F2,$04     ; Set the current attribute to green ink on black paper
-                        ; (#N$04).
+ $77CF DEFB $F2,$04     ; Set the current attribute to #COLOUR$04.
  $77D1 DEFB $4A,$A1     ; Draw tile #N($4A), then move right by #N($01),
                         ; keeping black paper.
  $77D3 DEFB $54,$A1     ; Draw tile #N($54), then move right by #N($01),
@@ -3464,8 +3468,7 @@ b$76EF DEFB $FE,$00,$0A ; Move the cursor right by #N$0A and store it as the
 ; { #LAYOUT$1B,$78,$03,$0E,$06,$06,$0E,$00,$07,$0E(layout-781b) }
 ; UDGTABLE#
  $781B DEFB $F4,$03     ; Set the graphic set to #R$E855(#N$03).
- $781D DEFB $F2,$04     ; Set the current attribute to green ink on black paper
-                        ; (#N$04).
+ $781D DEFB $F2,$04     ; Set the current attribute to #COLOUR$04.
  $781F DEFB $FA,$FF,$01 ; Move the cursor right by #N$01 and up by #N$01.
  $7822 DEFB $7E,$A1     ; Draw tile #N($7E), then move right by #N($01),
                         ; keeping black paper.
@@ -3553,8 +3556,7 @@ b$76EF DEFB $FE,$00,$0A ; Move the cursor right by #N$0A and store it as the
 ; #UDGTABLE
 ; { #LAYOUT$85,$78,$03,$09,$07,$14,$0C,$00,$07,$09(layout-7885) }
 ; UDGTABLE#
- $7885 DEFB $F2,$04     ; Set the current attribute to green ink on black paper
-                        ; (#N$04).
+ $7885 DEFB $F2,$04     ; Set the current attribute to #COLOUR$04.
  $7887 DEFB $5C,$21     ; Draw tile #N($5C), then move right by #N($01), taking the paper from
                         ; the background.
  $7889 DEFB $54,$27     ; Draw tile #N($54), then move right by #N($07), taking the paper from
@@ -3667,12 +3669,10 @@ b$76EF DEFB $FE,$00,$0A ; Move the cursor right by #N$0A and store it as the
  $78F3 DEFB $FE,$02,$00 ; Move the cursor down by #N$02 and store it as the
                         ; base coordinates.
  $78F6 DEFB $F4,$01     ; Set the graphic set to #N$01 (the ROM).
- $78F8 DEFB $F2,$01     ; Set the current attribute to blue ink on black paper
-                        ; (#N$01).
+ $78F8 DEFB $F2,$01     ; Set the current attribute to #COLOUR$01.
  $78FA DEFB $FB,$08,$79 ; Process the nested layout at #R$7908, then return to the base
                         ; coordinates.
- $78FD DEFB $F2,$01     ; Set the current attribute to blue ink on black paper
-                        ; (#N$01).
+ $78FD DEFB $F2,$01     ; Set the current attribute to #COLOUR$01.
  $78FF DEFB $FA,$01,$00 ; Move the cursor down by #N$01.
  $7902 DEFB $07,$21     ; Draw tile #N($07), then move right by #N($01), taking the paper from
                         ; the background.
@@ -3762,8 +3762,7 @@ b$76EF DEFB $FE,$00,$0A ; Move the cursor right by #N$0A and store it as the
 ; UDGTABLE#
 @label=GraphicLayout_Palace
 b$7949 DEFB $F4,$03                 ; Set the graphic set to #R$E855(#N$03).
- $794B DEFB $F2,$02                 ; Set the current attribute to red ink on
-                                    ; black paper (#N$02).
+ $794B DEFB $F2,$02                 ; Set the current attribute to #COLOUR$02.
  $794D DEFB $EE,$08                 ; Start a loop of count #N$08.
  $794F DEFB $60,$A1                 ; Draw tile #N($60), then move right by
                                     ; #N($01), keeping black paper.
@@ -3773,8 +3772,7 @@ b$7949 DEFB $F4,$03                 ; Set the graphic set to #R$E855(#N$03).
  $7954 DEFB $FE,$00,$00             ; Store the cursor as the base coordinates.
  $7957 DEFB $F4,$05                 ; Set the graphic set to #R$EE4D(#N$05).
  $7959 DEFB $F0,$03                 ; Start a loop of count #N$03.
- $795B DEFB $F2,$02                 ; Set the current attribute to red ink on
-                                    ; black paper (#N$02).
+ $795B DEFB $F2,$02                 ; Set the current attribute to #COLOUR$02.
  $795D DEFB $FB,$6D,$7D             ; Process the nested layout at #R$7D6D, then return to the base
                                     ; coordinates.
  $7960 DEFB $FE,$00,$03             ; Move the cursor right by #N$03 and store
@@ -3880,8 +3878,8 @@ b$7949 DEFB $F4,$03                 ; Set the graphic set to #R$E855(#N$03).
 ; UDGTABLE#
  $79C6 DEFB $F4,$0B                 ; Set the graphic set to #N$0B (the ROM
                                     ; font).
- $79C8 DEFB $F2,$17                 ; Set the current attribute to white ink on
-                                    ; red paper (#N$17).
+ $79C8 DEFB $F2,$17                 ; Set the current attribute to #COLOUR$17.
+@label=GraphicLayout_Timer_Digits
  $79CA DEFB $30,$A1                 ; Draw tile #N($30), then move right by
                                     ; #N$01.
  $79CC DEFB $30,$A1                 ; Draw tile #N($30), then move right by
@@ -3962,8 +3960,7 @@ b$7949 DEFB $F4,$03                 ; Set the graphic set to #R$E855(#N$03).
 ; UDGTABLE#
  $7A23 DEFB $FB,$88,$7C             ; Process the nested layout at #R$7C88, then return to the base
                                     ; coordinates.
- $7A26 DEFB $F2,$04                 ; Set the current attribute to green ink on
-                                    ; black paper (#N$04).
+ $7A26 DEFB $F2,$04                 ; Set the current attribute to #COLOUR$04.
  $7A28 DEFB $FA,$01,$00             ; Move the cursor down by #N$01.
  $7A2B DEFB $F0,$02                 ; Start a loop of count #N$02.
  $7A2D DEFB $EE,$08                 ; Start a loop of count #N$08.
@@ -4030,8 +4027,7 @@ b$7949 DEFB $F4,$03                 ; Set the graphic set to #R$E855(#N$03).
 ; { #LAYOUT$6E,$7A,$05,$10,$0C,$06,$03(layout-7a6e) }
 ; UDGTABLE#
  $7A6E DEFB $F4,$05                 ; Set the graphic set to #R$EE4D(#N$05).
- $7A70 DEFB $F2,$06                 ; Set the current attribute to yellow ink
-                                    ; on black paper (#N$06).
+ $7A70 DEFB $F2,$06                 ; Set the current attribute to #COLOUR$06.
  $7A72 DEFB $9D,$21                 ; Draw tile #N($9D), then move right by #N($01), taking the paper from
                                     ; the background.
  $7A74 DEFB $92,$21                 ; Draw tile #N($92), then move right by #N($01), taking the paper from
@@ -4092,8 +4088,7 @@ b$7949 DEFB $F4,$03                 ; Set the graphic set to #R$E855(#N$03).
 ; { #LAYOUT$AF,$7A,$05,$10,$0C,$06,$08(layout-7aaf) }
 ; UDGTABLE#
  $7AAF DEFB $F4,$05                 ; Set the graphic set to #R$EE4D(#N$05).
- $7AB1 DEFB $F2,$06                 ; Set the current attribute to yellow ink
-                                    ; on black paper (#N$06).
+ $7AB1 DEFB $F2,$06                 ; Set the current attribute to #COLOUR$06.
  $7AB3 DEFB $9D,$A1                 ; Draw tile #N($9D), then move right by
                                     ; #N($01), keeping black paper.
  $7AB5 DEFB $92,$A1                 ; Draw tile #N($92), then move right by
@@ -4238,25 +4233,21 @@ b$7949 DEFB $F4,$03                 ; Set the graphic set to #R$E855(#N$03).
 ; #UDGTABLE
 ; { #LAYOUT$57,$7B,$05,$0F,$0C,$0C,$0A(layout-7b57) }
 ; UDGTABLE#
- $7B57 DEFB $F2,$06                 ; Set the current attribute to yellow ink
-                                    ; on black paper (#N$06).
+ $7B57 DEFB $F2,$06                 ; Set the current attribute to #COLOUR$06.
  $7B59 DEFB $FB,$9F,$7B             ; Process the nested layout at #R$7B9F, then return to the base
                                     ; coordinates.
  $7B5C DEFB $FA,$09,$FF             ; Move the cursor left by #N$01 and down by
                                     ; #N$09.
- $7B5F DEFB $F2,$05                 ; Set the current attribute to cyan ink on
-                                    ; black paper (#N$05).
+ $7B5F DEFB $F2,$05                 ; Set the current attribute to #COLOUR$05.
  $7B61 DEFB $FB,$C8,$7B             ; Process the nested layout at #R$7BC8, then return to the base
                                     ; coordinates.
  $7B64 DEFB $FA,$01,$00             ; Move the cursor down by #N$01.
- $7B67 DEFB $F2,$06                 ; Set the current attribute to yellow ink
-                                    ; on black paper (#N$06).
+ $7B67 DEFB $F2,$06                 ; Set the current attribute to #COLOUR$06.
  $7B69 DEFB $FB,$D2,$7B             ; Process the nested layout at #R$7BD2, then return to the base
                                     ; coordinates.
  $7B6C DEFB $FA,$01,$08             ; Move the cursor right by #N$08 and down
                                     ; by #N$01.
- $7B6F DEFB $F2,$06                 ; Set the current attribute to yellow ink
-                                    ; on black paper (#N$06).
+ $7B6F DEFB $F2,$06                 ; Set the current attribute to #COLOUR$06.
  $7B71 DEFB $FB,$D2,$7B             ; Process the nested layout at #R$7BD2, then return to the base
                                     ; coordinates.
  $7B74 DEFB $FA,$01,$02             ; Move the cursor right by #N$02 and down
@@ -4433,8 +4424,7 @@ b$7949 DEFB $F4,$03                 ; Set the graphic set to #R$E855(#N$03).
 ; { #LAYOUT$42,$7C,$05,$09,$0B,$17,$04,$00,$0B,$09(layout-7c42) }
 ; UDGTABLE#
  $7C42 DEFB $F4,$05                 ; Set the graphic set to #R$EE4D(#N$05).
- $7C44 DEFB $F2,$05                 ; Set the current attribute to cyan ink on
-                                    ; black paper (#N$05).
+ $7C44 DEFB $F2,$05                 ; Set the current attribute to #COLOUR$05.
  $7C46 DEFB $F0,$04                 ; Start a loop of count #N$04.
  $7C48 DEFB $EE,$08                 ; Start a loop of count #N$08.
  $7C4A DEFB $58,$A1                 ; Draw tile #N($58), then move right by
@@ -4454,16 +4444,14 @@ b$7949 DEFB $F4,$03                 ; Set the graphic set to #R$E855(#N$03).
 ; { #LAYOUT$58,$7C,$05,$0E,$0C,$05,$08(layout-7c58) }
 ; UDGTABLE#
  $7C58 DEFB $F4,$05                 ; Set the graphic set to #R$EE4D(#N$05).
- $7C5A DEFB $F2,$06                 ; Set the current attribute to yellow ink
-                                    ; on black paper (#N$06).
+ $7C5A DEFB $F2,$06                 ; Set the current attribute to #COLOUR$06.
  $7C5C DEFB $81,$20                 ; Draw tile #N($81), then move down by #N($01), taking the paper from
                                     ; the background.
  $7C5E DEFB $81,$20                 ; Draw tile #N($81), then move down by #N($01), taking the paper from
                                     ; the background.
  $7C60 DEFB $82,$20                 ; Draw tile #N($82), then move down by #N($01), taking the paper from
                                     ; the background.
- $7C62 DEFB $F2,$07                 ; Set the current attribute to white ink on
-                                    ; black paper (#N$07).
+ $7C62 DEFB $F2,$07                 ; Set the current attribute to #COLOUR$07.
  $7C64 DEFB $84,$1F                 ; Draw tile #N($84), then move left by #N$01 and down by #N($01),
                                     ; taking the paper from the background.
  $7C66 DEFB $85,$21                 ; Draw tile #N($85), then move right by #N($01), taking the paper from
@@ -4502,8 +4490,7 @@ b$7949 DEFB $F4,$03                 ; Set the graphic set to #R$E855(#N$03).
 ; { #LAYOUT$88,$7C,$03,$09,$0C,$17,$01,$00,$0C,$09(layout-7c88) }
 ; UDGTABLE#
  $7C88 DEFB $F4,$05                 ; Set the graphic set to #R$EE4D(#N$05).
- $7C8A DEFB $F2,$04                 ; Set the current attribute to green ink on
-                                    ; black paper (#N$04).
+ $7C8A DEFB $F2,$04                 ; Set the current attribute to #COLOUR$04.
  $7C8C DEFB $EE,$08                 ; Start a loop of count #N$08.
  $7C8E DEFB $09,$A1                 ; Draw tile #N($09), then move right by
                                     ; #N($01), keeping black paper.
@@ -4521,8 +4508,7 @@ b$7949 DEFB $F4,$03                 ; Set the graphic set to #R$E855(#N$03).
 ; { #LAYOUT$9A,$7C,$05,$0A,$06,$0E,$11,$00,$08,$0A(layout-7c9a) }
 ; UDGTABLE#
  $7C9A DEFB $F4,$05                 ; Set the graphic set to #R$EE4D(#N$05).
- $7C9C DEFB $F2,$04                 ; Set the current attribute to green ink on
-                                    ; black paper (#N$04).
+ $7C9C DEFB $F2,$04                 ; Set the current attribute to #COLOUR$04.
  $7C9E DEFB $FA,$FE,$03             ; Move the cursor right by #N$03 and up by
                                     ; #N$02.
  $7CA1 DEFB $FB,$13,$7E             ; Process the nested layout at #R$7E13, then return to the base
@@ -4549,8 +4535,7 @@ b$7949 DEFB $F4,$03                 ; Set the graphic set to #R$E855(#N$03).
                                     ; coordinates.
  $7CC1 DEFB $FA,$01,$03             ; Move the cursor right by #N$03 and down
                                     ; by #N$01.
- $7CC4 DEFB $F2,$01                 ; Set the current attribute to blue ink on
-                                    ; black paper (#N$01).
+ $7CC4 DEFB $F2,$01                 ; Set the current attribute to #COLOUR$01.
  $7CC6 DEFB $0C,$21                 ; Draw tile #N($0C), then move right by #N($01), taking the paper from
                                     ; the background.
  $7CC8 DEFB $EE,$06                 ; Start a loop of count #N$06.
@@ -4583,8 +4568,7 @@ b$7949 DEFB $F4,$03                 ; Set the graphic set to #R$E855(#N$03).
                                     ; by #N($01), taking the paper from the background.
  $7CE8 DEFB $70,$84,$1E             ; Draw tile #N$70 in green ink on black paper, mirrored (#N$84), then
                                     ; move left by #N$02 and down by #N($01), taking the paper from the background.
- $7CEB DEFB $F2,$05                 ; Set the current attribute to cyan ink on
-                                    ; black paper (#N$05).
+ $7CEB DEFB $F2,$05                 ; Set the current attribute to #COLOUR$05.
  $7CED DEFB $EE,$0B                 ; Start a loop of count #N$0B.
  $7CEF DEFB $4E,$A1                 ; Draw tile #N($4E), then move right by
                                     ; #N($01), keeping black paper.
@@ -4593,8 +4577,7 @@ b$7949 DEFB $F4,$03                 ; Set the graphic set to #R$E855(#N$03).
  $7CF3 DEFB $50,$9E                 ; Draw tile #N($50), then move left by #N$02 and down by #N($01),
                                     ; keeping black paper.
  $7CF5 DEFB $EF                     ; End the current loop.
- $7CF6 DEFB $F2,$04                 ; Set the current attribute to green ink on
-                                    ; black paper (#N$04).
+ $7CF6 DEFB $F2,$04                 ; Set the current attribute to #COLOUR$04.
  $7CF8 DEFB $4B,$A1                 ; Draw tile #N($4B), then move right by
                                     ; #N($01), keeping black paper.
  $7CFA DEFB $4C,$A1                 ; Draw tile #N($4C), then move right by
@@ -4625,8 +4608,7 @@ b$7949 DEFB $F4,$03                 ; Set the graphic set to #R$E855(#N$03).
                                     ; coordinates.
  $7D1A DEFB $FA,$07,$02             ; Move the cursor right by #N$02 and down
                                     ; by #N$07.
- $7D1D DEFB $F2,$06                 ; Set the current attribute to yellow ink
-                                    ; on black paper (#N$06).
+ $7D1D DEFB $F2,$06                 ; Set the current attribute to #COLOUR$06.
  $7D1F DEFB $24,$A1                 ; Draw tile #N($24), then move right by
                                     ; #N($01), keeping black paper.
  $7D21 DEFB $17,$A1                 ; Draw tile #N($17), then move right by
@@ -4671,8 +4653,7 @@ b$7949 DEFB $F4,$03                 ; Set the graphic set to #R$E855(#N$03).
 ; { #LAYOUT$53,$7D,$02,$0D,$07,$08,$0C,$00,$06,$0C(layout-7d53) }
 ; UDGTABLE#
  $7D53 DEFB $F4,$05                 ; Set the graphic set to #R$EE4D(#N$05).
- $7D55 DEFB $F2,$06                 ; Set the current attribute to yellow ink
-                                    ; on black paper (#N$06).
+ $7D55 DEFB $F2,$06                 ; Set the current attribute to #COLOUR$06.
  $7D57 DEFB $FA,$01,$01             ; Move the cursor right by #N$01 and down
                                     ; by #N$01.
  $7D5A DEFB $08,$A1                 ; Draw tile #N($08), then move right by
@@ -4693,8 +4674,7 @@ b$7949 DEFB $F4,$03                 ; Set the graphic set to #R$E855(#N$03).
 ; #UDGTABLE
 ; { #LAYOUT$6B,$7D,$05,$10,$0C,$03,$05(layout-7d6b) }
 ; UDGTABLE#
- $7D6B DEFB $F2,$06                 ; Set the current attribute to yellow ink
-                                    ; on black paper (#N$06).
+ $7D6B DEFB $F2,$06                 ; Set the current attribute to #COLOUR$06.
 ; #UDGTABLE
 ; { #LAYOUT$6D,$7D,$05,$10,$0C,$03,$05,$02(layout-7d6d) }
 ; UDGTABLE#
@@ -4722,8 +4702,7 @@ b$7949 DEFB $F4,$03                 ; Set the graphic set to #R$E855(#N$03).
 ; #UDGTABLE
 ; { #LAYOUT$83,$7D,$05,$10,$0C,$03,$05(layout-7d83) }
 ; UDGTABLE#
- $7D83 DEFB $F2,$06                 ; Set the current attribute to yellow ink
-                                    ; on black paper (#N$06).
+ $7D83 DEFB $F2,$06                 ; Set the current attribute to #COLOUR$06.
  $7D85 DEFB $0C,$A1                 ; Draw tile #N($0C), then move right by
                                     ; #N($01), keeping black paper.
  $7D87 DEFB $0D,$A1                 ; Draw tile #N($0D), then move right by
@@ -4748,8 +4727,7 @@ b$7949 DEFB $F4,$03                 ; Set the graphic set to #R$E855(#N$03).
 ; #UDGTABLE
 ; { #LAYOUT$9B,$7D,$05,$10,$07,$02,$0F,$00,$07,$11(layout-7d9b) }
 ; UDGTABLE#
- $7D9B DEFB $F2,$06                 ; Set the current attribute to yellow ink
-                                    ; on black paper (#N$06).
+ $7D9B DEFB $F2,$06                 ; Set the current attribute to #COLOUR$06.
  $7D9D DEFB $18,$9F                 ; Draw tile #N($18), then move left by #N$01 and down by #N($01),
                                     ; keeping black paper.
  $7D9F DEFB $19,$A1                 ; Draw tile #N($19), then move right by
@@ -4896,8 +4874,7 @@ b$7949 DEFB $F4,$03                 ; Set the graphic set to #R$E855(#N$03).
 ; { #LAYOUT$2D,$7E,$05,$09,$0B,$17,$04,$00,$0B,$09(layout-7e2d) }
 ; UDGTABLE#
  $7E2D DEFB $F4,$05                 ; Set the graphic set to #R$EE4D(#N$05).
- $7E2F DEFB $F2,$05                 ; Set the current attribute to cyan ink on
-                                    ; black paper (#N$05).
+ $7E2F DEFB $F2,$05                 ; Set the current attribute to #COLOUR$05.
  $7E31 DEFB $29,$A1                 ; Draw tile #N($29), then move right by
                                     ; #N($01), keeping black paper.
  $7E33 DEFB $38,$A1                 ; Draw tile #N($38), then move right by
@@ -5185,8 +5162,7 @@ b$7949 DEFB $F4,$03                 ; Set the graphic set to #R$E855(#N$03).
 ; { #LAYOUT$50,$7F,$06,$10,$0C,$03,$02(layout-7f50) }
 ; UDGTABLE#
  $7F50 DEFB $F4,$08                 ; Set the graphic set to #R$FB4D(#N$08).
- $7F52 DEFB $F2,$02                 ; Set the current attribute to red ink on
-                                    ; black paper (#N$02).
+ $7F52 DEFB $F2,$02                 ; Set the current attribute to #COLOUR$02.
  $7F54 DEFB $01,$21                 ; Draw tile #N($01), then move right by #N($01), taking the paper from
                                     ; the background.
  $7F56 DEFB $33,$21                 ; Draw tile #N($33), then move right by #N($01), taking the paper from
@@ -5204,8 +5180,7 @@ b$7949 DEFB $F4,$03                 ; Set the graphic set to #R$E855(#N$03).
 ; { #LAYOUT$61,$7F,$05,$0B,$07,$0C,$11,$00,$07,$0B(layout-7f61) }
 ; UDGTABLE#
  $7F61 DEFB $F4,$05                 ; Set the graphic set to #R$EE4D(#N$05).
- $7F63 DEFB $F2,$07                 ; Set the current attribute to white ink on
-                                    ; black paper (#N$07).
+ $7F63 DEFB $F2,$07                 ; Set the current attribute to #COLOUR$07.
  $7F65 DEFB $FA,$00,$02             ; Move the cursor right by #N$02.
  $7F68 DEFB $FB,$13,$7E             ; Process the nested layout at #R$7E13, then return to the base
                                     ; coordinates.
@@ -6269,14 +6244,19 @@ b$84F0 DEFB $FB,$17,$85 ; Process the nested layout at #R$8517, then return to t
 ; Clears the picture of the room in a spiral, working in from the edges.
 @label=Wipe_Room
 c$8571 CALL $9394    ; Call #R$9394.
- $8574 LD HL,($6DA2) ; {Find the attribute buffer address of the top-left corner of the
- $8577 LD H,$00      ; room.
- $8579 LD DE,($6DA0) ;
- $857D LD D,$58      ;
- $857F LD B,$05      ;
-*$8581 ADD HL,HL     ;
- $8582 DJNZ $8581    ;
- $8584 ADD HL,DE     ; }
+ $8574 LD HL,($6DA2) ; {Load #REGhl with the position of the top edge of the
+ $8577 LD H,$00      ; room.}
+ $8579 LD DE,($6DA0) ; {Point #REGde at the column of the left-hand edge of the room, in the
+ $857D LD D,$58      ; top row of the attribute buffer.}
+ $857F LD B,$05      ; Set a counter for doubling the row number five times.
+; Each row of the attribute buffer is #N$20 bytes long, so multiply the
+; row number by #N$20.
+@label=Wipe_Room_FindRow_Loop
+*$8581 ADD HL,HL     ; Double the row offset.
+ $8582 DJNZ $8581    ; Decrease the counter by one and loop back to #R$8581 until the
+                     ; multiplication is complete.
+ $8584 ADD HL,DE     ; Add the row offset, to find the attribute buffer address of the
+                     ; top-left corner of the room.
  $8585 LD A,($6DA5)  ; Load #REGa with the current text attribute.
  $8588 LD DE,$0020   ; Each row of the attribute buffer uses #N($0020,$04,$04)
                      ; bytes.
@@ -6361,8 +6341,7 @@ c$8571 CALL $9394    ; Call #R$9394.
 ; O:C Set to #N$01 to show that a cell has been cleared
 @label=Clear_Cell
 c$85DA LD C,$01      ; Show that a cell has been cleared.
- $85DC LD (HL),$09   ; Set the cell to blue ink on blue paper (#N$09), which
-                     ; hides it.
+ $85DC LD (HL),$09   ; Set the cell to #COLOUR($09), which hides it.
  $85DE PUSH AF       ; {Stash #REGaf and #REGbc on the stack.
  $85DF PUSH BC       ; }
  $85E0 LD B,$02      ; Count down from about #N$0200.
@@ -6691,6 +6670,9 @@ t$8785 DEFM "NEW KEYS"                      ; "#STR#(#PC),$0C,($b==$24)".
  $87D5 DEFB $24                             ; Terminator.
  $87D6 DEFB $78,$00,$24,$01,$24,$02,$24,$03
  $87DE DEFB $24,$5D
+; Where each piece of the menu text is printed: the eight options, the
+; "TOTAL" and "HiSCORE" headings, and then the four arrows for the keys.
+@label=MenuPrintPositions
  $87E0 DEFW $5802                           ; {Attribute buffer print
  $87E2 DEFW $5862                           ; positions.
  $87E4 DEFW $58C2                           ;
@@ -6802,6 +6784,10 @@ c$882B LD A,($5C78)  ; Read the frame counter at *#SKOOLKID$5C78(FRAMES).
 @label=Main_Loop_SetPrimaryBuffer
 *$88C0 LD ($6DC6),HL ; Write the address of the primary buffer to *#R$6DC6.
  $88C3 JP $8848      ; Jump to #R$8848.
+; View the equivalent code in;
+; #LIST
+; { #TRAPDOOR$AAB3 }
+; LIST#
 
 ; Pause Game
 ;
@@ -6877,6 +6863,10 @@ c$88DA LD IY,$88D2   ; Point #REGiy at the addresses at #R$88D2.
  $8913 DJNZ $88E3    ; Decrease the level counter by one and loop back to #R$88E3 until all
                      ; of them have been saved.
  $8915 RET           ; Return.
+; View the equivalent code in;
+; #LIST
+; { #TRAPDOOR$AFA9 }
+; LIST#
 
 ; Reset Game
 ;
@@ -6947,20 +6937,28 @@ c$8916 CALL $8A27    ; Call #R$8A27.
  $897B LD ($6DA6),A  ; }
  $897E LD DE,$0000   ; {Set the timer to zero using #R$9279(#N$9284).
  $8981 CALL $9284    ; }
- $8984 LD HL,$6DB3   ; {Start all three polo balls at the beginning of the bounce data at
- $8987 LD DE,$D29D   ; #R$D29D.
- $898A LD B,$03      ;
-*$898C LD (HL),E     ;
+ $8984 LD HL,$6DB3   ; Point #REGhl at the bounce data pointers at #R$6DB3.
+ $8987 LD DE,$D29D   ; Point #REGde at the beginning of the bounce data at
+                     ; #R$D29D.
+ $898A LD B,$03      ; There are #N$03 polo balls.
+; Start all three polo balls at the beginning of the bounce data.
+@label=Reset_Game_PoloBalls_Loop
+*$898C LD (HL),E     ; {Write the bounce data address for this polo ball.
  $898D INC HL        ;
- $898E LD (HL),D     ;
- $898F INC HL        ;
- $8990 DJNZ $898C    ; }
+ $898E LD (HL),D     ; }
+ $898F INC HL        ; Move on to the next polo ball.
+ $8990 DJNZ $898C    ; Decrease the counter by one and loop back to #R$898C until all three
+                     ; have been reset.
  $8992 CALL $7FE7    ; Call #R$7FE7.
  $8995 LD HL,$D48E   ; {Switch Diana to the script at #R$D48E.
  $8998 LD ($D48C),HL ; }
  $899B LD HL,$D63A   ; {Switch the wig to the script at #R$D63A.
  $899E LD ($D638),HL ; }
  $89A1 RET           ; Return.
+; View the equivalent code in;
+; #LIST
+; { #TRAPDOOR$AB31 }
+; LIST#
 
 ; Set Up Level
 ;
@@ -7373,6 +7371,7 @@ b$8A37 DEFW $0008       ; Set the busy flag.
  $8C05 DEFW $71A6       ; Show the layout at #R$71A6.
  $8C07 DEFW $0001,$8A7F ; Jump to #R$8A7F.
 ; Throw an arm up after being hit.
+@label=ScriptData_Flunky_Hit
  $8C0B DEFW $0008       ; Set the busy flag.
  $8C0D DEFW $0018       ; Hold any object in front.
  $8C0F DEFW $0014       ; Put down the object.
@@ -7510,6 +7509,8 @@ c$8C47 CALL $9394      ; Call #R$9394.
 ; Line Flunky up with the object, and then pick it up.
 @label=Control_Down_PickUpObject
 *$8D0A CALL $9006      ; Call #R$9006.
+; This is also used to take an object from a surface.
+@label=Control_Down_TakeObject
 *$8D0D LD ($6D65),IY   ; Write the address of the object to *#R$6D65.
  $8D11 LD A,(IX+$06)   ; {Jump to #R$8D21 if the object is near the height of
  $8D14 SUB (IY+$06)    ; his feet.
@@ -7597,6 +7598,7 @@ c$8C47 CALL $9394      ; Call #R$9394.
  $8DC7 LD HL,$8BFB     ; {Switch to the script at #R$8BFB.
  $8DCA JP $9CD0        ; }
 ; This does the same thing as the code above.
+@label=Control_Down_PutOnLowSurface
 *$8DCD LD HL,$8BFB     ; {Switch to the script at #R$8BFB.
  $8DD0 JP $9CD0        ; }
 ; The object would hang over the edge, so Flunky keeps hold of it.
@@ -7791,6 +7793,11 @@ c$8C47 CALL $9394      ; Call #R$9394.
  $8F58 LD ($6D65),IY   ; Write the address of the fire or the bomb to *#R$6D65.
  $8F5C LD HL,$8C19     ; {Switch to the script at #R$8C19.
  $8F5F JP $9CD0        ; }
+; View the equivalent code in;
+; #LIST
+; { #R$8C47: #TRAPDOOR$B41A }
+; { #R$8C5D: #TRAPDOOR$B440 }
+; LIST#
 
 ; Test Matches
 ;
@@ -8369,8 +8376,8 @@ c$9259 PUSH IX       ; {Stash the entity address and the script pointer on the
  $925C LD HL,($6D84) ; {Call #R$92CE with the time left, to write its digits to
  $925F LD IX,$6DEA   ; #R$6DE0(#N$6DEA).
  $9263 CALL $92CE    ; }
- $9266 LD HL,$6DEA   ; {Copy the four digits to every other byte from
- $9269 LD DE,$79CA   ; #R$79C6(#N$79CA).
+ $9266 LD HL,$6DEA   ; {Copy the four digits to every other byte from #R$79CA.
+ $9269 LD DE,$79CA   ;
  $926C LD B,$04      ; }
 ; The layout has an instruction in between the digits, so write to every
 ; other byte.
@@ -8448,6 +8455,10 @@ c$92B5 LD HL,($6DDE) ; {Return if the score at *#R$6D86 is no more than the high
  $92C6 LD IX,$6DE5   ;
  $92CA CALL $92CE    ; }
  $92CD RET           ; Return.
+; View the equivalent code in;
+; #LIST
+; { #TRAPDOOR$F6A6 }
+; LIST#
 
 ; Convert Number To Digits
 ;
@@ -8480,6 +8491,10 @@ c$92CE LD DE,$03E8     ; {Call #R$92E7 to write the thousands digit.
  $92F3 ADD HL,DE       ; Undo the last subtraction.
  $92F4 INC IX          ; Move on to the next digit position.
  $92F6 RET             ; Return.
+; View the equivalent code in;
+; #LIST
+; { #TRAPDOOR$EB20 }
+; LIST#
 
 ; Call Guard
 ;
@@ -8583,6 +8598,10 @@ c$9366 LD HL,$5B00   ; {Fill the #N$1200 bytes from #R$5B00 onwards with #N$00.
  $9370 INC DE        ;
  $9371 LDIR          ; }
  $9373 RET           ; Return.
+; View the equivalent code in;
+; #LIST
+; { #TRAPDOOR$EA3C }
+; LIST#
 
 ; Clear Room
 ;
@@ -8616,6 +8635,10 @@ c$9374 LD HL,($6DC6) ; Point #REGhl at the primary display buffer.
  $938F OR C          ;
  $9390 JP NZ,$937D   ; }
  $9393 RET           ; Return.
+; View the equivalent code in;
+; #LIST
+; { #TRAPDOOR$EA44 }
+; LIST#
 
 ; Get Current Room
 ;
@@ -8856,6 +8879,10 @@ w$9475 DEFW $0000
  $949F DEFW $07E0
  $94A1 DEFW $0840
  $94A3 DEFW $08A0
+; View the equivalent code in;
+; #LIST
+; { #TRAPDOOR$E967 }
+; LIST#
 
 ; Draw Display Buffer
 ;
@@ -8933,6 +8960,10 @@ c$94A5 LD IX,$5800   ; Point #REGix at #N$5800 (attribute buffer).
 @label=Draw_DisplayBuffer_Outside
 *$9508 INC HL        ; Move on to the attribute.
  $9509 JP $94EE      ; Jump to #R$94EE.
+; View the equivalent code in;
+; #LIST
+; { #TRAPDOOR$E991 }
+; LIST#
 
 ; Draw Tile
 ;
@@ -9010,6 +9041,10 @@ c$950C SET 6,A        ; {Write the attribute to the screen, with bit 6 set to
  $9554 DJNZ $9544     ; Decrease the row counter by one and loop back to #R$9544 until the
                       ; tile is complete.
  $9556 RET            ; Return.
+; View the equivalent code in;
+; #LIST
+; { #TRAPDOOR$E9EF }
+; LIST#
 
 ; Random Number
 ;
@@ -9075,6 +9110,10 @@ c$955A CP $02        ; {Jump to #R$9561 if there are at least #N$02 possible
  $9594 POP DE        ;
  $9595 POP HL        ; }
  $9596 RET           ; Return.
+; View the equivalent code in;
+; #LIST
+; { #TRAPDOOR$EAE5 }
+; LIST#
 
 ; Find Obstacle On Right
 ;
@@ -9152,6 +9191,10 @@ c$9597 LD DE,$000C   ; Each entity uses #N($000C,$04,$04) bytes.
 @label=Find_ObstacleOnRight_Next
 *$960C ADD IY,DE     ; Move on to the next entity.
  $960E JR $959E      ; Jump to #R$959E.
+; View the equivalent code in;
+; #LIST
+; { #TRAPDOOR$F38D }
+; LIST#
 
 ; Find Obstacle On Left
 ;
@@ -9229,6 +9272,10 @@ c$9610 LD DE,$000C   ; Each entity uses #N($000C,$04,$04) bytes.
 @label=Find_ObstacleOnLeft_Next
 *$9686 ADD IY,DE     ; Move on to the next entity.
  $9688 JR $9617      ; Jump to #R$9617.
+; View the equivalent code in;
+; #LIST
+; { #TRAPDOOR$F32A }
+; LIST#
 
 ; Find Entity In Front
 ;
@@ -9294,6 +9341,10 @@ c$968A LD IY,($6D71) ; Point #REGiy at the first complex entity.
 @label=Find_EntityInFront_Next
 *$96EE ADD IY,DE     ; Move on to the next entity.
  $96F0 JR $9691      ; Jump to #R$9691.
+; View the equivalent code in;
+; #LIST
+; { #TRAPDOOR$F2C2 }
+; LIST#
 
 ; Find Entity Behind
 ;
@@ -9372,6 +9423,11 @@ c$96F2 LD C,$00      ; Look at the same depth.
 @label=Find_EntityBehind_Fail
 *$9761 SCF           ; Set the carry flag to show that nothing was found.
  $9762 RET           ; Return.
+; View the equivalent code in;
+; #LIST
+; { #R$96F2: #TRAPDOOR$F25F }
+; { #R$96F6: #TRAPDOOR$F25B }
+; LIST#
 
 ; Compare With Middle Of Entity
 ;
@@ -9634,6 +9690,10 @@ c$9836 LD HL,($6DC6) ; {#HTML(Self-modifying code; alter the value for the
 *$9874 DEC C         ; Decrease the depth by one.
  $9875 JR NZ,$9846   ; Jump to #R$9846 until every depth has been drawn.
  $9877 RET           ; Return.
+; View the equivalent code in;
+; #LIST
+; { #TRAPDOOR$E6DB }
+; LIST#
 
 ; Draw Entity
 ;
@@ -9658,6 +9718,10 @@ c$9878 LD E,(IX+$02)  ; {Fetch the address of the layout for the entity.
  $9894 POP IX         ; }
  $9896 LD B,$00       ; The display buffer address hasn't been worked out yet.
  $9898 JR $989E       ; Jump to #R$989E to draw the layout.
+; View the equivalent code in;
+; #LIST
+; { #TRAPDOOR$E71D }
+; LIST#
 
 ; Process Layout
 ;
@@ -9804,6 +9868,11 @@ c$989A INC IX         ; Move past one byte.
  $993E AND %01111111  ; Keep only bits 0-6.
  $9940 SUB $21        ; Work out the movement from the byte.
  $9942 JP $991B       ; Jump to #R$991B.
+; View the equivalent code in;
+; #LIST
+; { #R$989A: #TRAPDOOR$E73B }
+; { #R$989E: #TRAPDOOR$E73F }
+; LIST#
 
 ; Jump Graphic Layout Routine
 ;
@@ -9833,6 +9902,10 @@ c$9945 INC IX        ; Move on to the first parameter.
 ; the required graphic layout data handling routine.
 ; This is modified by the instructions at #R$9953 and #R$9958.
  $995C JP $0000      ; Jump to the routine for this instruction.
+; View the equivalent code in;
+; #LIST
+; { #TRAPDOOR$E7BB }
+; LIST#
 
 ; Table: Graphic Layout Instructions
 ;
@@ -9891,6 +9964,10 @@ w$995F DEFW $9997    ; #N((#PC-$995F)/$02+$E6):
                      ; #D(#PEEK(#PC)+#PEEK(#PC+$01)*$0100).
  $9991 DEFW $9AF0    ; #N((#PC-$995F)/$02+$E6):
                      ; #D(#PEEK(#PC)+#PEEK(#PC+$01)*$0100).
+; View the equivalent code in;
+; #LIST
+; { #TRAPDOOR$E7D5 }
+; LIST#
 
 ; Shoot Left
 ;
@@ -10028,6 +10105,10 @@ c$9A4A LD IY,($6D73)  ; {Jump to #R$9B2F if Flunky is carrying something.
  $9A52 JP NZ,$9B2F    ; }
  $9A55 LD B,$00       ; The display buffer address has to be worked out again.
  $9A57 JP $989A       ; Jump to #R$989A to move past the address.
+; View the equivalent code in;
+; #LIST
+; { #TRAPDOOR$E959 }
+; LIST#
 
 ; Skip Random Entries
 ;
@@ -10043,6 +10124,10 @@ c$9A5A LD A,(IX+$00) ; {Pick a random number using #R$955A.
  $9A63 LD B,$00      ;
  $9A65 ADD IX,BC     ; }
  $9A67 JP $989E      ; Jump to #R$989E.
+; View the equivalent code in;
+; #LIST
+; { #TRAPDOOR$E819 }
+; LIST#
 
 ; Set Sound
 ;
@@ -10055,6 +10140,10 @@ c$9A6A LD A,(IX+$00) ; Fetch the sound.
  $9A6D CALL $D899    ; Request it using #R$D899.
  $9A70 LD B,$00      ; The display buffer address has to be worked out again.
  $9A72 JP $989C      ; Jump to #R$989C to move past the sound.
+; View the equivalent code in;
+; #LIST
+; { #TRAPDOOR$E82C }
+; LIST#
 
 ; Set Attribute
 ;
@@ -10069,6 +10158,10 @@ c$9A75 LD A,(IX+$00) ; {Write the attribute to *#R$6D97.
  $9A78 LD ($6D97),A  ; }
  $9A7B LD B,$00      ; The display buffer address has to be worked out again.
  $9A7D JP $989C      ; Jump to #R$989C to move past the attribute.
+; View the equivalent code in;
+; #LIST
+; { #TRAPDOOR$E835 }
+; LIST#
 
 ; Set Graphic Set
 ;
@@ -10081,6 +10174,10 @@ c$9A80 LD A,(IX+$00) ; {Write the graphic set to *#R$6D95.
  $9A83 LD ($6D95),A  ; }
  $9A86 LD B,$00      ; The display buffer address has to be worked out again.
  $9A88 JP $989C      ; Jump to #R$989C to move past the graphic set.
+; View the equivalent code in;
+; #LIST
+; { #TRAPDOOR$E83E }
+; LIST#
 
 ; Set Random Tile
 ;
@@ -10107,6 +10204,10 @@ c$9A8B PUSH IX       ; Stash the layout address on the stack.
  $9AA1 ADD IX,BC     ; }
  $9AA3 LD (IX+$00),A ; Write the value over the tile of that entry.
  $9AA6 JP $989E      ; Jump to #R$989E.
+; View the equivalent code in;
+; #LIST
+; { #TRAPDOOR$E847 }
+; LIST#
 
 ; Change Tile After Delay
 ;
@@ -10125,6 +10226,10 @@ c$9AA9 LD B,$00      ; The display buffer address has to be worked out again.
  $9AB0 CALL $9ACF    ; {Restart the timer using #R$9ACF, and write the value that it picked
  $9AB3 LD (IX+$00),E ; over the tile of the next entry.}
  $9AB6 JP $989E      ; Jump to #R$989E.
+; View the equivalent code in;
+; #LIST
+; { #TRAPDOOR$E909 }
+; LIST#
 
 ; Change Attribute After Delay
 ;
@@ -10189,6 +10294,10 @@ c$9AF0 XOR A         ; {Clear the current attribute at *#R$6D97.
  $9AF4 LD HL,($6DCA) ; Restore the base position from *#R$6DCA.
  $9AF7 LD B,A        ; The display buffer address has to be worked out again.
  $9AF8 RET           ; Return.
+; View the equivalent code in;
+; #LIST
+; { #TRAPDOOR$E866 }
+; LIST#
 
 ; Move Position
 ;
@@ -10203,6 +10312,10 @@ c$9AF9 LD A,(IX+$00) ; {Add the first byte to the row.
  $9B02 LD H,A        ; }
  $9B03 LD B,$00      ; The display buffer address has to be worked out again.
  $9B05 JP $989A      ; Jump to #R$989A.
+; View the equivalent code in;
+; #LIST
+; { #TRAPDOOR$E86E }
+; LIST#
 
 ; Move Base Position
 ;
@@ -10218,6 +10331,10 @@ c$9B08 LD A,(IX+$00) ; {Add the first byte to the row.
  $9B12 LD ($6DCA),HL ; Write the position to *#R$6DCA.
  $9B15 LD B,$00      ; The display buffer address has to be worked out again.
  $9B17 JP $989A      ; Jump to #R$989A.
+; View the equivalent code in;
+; #LIST
+; { #TRAPDOOR$E87B }
+; LIST#
 
 ; Call Layout
 ;
@@ -10233,6 +10350,10 @@ c$9B1A LD C,(IX+$00) ; {Fetch the address of the other layout.
  $9B28 POP IX        ; Restore the layout address from the stack.
  $9B2A LD B,$00      ; The display buffer address has to be worked out again.
  $9B2C JP $989A      ; Jump to #R$989A to move past the address.
+; View the equivalent code in;
+; #LIST
+; { #TRAPDOOR$E88B }
+; LIST#
 
 ; Jump To Layout
 ;
@@ -10250,6 +10371,10 @@ c$9B2F LD C,(IX+$00) ; {Carry on from the address in this word.
  $9B36 POP IX        ; }
  $9B38 LD B,$00      ; The display buffer address has to be worked out again.
  $9B3A JP $989E      ; Jump to #R$989E.
+; View the equivalent code in;
+; #LIST
+; { #TRAPDOOR$E89E }
+; LIST#
 
 ; Jump To Random Layout After Delay
 ;
@@ -10294,6 +10419,10 @@ c$9B3D PUSH IX       ; Stash the layout address on the stack.
  $9B76 POP IX        ; }
  $9B78 LD B,$00      ; The display buffer address has to be worked out again.
  $9B7A JP $989E      ; Jump to #R$989E.
+; View the equivalent code in;
+; #LIST
+; { #TRAPDOOR$E8AA }
+; LIST#
 
 ; Jump To Next Layout
 ;
@@ -10314,6 +10443,10 @@ c$9B7D LD A,(IX+$00) ; Fetch the current choice.
  $9B8B ADD A,$02     ; first two bytes.}
 ; Carry on from the address in that position of the list.
  $9B8D JR $9B98      ; Jump to #R$9B98.
+; View the equivalent code in;
+; #LIST
+; { #TRAPDOOR$E8E8 }
+; LIST#
 
 ; Jump To Random Layout
 ;
@@ -10336,6 +10469,10 @@ c$9B8F LD A,(IX+$00) ; Fetch the length of the list.
  $9B99 LD B,$00      ; }
  $9B9B ADD IX,BC     ; Move to the chosen address.
  $9B9D JP $9B2F      ; Jump to #R$9B2F to carry on from there.
+; View the equivalent code in;
+; #LIST
+; { #TRAPDOOR$E943 }
+; LIST#
 
 ; Jump By Width Of Object
 ;
@@ -10344,6 +10481,10 @@ c$9B8F LD A,(IX+$00) ; Fetch the length of the list.
 @label=Layout_JumpByWidthOfObject
 c$9BA0 LD A,($6D9A)  ; Fetch the width at *#R$6D9A.
  $9BA3 JR $9B97      ; Jump to #R$9B97.
+; View the equivalent code in;
+; #LIST
+; { #TRAPDOOR$E954 }
+; LIST#
 
 ; Start First Layout Loop
 ;
@@ -10360,6 +10501,10 @@ c$9BA5 LD A,(IX+$00) ; {Write the number of passes to *#R$6D93.
  $9BAD LD ($6DD7),IX ; }
  $9BB1 LD B,$00      ; The display buffer address has to be worked out again.
  $9BB3 JP $989E      ; Jump to #R$989E.
+; View the equivalent code in;
+; #LIST
+; { #TRAPDOOR$E7F9 }
+; LIST#
 
 ; End First Layout Loop
 ;
@@ -10376,6 +10521,10 @@ c$9BB6 LD A,($6D93)  ; {Decrease the number of passes by one.
  $9BBF JP Z,$989E    ; {Jump to #R$989E, going back to the start of the loop at *#R$6DD7 if
  $9BC2 LD IX,($6DD7) ; there are any passes left.
  $9BC6 JP $989E      ; }
+; View the equivalent code in;
+; #LIST
+; { #TRAPDOOR$E808 }
+; LIST#
 
 ; Start Second Layout Loop
 ;
@@ -10392,6 +10541,10 @@ c$9BC9 LD A,(IX+$00) ; {Write the number of passes to *#R$6D94.
  $9BD1 LD ($6DD9),IX ; }
  $9BD5 LD B,$00      ; The display buffer address has to be worked out again.
  $9BD7 JP $989E      ; Jump to #R$989E.
+; View the equivalent code in;
+; #LIST
+; { #TRAPDOOR$E7F9 }
+; LIST#
 
 ; End Second Layout Loop
 ;
@@ -10408,6 +10561,10 @@ c$9BDA LD A,($6D94)  ; {Decrease the number of passes by one.
  $9BE3 JP Z,$989E    ; Jump to #R$989E if all of the passes are complete.
  $9BE6 LD IX,($6DD9) ; {Jump to #R$989E, going back to the start of the loop at
  $9BEA JP $989E      ; *#R$6DD9.}
+; View the equivalent code in;
+; #LIST
+; { #TRAPDOOR$E808 }
+; LIST#
 
 ; Skip Lost Lives
 ;
@@ -10547,6 +10704,10 @@ w$9C2C DEFW $0000    ; #N((#PC-$9C2C)/$02).
  $9CC8 DEFW $D6FF    ; #N((#PC-$9C2C)/$02).
  $9CCA DEFW $9E9B    ; #N((#PC-$9C2C)/$02).
  $9CCC DEFW $9EA7    ; #N((#PC-$9C2C)/$02).
+; View the equivalent code in;
+; #LIST
+; { #TRAPDOOR$EB8C }
+; LIST#
 
 ; Advance Script Instruction
 ;
@@ -10608,6 +10769,10 @@ c$9CCE INC HL        ; {Move on to the next word of the script.
  $9CF0 POP HL        ; Restore the script pointer from the stack.
  $9CF1 PUSH BC       ; {Jump to the routine (using the stack).
  $9CF2 RET           ; }
+; View the equivalent code in;
+; #LIST
+; { #TRAPDOOR$EC2E }
+; LIST#
 
 ; Light Fire Or Bomb
 ;
@@ -10654,6 +10819,10 @@ c$9D30 LD A,($6D83)  ; {Show that Flunky hasn't moved since he picked up the
  $9D35 LD ($6D83),A  ; }
  $9D38 CALL $A11D    ; Call #R$A11D.
  $9D3B JP $9CCE      ; Jump to #R$9CCE.
+; View the equivalent code in;
+; #LIST
+; { #TRAPDOOR$F0E3 }
+; LIST#
 
 ; Put Object On Surface
 ;
@@ -10801,6 +10970,10 @@ c$9DB2 LD D,$FF      ; Place the object one character higher than the entity's
                      ; feet.
  $9DB4 CALL $9DBA    ; Call #R$9DBA.
  $9DB7 JP $9CCE      ; Jump to #R$9CCE.
+; View the equivalent code in;
+; #LIST
+; { #TRAPDOOR$F13E }
+; LIST#
 
 ; Release Object
 ;
@@ -10841,6 +11014,10 @@ c$9DBA BIT 4,(IX+$09) ; {Return if the entity isn't carrying anything.
  $9DF6 DEC (IY+$04)   ; {Move the object up by one character.
  $9DF9 DEC (IY+$06)   ; }
  $9DFC RET            ; Return.
+; View the equivalent code in;
+; #LIST
+; { #TRAPDOOR$F13E }
+; LIST#
 
 ; Set Direction None
 ;
@@ -10849,6 +11026,10 @@ c$9DBA BIT 4,(IX+$09) ; {Return if the entity isn't carrying anything.
 @label=Script_SetDirectionNone
 c$9DFD LD E,$00      ; Use direction #N$00.
  $9DFF JR $9E1E      ; Jump to #R$9E1E.
+; View the equivalent code in;
+; #LIST
+; { #TRAPDOOR$EF54 }
+; LIST#
 
 ; Set Direction Right
 ;
@@ -10857,6 +11038,10 @@ c$9DFD LD E,$00      ; Use direction #N$00.
 @label=Script_SetDirectionRight
 c$9E01 LD E,$01      ; Use direction #N$01.
  $9E03 JR $9E0F      ; Jump to #R$9E0F.
+; View the equivalent code in;
+; #LIST
+; { #TRAPDOOR$EF62 }
+; LIST#
 
 ; Set Direction Left
 ;
@@ -10865,6 +11050,10 @@ c$9E01 LD E,$01      ; Use direction #N$01.
 @label=Script_SetDirectionLeft
 c$9E05 LD E,$02      ; Use direction #N$02.
  $9E07 JR $9E0F      ; Jump to #R$9E0F.
+; View the equivalent code in;
+; #LIST
+; { #TRAPDOOR$EF5B }
+; LIST#
 
 ; Set Direction Closer
 ;
@@ -10873,6 +11062,10 @@ c$9E05 LD E,$02      ; Use direction #N$02.
 @label=Script_SetDirectionCloser
 c$9E09 LD E,$04      ; Use direction #N$04.
  $9E0B JR $9E0F      ; Jump to #R$9E0F.
+; View the equivalent code in;
+; #LIST
+; { #TRAPDOOR$EF70 }
+; LIST#
 
 ; Set Direction Away
 ;
@@ -10900,6 +11093,10 @@ c$9E0D LD E,$08      ; Use direction #N$08.
  $9E23 ADD A,E       ; {Merge in the new direction, and write it back.
  $9E24 LD (IX+$0B),A ; }
  $9E27 JP $9CCE      ; Jump to #R$9CCE.
+; View the equivalent code in;
+; #LIST
+; { #TRAPDOOR$EF69 }
+; LIST#
 
 ; Set Facing Away
 ;
@@ -10908,6 +11105,10 @@ c$9E0D LD E,$08      ; Use direction #N$08.
 @label=Script_SetFacingAway
 c$9E2A SET 1,(IX+$09) ; Set bit 1 of *#REGix+#N$09.
  $9E2E JP $9CCE       ; Jump to #R$9CCE.
+; View the equivalent code in;
+; #LIST
+; { #TRAPDOOR$F0C7 }
+; LIST#
 
 ; Clear Facing Away
 ;
@@ -10916,6 +11117,10 @@ c$9E2A SET 1,(IX+$09) ; Set bit 1 of *#REGix+#N$09.
 @label=Script_ClearFacingAway
 c$9E31 RES 1,(IX+$09) ; Reset bit 1 of *#REGix+#N$09.
  $9E35 JP $9CCE       ; Jump to #R$9CCE.
+; View the equivalent code in;
+; #LIST
+; { #TRAPDOOR$F0CE }
+; LIST#
 
 ; Clear Busy
 ;
@@ -10931,6 +11136,10 @@ c$9E38 LD A,(IX+$08)  ; {Jump to #R$9E43 if the entity isn't Flunky (#N$1F).
 @label=Script_ClearBusy_Reset
 *$9E43 RES 0,(IX+$09) ; Reset bit 0 of *#REGix+#N$09.
  $9E47 JP $9CCE       ; Jump to #R$9CCE.
+; View the equivalent code in;
+; #LIST
+; { #TRAPDOOR$F0D5 }
+; LIST#
 
 ; Set Busy
 ;
@@ -10940,6 +11149,10 @@ c$9E38 LD A,(IX+$08)  ; {Jump to #R$9E43 if the entity isn't Flunky (#N$1F).
 @label=Script_SetBusy
 c$9E4A SET 0,(IX+$09) ; Set bit 0 of *#REGix+#N$09.
  $9E4E JP $9CCE       ; Jump to #R$9CCE.
+; View the equivalent code in;
+; #LIST
+; { #TRAPDOOR$F0DC }
+; LIST#
 
 ; Jump To Script
 ;
@@ -10957,6 +11170,10 @@ c$9E51 INC HL        ; {Move on to the next word.
  $9E56 PUSH BC       ;
  $9E57 POP HL        ; }
  $9E58 JP $9CD0      ; Jump to #R$9CD0.
+; View the equivalent code in;
+; #LIST
+; { #TRAPDOOR$EF82 }
+; LIST#
 
 ; Read Script Parameter
 ;
@@ -10985,6 +11202,10 @@ c$9E61 CALL $9E5B    ; Call #R$9E5B.
  $9E64 LD ($6DCE),A  ; Write the number of repeats to *#R$6DCE.
  $9E67 LD ($6DCF),HL ; Write the address of the start of the loop to *#R$6DCF.
  $9E6A JP $9CD0      ; Jump to #R$9CD0.
+; View the equivalent code in;
+; #LIST
+; { #TRAPDOOR$EC53 }
+; LIST#
 
 ; End First Loop
 ;
@@ -10998,6 +11219,10 @@ c$9E6D LD A,($6DCE)  ; {Jump to #R$9CCE if there are no repeats left.
  $9E75 LD ($6DCE),A  ; }
  $9E78 LD HL,($6DCF) ; {Jump to #R$9CD0 to go back to the start of the loop.
  $9E7B JP $9CD0      ; }
+; View the equivalent code in;
+; #LIST
+; { #TRAPDOOR$EC61 }
+; LIST#
 
 ; Start Second Loop
 ;
@@ -11008,6 +11233,10 @@ c$9E7E CALL $9E5B    ; Call #R$9E5B.
  $9E81 LD ($6DD1),A  ; Write the number of repeats to *#R$6DD1.
  $9E84 LD ($6DD2),HL ; Write the address of the start of the loop to *#R$6DD2.
  $9E87 JP $9CD0      ; Jump to #R$9CD0.
+; View the equivalent code in;
+; #LIST
+; { #TRAPDOOR$EC53 }
+; LIST#
 
 ; End Second Loop
 ;
@@ -11021,6 +11250,10 @@ c$9E8A LD A,($6DD1)  ; {Jump to #R$9CCE if there are no repeats left.
  $9E92 LD ($6DD1),A  ; }
  $9E95 LD HL,($6DD2) ; {Jump to #R$9CD0 to go back to the start of the loop.
  $9E98 JP $9CD0      ; }
+; View the equivalent code in;
+; #LIST
+; { #TRAPDOOR$EC61 }
+; LIST#
 
 ; Start Third Loop
 ;
@@ -11031,6 +11264,10 @@ c$9E9B CALL $9E5B    ; Call #R$9E5B.
  $9E9E LD ($6DD4),A  ; Write the number of repeats to *#R$6DD4.
  $9EA1 LD ($6DD5),HL ; Write the address of the start of the loop to *#R$6DD5.
  $9EA4 JP $9CD0      ; Jump to #R$9CD0.
+; View the equivalent code in;
+; #LIST
+; { #TRAPDOOR$EC53 }
+; LIST#
 
 ; End Third Loop
 ;
@@ -11044,6 +11281,10 @@ c$9EA7 LD A,($6DD4)  ; {Jump to #R$9CCE if there are no repeats left.
  $9EAF LD ($6DD4),A  ; }
  $9EB2 LD HL,($6DD5) ; {Jump to #R$9CD0 to go back to the start of the loop.
  $9EB5 JP $9CD0      ; }
+; View the equivalent code in;
+; #LIST
+; { #TRAPDOOR$EC61 }
+; LIST#
 
 ; Move Left
 ;
@@ -11062,6 +11303,10 @@ c$9EB8 DEC (IX+$05)   ; {Move the entity left by one character.
  $9EC9 DEC (IY+$05)   ;
  $9ECC DEC (IY+$07)   ; }
  $9ECF JP $9CCE       ; Jump to #R$9CCE.
+; View the equivalent code in;
+; #LIST
+; { #TRAPDOOR$EF8C }
+; LIST#
 
 ; Move Right
 ;
@@ -11080,6 +11325,10 @@ c$9ED2 INC (IX+$05)   ; {Move the entity right by one character.
  $9EE3 INC (IY+$05)   ;
  $9EE6 INC (IY+$07)   ; }
  $9EE9 JP $9CCE       ; Jump to #R$9CCE.
+; View the equivalent code in;
+; #LIST
+; { #TRAPDOOR$EFB1 }
+; LIST#
 
 ; Move Closer
 ;
@@ -11109,6 +11358,10 @@ c$9EEC BIT 0,(IX+$09) ; {Jump to #R$9F53 if the entity is busy, because it is
 *$9F14 INC (IY+$04)   ; {Move the object down by one character.
  $9F17 INC (IY+$06)   ; }
  $9F1A JP $9CCE       ; Jump to #R$9CCE.
+; View the equivalent code in;
+; #LIST
+; { #TRAPDOOR$F069 }
+; LIST#
 
 ; Move Away
 ;
@@ -11141,6 +11394,10 @@ c$9F1D BIT 0,(IX+$09) ; {Jump to #R$9F79 if the entity is busy, because it is
  $9F4A DEC (IX+$06)   ; }
  $9F4D CALL $A16C     ; Call #R$A16C.
  $9F50 JP $9CCE       ; Jump to #R$9CCE.
+; View the equivalent code in;
+; #LIST
+; { #TRAPDOOR$F014 }
+; LIST#
 
 ; Go Through Front Door
 ;
@@ -11354,6 +11611,10 @@ c$A016 AND %01111111 ; Keep only bits 0-6.
 @label=Script_HoldObjectBehind
 c$A04B CALL $A068    ; Call #R$A068.
  $A04E JP $9CCE      ; Jump to #R$9CCE.
+; View the equivalent code in;
+; #LIST
+; { #TRAPDOOR$F173 }
+; LIST#
 
 ; Hold Object In Front
 ;
@@ -11362,6 +11623,10 @@ c$A04B CALL $A068    ; Call #R$A068.
 @label=Script_HoldObjectInFront
 c$A051 CALL $A063    ; Call #R$A063.
  $A054 JP $9CCE      ; Jump to #R$9CCE.
+; View the equivalent code in;
+; #LIST
+; { #TRAPDOOR$F166 }
+; LIST#
 
 ; Hold Object On Left
 ;
@@ -11370,6 +11635,10 @@ c$A051 CALL $A063    ; Call #R$A063.
 @label=Script_HoldObjectOnLeft
 c$A057 CALL $A084    ; Call #R$A084.
  $A05A JP $9CCE      ; Jump to #R$9CCE.
+; View the equivalent code in;
+; #LIST
+; { #TRAPDOOR$F1A1 }
+; LIST#
 
 ; Hold Object On Right
 ;
@@ -11378,6 +11647,10 @@ c$A057 CALL $A084    ; Call #R$A084.
 @label=Script_HoldObjectOnRight
 c$A05D CALL $A076    ; Call #R$A076.
  $A060 JP $9CCE      ; Jump to #R$9CCE.
+; View the equivalent code in;
+; #LIST
+; { #TRAPDOOR$F1B7 }
+; LIST#
 
 ; Hold Object At Same Depth
 ;
@@ -11581,6 +11854,10 @@ c$A11D LD IY,($6D65)  ; {Record the address of the object at *#R$6DC0.
  $A162 ADD A,E        ;
  $A163 LD (IY+$06),A  ; }
  $A166 RET            ; Return.
+; View the equivalent code in;
+; #LIST
+; { #TRAPDOOR$F0E3 }
+; LIST#
 
 ; Test Stairs
 ;
@@ -14000,6 +14277,7 @@ b$AEA4 DEFB $01,$03,$FF,$7C,$64,$63,$70,$6C ; {Door at the back to room #N($05),
  $B0BC DEFB $1E,$00,$80,$C0                 ; using the layout at #R$B21E.}
  $B0C0 DEFB $0B,$04,$EF,$76,$66,$66,$72,$83 ; {Opening in room #N($0B), using
  $B0C8 DEFB $7F,$00,$00,$C0                 ; the layout at #R$76EF.}
+@label=StateData_HangingSkeleton
  $B0CC DEFB $0B,$04,$5D,$B4,$64,$66,$72,$69 ; {Hanging skeleton in room
  $B0D4 DEFB $28,$00,$00,$80                 ; #N($0B), using the layout at
                                             ; #R$B45D.}
@@ -14135,8 +14413,7 @@ b$B1B4 DEFB $01,$02  ; {Rooms on the left and the right.
 ; UDGTABLE#
 @label=GraphicLayout_Bathroom
 b$B1D6 DEFB $F4,$05                 ; Set the graphic set to #R$EE4D(#N$05).
- $B1D8 DEFB $F2,$06                 ; Set the current attribute to yellow ink
-                                    ; on black paper (#N$06).
+ $B1D8 DEFB $F2,$06                 ; Set the current attribute to #COLOUR$06.
  $B1DA DEFB $3A,$24                 ; Draw tile #N($3A), then move right by #N($04), taking the paper from
                                     ; the background.
  $B1DC DEFB $3A,$1C                 ; Draw tile #N($3A), then move left by #N$04 and down by #N($01),
@@ -14178,8 +14455,7 @@ b$B1D6 DEFB $F4,$05                 ; Set the graphic set to #R$EE4D(#N$05).
 ; { #LAYOUT$FF,$B1,$05,$10,$0C,$04,$03(layout-b1ff) }
 ; UDGTABLE#
  $B1FF DEFB $F4,$05                 ; Set the graphic set to #R$EE4D(#N$05).
- $B201 DEFB $F2,$06                 ; Set the current attribute to yellow ink
-                                    ; on black paper (#N$06).
+ $B201 DEFB $F2,$06                 ; Set the current attribute to #COLOUR$06.
  $B203 DEFB $0C,$21                 ; Draw tile #N($0C), then move right by #N($01), taking the paper from
                                     ; the background.
  $B205 DEFB $0D,$21                 ; Draw tile #N($0D), then move right by #N($01), taking the paper from
@@ -14212,8 +14488,7 @@ b$B1D6 DEFB $F4,$05                 ; Set the graphic set to #R$EE4D(#N$05).
 ; { #LAYOUT$1E,$B2,$03,$10,$0C,$06,$0B(layout-b21e) }
 ; UDGTABLE#
  $B21E DEFB $F4,$05                 ; Set the graphic set to #R$EE4D(#N$05).
- $B220 DEFB $F2,$41                 ; Set the current attribute to bright blue
-                                    ; ink on black paper (#N$41).
+ $B220 DEFB $F2,$41                 ; Set the current attribute to #COLOUR$41.
  $B222 DEFB $EE,$05                 ; Start a loop of count #N$05.
  $B224 DEFB $75,$A5                 ; Draw tile #N($75), then move right by
                                     ; #N($05), keeping black paper.
@@ -14232,8 +14507,7 @@ b$B1D6 DEFB $F4,$05                 ; Set the graphic set to #R$EE4D(#N$05).
  $B232 DEFB $76,$9B                 ; Draw tile #N($76), then move left by #N$05 and down by #N($01),
                                     ; keeping black paper.
  $B234 DEFB $EF                     ; End the current loop.
- $B235 DEFB $F2,$01                 ; Set the current attribute to blue ink on
-                                    ; black paper (#N$01).
+ $B235 DEFB $F2,$01                 ; Set the current attribute to #COLOUR$01.
  $B237 DEFB $EE,$06                 ; Start a loop of count #N$06.
  $B239 DEFB $78,$21                 ; Draw tile #N($78), then move right by #N($01), taking the paper from
                                     ; the background.
@@ -14401,14 +14675,12 @@ b$B1D6 DEFB $F4,$05                 ; Set the graphic set to #R$EE4D(#N$05).
 ; #UDGTABLE
 ; { #LAYOUT$1E,$B3,$01,$10,$0B,$01,$02(layout-b31e) }
 ; UDGTABLE#
- $B31E DEFB $F2,$01                 ; Set the current attribute to blue ink on
-                                    ; black paper (#N$01).
+ $B31E DEFB $F2,$01                 ; Set the current attribute to #COLOUR$01.
  $B320 DEFB $F8,$25,$B3             ; Jump to the layout at #R$B325.
 ; #UDGTABLE
 ; { #LAYOUT$23,$B3,$01,$10,$0B,$01,$02(layout-b323) }
 ; UDGTABLE#
- $B323 DEFB $F2,$02                 ; Set the current attribute to red ink on
-                                    ; black paper (#N$02).
+ $B323 DEFB $F2,$02                 ; Set the current attribute to #COLOUR$02.
 ; #UDGTABLE
 ; { #LAYOUT$25,$B3,$01,$10,$0B,$01,$02,$01(layout-b325) }
 ; UDGTABLE#
@@ -14536,8 +14808,8 @@ b$B391 DEFB $F4,$06                     ; Set the graphic set to
                                         ; by #N$01.
  $B3AB DEFB $01,$03,$1F                 ; Draw tile #N$01 in magenta ink on black paper (#N$03), then move
                                         ; left by #N$01 and down by #N($01), taking the paper from the background.
- $B3AE DEFB $F2,$43                     ; Set the current attribute to bright magenta ink on black paper
-                                        ; (#N$43).
+ $B3AE DEFB $F2,$43                     ; Set the current attribute to
+                                        ; #COLOUR$43.
  $B3B0 DEFB $02,$21                     ; Draw tile #N($02), then move right by #N($01), taking the paper from
                                         ; the background.
  $B3B2 DEFB $03,$21                     ; Draw tile #N($03), then move right by #N($01), taking the paper from
@@ -14557,8 +14829,8 @@ b$B391 DEFB $F4,$06                     ; Set the graphic set to
                                         ; by #N$01.
  $B3BE DEFB $01,$05,$1F                 ; Draw tile #N$01 in cyan ink on black paper (#N$05), then move left
                                         ; by #N$01 and down by #N($01), taking the paper from the background.
- $B3C1 DEFB $F2,$45                     ; Set the current attribute to bright
-                                        ; cyan ink on black paper (#N$45).
+ $B3C1 DEFB $F2,$45                     ; Set the current attribute to
+                                        ; #COLOUR$45.
  $B3C3 DEFB $02,$21                     ; Draw tile #N($02), then move right by #N($01), taking the paper from
                                         ; the background.
  $B3C5 DEFB $03,$21                     ; Draw tile #N($03), then move right by #N($01), taking the paper from
@@ -14591,8 +14863,8 @@ b$B391 DEFB $F4,$06                     ; Set the graphic set to
                                         ; by #N($01), taking the paper from the background.
  $B3DD DEFB $09,$05,$1E                 ; Draw tile #N$09 in cyan ink on black paper (#N$05), then move left
                                         ; by #N$02 and down by #N($01), taking the paper from the background.
- $B3E0 DEFB $F2,$45                     ; Set the current attribute to bright
-                                        ; cyan ink on black paper (#N$45).
+ $B3E0 DEFB $F2,$45                     ; Set the current attribute to
+                                        ; #COLOUR$45.
  $B3E2 DEFB $0A,$21                     ; Draw tile #N($0A), then move right by #N($01), taking the paper from
                                         ; the background.
  $B3E4 DEFB $0B,$21                     ; Draw tile #N($0B), then move right by #N($01), taking the paper from
@@ -14751,8 +15023,8 @@ b$B391 DEFB $F4,$06                     ; Set the graphic set to
                                         ; by #N$03 and down by #N($01), taking the paper from the background.
  $B492 DEFB $20,$07,$21                 ; Draw tile #N$20 in white ink on black paper (#N$07), then move right
                                         ; by #N($01), taking the paper from the background.
- $B495 DEFB $F2,$07                     ; Set the current attribute to white
-                                        ; ink on black paper (#N$07).
+ $B495 DEFB $F2,$07                     ; Set the current attribute to
+                                        ; #COLOUR$07.
  $B497 DEFB $FB,$9F,$B4                 ; Process the nested layout at #R$B49F, then return to the base
                                         ; coordinates.
  $B49A DEFB $F2,$87                     ; Set the current attribute to white ink on black paper, mirrored
@@ -14783,8 +15055,8 @@ b$B391 DEFB $F4,$06                     ; Set the graphic set to
 ; UDGTABLE#
  $B4AE DEFB $F4,$01                     ; Set the graphic set to #N$01 (the
                                         ; ROM).
- $B4B0 DEFB $F2,$04                     ; Set the current attribute to green
-                                        ; ink on black paper (#N$04).
+ $B4B0 DEFB $F2,$04                     ; Set the current attribute to
+                                        ; #COLOUR$04.
  $B4B2 DEFB $EA,$0A                     ; Skip a random number (fewer than #N$0A) of the two-byte entries that
                                         ; follow.
  $B4B4 DEFB $15,$A1                     ; Draw tile #N($15), then move right by
@@ -16229,8 +16501,8 @@ b$BCCE DEFB $F7,$04,$25,$BD,$36,$BD,$47,$BD,$25,$BD ; Jump to one of #R$BD25,
                                                     ; coordinates.
  $BCDE DEFB $FA,$03,$FC                             ; Move the cursor left by
                                                     ; #N$04 and down by #N$03.
- $BCE1 DEFB $F2,$46                                 ; Set the current attribute to bright yellow ink on black paper
-                                                    ; (#N$46).
+ $BCE1 DEFB $F2,$46                                 ; Set the current attribute
+                                                    ; to #COLOUR$46.
  $BCE3 DEFB $14,$21                                 ; Draw tile #N($14), then move right by #N($01), taking the paper from
                                                     ; the background.
  $BCE5 DEFB $15,$21                                 ; Draw tile #N($15), then move right by #N($01), taking the paper from
@@ -16260,8 +16532,8 @@ b$BCCE DEFB $F7,$04,$25,$BD,$36,$BD,$47,$BD,$25,$BD ; Jump to one of #R$BD25,
 ; #UDGTABLE
 ; { #LAYOUT$FD,$BC,$07,$10,$0C,$02,$02(layout-bcfd) }
 ; UDGTABLE#
- $BCFD DEFB $F2,$46                                 ; Set the current attribute to bright yellow ink on black paper
-                                                    ; (#N$46).
+ $BCFD DEFB $F2,$46                                 ; Set the current attribute
+                                                    ; to #COLOUR$46.
  $BCFF DEFB $16,$21                                 ; Draw tile #N($16), then move right by #N($01), taking the paper from
                                                     ; the background.
  $BD01 DEFB $17,$1F                                 ; Draw tile #N($17), then move left by #N$01 and down by #N($01),
@@ -16304,8 +16576,7 @@ b$BCCE DEFB $F7,$04,$25,$BD,$36,$BD,$47,$BD,$25,$BD ; Jump to one of #R$BD25,
  $BD28 DEFB $FA,$02,$00                             ; Move the cursor down by
                                                     ; #N$02.
  $BD2B DEFB $F2,$30                                 ; Set the current attribute
-                                                    ; to black ink on yellow
-                                                    ; paper (#N$30).
+                                                    ; to #COLOUR$30.
  $BD2D DEFB $0A,$A1                                 ; Draw tile #N($0A), then
                                                     ; move right by #N$01.
  $BD2F DEFB $0B,$9F                                 ; Draw tile #N($0B), then
@@ -16325,8 +16596,7 @@ b$BCCE DEFB $F7,$04,$25,$BD,$36,$BD,$47,$BD,$25,$BD ; Jump to one of #R$BD25,
  $BD39 DEFB $FA,$02,$00                             ; Move the cursor down by
                                                     ; #N$02.
  $BD3C DEFB $F2,$30                                 ; Set the current attribute
-                                                    ; to black ink on yellow
-                                                    ; paper (#N$30).
+                                                    ; to #COLOUR$30.
  $BD3E DEFB $0E,$A1                                 ; Draw tile #N($0E), then
                                                     ; move right by #N$01.
  $BD40 DEFB $0F,$9F                                 ; Draw tile #N($0F), then
@@ -16346,8 +16616,7 @@ b$BCCE DEFB $F7,$04,$25,$BD,$36,$BD,$47,$BD,$25,$BD ; Jump to one of #R$BD25,
  $BD4A DEFB $FA,$02,$00                             ; Move the cursor down by
                                                     ; #N$02.
  $BD4D DEFB $F2,$30                                 ; Set the current attribute
-                                                    ; to black ink on yellow
-                                                    ; paper (#N$30).
+                                                    ; to #COLOUR$30.
  $BD4F DEFB $0E,$A1                                 ; Draw tile #N($0E), then
                                                     ; move right by #N$01.
  $BD51 DEFB $0F,$9F                                 ; Draw tile #N($0F), then
@@ -16620,15 +16889,13 @@ b$C033 DEFB $FB,$AF,$7A                                 ; Process the nested lay
                                                         ; by #N$01 and down by
                                                         ; #N$03.
  $C03B DEFB $F2,$41                                     ; Set the current
-                                                        ; attribute to bright
-                                                        ; blue ink on black
-                                                        ; paper (#N$41).
+                                                        ; attribute to
+                                                        ; #COLOUR$41.
  $C03D DEFB $A8,$21                                     ; Draw tile #N($A8), then move right by #N($01), taking the paper from
                                                         ; the background.
  $C03F DEFB $F2,$08                                     ; Set the current
-                                                        ; attribute to black
-                                                        ; ink on blue paper
-                                                        ; (#N$08).
+                                                        ; attribute to
+                                                        ; #COLOUR$08.
  $C041 DEFB $A9,$21                                     ; Draw tile #N($A9),
                                                         ; then move right by
                                                         ; #N$01.
@@ -16637,9 +16904,8 @@ b$C033 DEFB $FB,$AF,$7A                                 ; Process the nested lay
                                                         ; #N$01 and down by
                                                         ; #N$01.
  $C045 DEFB $F2,$41                                     ; Set the current
-                                                        ; attribute to bright
-                                                        ; blue ink on black
-                                                        ; paper (#N$41).
+                                                        ; attribute to
+                                                        ; #COLOUR$41.
  $C047 DEFB $AB,$1F                                     ; Draw tile #N($AB), then move left by #N$01 and down by #N($01),
                                                         ; taking the paper from the background.
  $C049 DEFB $AC,$21                                     ; Draw tile #N($AC), then move right by #N($01), taking the paper from
@@ -16701,9 +16967,8 @@ b$C033 DEFB $FB,$AF,$7A                                 ; Process the nested lay
                                                         ; by #N$02 and down by
                                                         ; #N$02.
  $C087 DEFB $F2,$07                                     ; Set the current
-                                                        ; attribute to white
-                                                        ; ink on black paper
-                                                        ; (#N$07).
+                                                        ; attribute to
+                                                        ; #COLOUR$07.
  $C089 DEFB $9F,$21                                     ; Draw tile #N($9F), then move right by #N($01), taking the paper from
                                                         ; the background.
  $C08B DEFB $A0,$1F                                     ; Draw tile #N($A0), then move left by #N$01 and down by #N($01),
@@ -16763,9 +17028,8 @@ b$C033 DEFB $FB,$AF,$7A                                 ; Process the nested lay
                                                         ; by #N$03 and up by
                                                         ; #N$02.
  $C0CC DEFB $F2,$30                                     ; Set the current
-                                                        ; attribute to black
-                                                        ; ink on yellow paper
-                                                        ; (#N$30).
+                                                        ; attribute to
+                                                        ; #COLOUR$30.
  $C0CE DEFB $0A,$A1                                     ; Draw tile #N($0A),
                                                         ; then move right by
                                                         ; #N$01.
@@ -17236,8 +17500,7 @@ b$C22D DEFB $FB,$68,$C2                     ; Process the nested layout at #R$C2
 ; UDGTABLE#
 @label=GraphicLayout_ThroneRoom
 b$C330 DEFB $F4,$05     ; Set the graphic set to #R$EE4D(#N$05).
- $C332 DEFB $F2,$06     ; Set the current attribute to yellow ink on black
-                        ; paper (#N$06).
+ $C332 DEFB $F2,$06     ; Set the current attribute to #COLOUR$06.
  $C334 DEFB $EE,$11     ; Start a loop of count #N$11.
  $C336 DEFB $4E,$A1     ; Draw tile #N($4E), then move right by #N($01),
                         ; keeping black paper.
@@ -17257,8 +17520,7 @@ b$C330 DEFB $F4,$05     ; Set the graphic set to #R$EE4D(#N$05).
 ; { #LAYOUT$44,$C3,$05,$0C,$06,$08,$11,$00,$06,$0C(layout-c344) }
 ; UDGTABLE#
  $C344 DEFB $F4,$05     ; Set the graphic set to #R$EE4D(#N$05).
- $C346 DEFB $F2,$72     ; Set the current attribute to bright red ink on yellow
-                        ; paper (#N$72).
+ $C346 DEFB $F2,$72     ; Set the current attribute to #COLOUR$72.
  $C348 DEFB $EE,$0D     ; Start a loop of count #N$0D.
  $C34A DEFB $8D,$21     ; Draw tile #N($8D), then move right by #N$01.
  $C34C DEFB $8D,$21     ; Draw tile #N($8D), then move right by #N$01.
@@ -18232,8 +18494,7 @@ b$C7D4 DEFB $F4,$05     ; Set the graphic set to #R$EE4D(#N$05).
 ; { #LAYOUT$96,$C8,$05,$10,$0C,$09,$04(layout-c896) }
 ; UDGTABLE#
  $C896 DEFB $F4,$05     ; Set the graphic set to #R$EE4D(#N$05).
- $C898 DEFB $F2,$04     ; Set the current attribute to green ink on black paper
-                        ; (#N$04).
+ $C898 DEFB $F2,$04     ; Set the current attribute to #COLOUR$04.
  $C89A DEFB $EE,$09     ; Start a loop of count #N$09.
  $C89C DEFB $07,$21     ; Draw tile #N($07), then move right by #N($01), taking the paper from
                         ; the background.
@@ -20442,9 +20703,8 @@ b$D522 DEFB $FB,$65,$D5                                 ; Process the nested lay
                                                         ; by #N$01 and down by
                                                         ; #N$02.
  $D56A DEFB $F2,$30                                     ; Set the current
-                                                        ; attribute to black
-                                                        ; ink on yellow paper
-                                                        ; (#N$30).
+                                                        ; attribute to
+                                                        ; #COLOUR$30.
  $D56C DEFB $F9,$02,$01,$0A,$0A,$77,$D5,$03,$03,$7C,$D5 ; Jump to a time-weighted random layout address (#R$D577,
                                                         ; #R$D57C).
 ; #UDGTABLE
@@ -20615,9 +20875,8 @@ b$D522 DEFB $FB,$65,$D5                                 ; Process the nested lay
 ; { #LAYOUT$1C,$D6,$07,$10,$0C,$04,$04(layout-d61c) }
 ; UDGTABLE#
  $D61C DEFB $F2,$06                                     ; Set the current
-                                                        ; attribute to yellow
-                                                        ; ink on black paper
-                                                        ; (#N$06).
+                                                        ; attribute to
+                                                        ; #COLOUR$06.
  $D61E DEFB $81,$21                                     ; Draw tile #N($81), then move right by #N($01), taking the paper from
                                                         ; the background.
  $D620 DEFB $82,$21                                     ; Draw tile #N($82), then move right by #N($01), taking the paper from
@@ -20920,9 +21179,8 @@ b$D7C4 DEFB $F3,$00,$04,$E1,$D7,$CF,$D7,$F7,$D7,$CF,$D7 ; Increment the index an
  $D7D5 DEFB $FA,$01,$00                                 ; Move the cursor down
                                                         ; by #N$01.
  $D7D8 DEFB $F2,$06                                     ; Set the current
-                                                        ; attribute to yellow
-                                                        ; ink on black paper
-                                                        ; (#N$06).
+                                                        ; attribute to
+                                                        ; #COLOUR$06.
  $D7DA DEFB $64,$1F                                     ; Draw tile #N($64), then move left by #N$01 and down by #N($01),
                                                         ; taking the paper from the background.
  $D7DC DEFB $65,$21                                     ; Draw tile #N($65), then move right by #N($01), taking the paper from
@@ -21015,9 +21273,8 @@ b$D7C4 DEFB $F3,$00,$04,$E1,$D7,$CF,$D7,$F7,$D7,$CF,$D7 ; Increment the index an
  $D828 DEFB $FA,$01,$00                                 ; Move the cursor down
                                                         ; by #N$01.
  $D82B DEFB $F2,$06                                     ; Set the current
-                                                        ; attribute to yellow
-                                                        ; ink on black paper
-                                                        ; (#N$06).
+                                                        ; attribute to
+                                                        ; #COLOUR$06.
  $D82D DEFB $6D,$20                                     ; Draw tile #N($6D), then move down by #N($01), taking the paper from
                                                         ; the background.
  $D82F DEFB $6E,$20                                     ; Draw tile #N($6E), then move down by #N($01), taking the paper from
@@ -21112,9 +21369,8 @@ b$D7C4 DEFB $F3,$00,$04,$E1,$D7,$CF,$D7,$F7,$D7,$CF,$D7 ; Increment the index an
                                                         ; by #N$01 and up by
                                                         ; #N$01.
  $D880 DEFB $F2,$06                                     ; Set the current
-                                                        ; attribute to yellow
-                                                        ; ink on black paper
-                                                        ; (#N$06).
+                                                        ; attribute to
+                                                        ; #COLOUR$06.
  $D882 DEFB $68,$20                                     ; Draw tile #N($68), then move down by #N($01), taking the paper from
                                                         ; the background.
  $D884 DEFB $69,$20                                     ; Draw tile #N($69), then move down by #N($01), taking the paper from
@@ -21174,6 +21430,10 @@ c$D899 OR A          ; {Return if no sound has been requested.
  $D8A9 LD ($6D9B),A  ; }
  $D8AC POP DE        ; Restore #REGde from the stack.
  $D8AD RET           ; Return.
+; View the equivalent code in;
+; #LIST
+; { #TRAPDOOR$F8F9 }
+; LIST#
 
 ; Sound Data
 ;
@@ -21205,6 +21465,10 @@ b$D8AE DEFB $00
  $D93F DEFB $01,$05,$7E,$2D,$F7,$03,$80,$00
  $D947 DEFB $14,$FF,$44,$44,$FF,$FF,$80,$00
  $D94F DEFB $01,$8D,$E5,$78,$00,$00,$80
+; View the equivalent code in;
+; #LIST
+; { #TRAPDOOR$F90F }
+; LIST#
 
 ; Play Pending Sound
 ;
@@ -21277,6 +21541,10 @@ c$D956 LD A,($6D9B)   ; {Return if no sound has been requested.
  $D9B1 JR NZ,$D971    ; sound is complete.}
  $D9B3 POP IX         ; Restore #REGix from the stack.
  $D9B5 RET            ; Return.
+; View the equivalent code in;
+; #LIST
+; { #TRAPDOOR$F9AF }
+; LIST#
 
 ; Key Definitions
 ;
@@ -21287,6 +21555,10 @@ g$D9B6 DEFM "X"
  $D9B8 DEFM "A"
  $D9B9 DEFM "Q"
  $D9BA DEFM "C"
+; View the equivalent code in;
+; #LIST
+; { #TRAPDOOR$F5FB }
+; LIST#
 
 ; Read Keyboard
 ;
@@ -21348,6 +21620,10 @@ c$D9BB EXX           ; Switch to the shadow registers.
 *$D9F9 LD A,(HL)     ; Fetch the character for the key.
  $D9FA EXX           ; Switch back to the normal registers.
  $D9FB RET           ; Return.
+; View the equivalent code in;
+; #LIST
+; { #TRAPDOOR$F640 }
+; LIST#
 
 ; Keyboard Characters
 ;
@@ -21361,6 +21637,10 @@ b$D9FC DEFB $63,$5A,$58,$43,$56
  $DA15 DEFB $50,$4F,$49,$55,$59
  $DA1A DEFB $65,$4C,$4B,$4A,$48
  $DA1F DEFB $20,$79,$4D,$4E,$42
+; View the equivalent code in;
+; #LIST
+; { #TRAPDOOR$F67E }
+; LIST#
 
 ; Read Controls
 ;
@@ -21423,6 +21703,10 @@ c$DA24 LD HL,$6D83   ; {Jump to #R$DA30 if the menu doesn't need to be printed.
  $DA69 OR A          ;
  $DA6A JR Z,$DA66    ; }
  $DA6C RET           ; Return.
+; View the equivalent code in;
+; #LIST
+; { #TRAPDOOR$F603 }
+; LIST#
 
 ; Colourise Background
 ;
@@ -22048,6 +22332,10 @@ w$E546 DEFW $0000    ; Set #N$00: none.
  $E55C DEFW $3C00    ; Set #N$0B: the ROM character set.
  $E55E DEFW $0000    ; {Sets #N$0C and #N$0D: unused.
  $E560 DEFW $0000    ; }
+; View the equivalent code in;
+; #LIST
+; { #TRAPDOOR$730B }
+; LIST#
 
 ; Bitmap Mirror Image Lookup Table
 ;
@@ -22088,6 +22376,10 @@ b$E562 DEFB %00000000,%10000000,%01000000,%11000000,%00100000,%10100000,%0110000
  $E64A DEFB %00010111,%10010111,%01010111,%11010111,%00110111,%10110111,%01110111,%11110111
  $E652 DEFB %00001111,%10001111,%01001111,%11001111,%00101111,%10101111,%01101111,%11101111
  $E65A DEFB %00011111,%10011111,%01011111,%11011111,%00111111,%10111111,%01111111,%11111111
+; View the equivalent code in;
+; #LIST
+; { #TRAPDOOR$7319 }
+; LIST#
 
 ; Graphics: Set #N$02
 ;
