@@ -1,4 +1,5 @@
 @start
+@expand=#DEF1(#SKOOLKID(addr,anchor=0)(name)#HTML(<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/#IF({{mode[base]}}==16)(hex/)asm/#IF({{mode[base]}}==16)(#EVAL({addr},16,4),#EVAL({addr})).html#IF({anchor})(#CHR(35)#IF({{mode[base]}}==16)(#EVAL({anchor},16,4),#EVAL({anchor})))">){name}#HTML(</a>))
 @remote=main:$6D60
 
 i$6D60
@@ -6,59 +7,243 @@ i$6D60
 ; Move Code
 ;
 ; Used by the routine at #R$FE99.
-@label=MoveCode
-c$E09C LD DE,$FFFF   ; #REGde=#N$FFFF.
- $E09F LD HL,$FD49   ; #REGhl=#N$FD49.
- $E0A2 LD BC,$1AC2   ; #REGbc=#N$1AC2.
- $E0A5 LDDR          ;
- $E0A7 JP $6D60      ; Jump to #R$6D60@main(Alias_GameStart).
+; .
+; Moves the last part of the game up to the top of memory, and then starts
+; the game. This overwrites the loader, so it can only be done once the loader
+; has finished.
+;
+; .
+;
+; The data is copied backwards from the end, as the source and destination
+; overlap. It moves from #N$E288-#N$FD49 to #N$E53E-#N$FFFF.
+@label=Move_Code
+c$E09C LD DE,$FFFF   ; {Copy #N$1AC2 bytes of data from #N$FD49 to #N($FFFF), working
+ $E09F LD HL,$FD49   ; backwards.
+ $E0A2 LD BC,$1AC2   ;
+ $E0A5 LDDR          ; }
+ $E0A7 JP $6D60      ; Jump to #R$6D60@main(GameStartAlias).
 
 i$E0AA
 
 @org
 
-; Game Entry Point
-@label=GameEntryPoint
-c$FE74 JR $FE99      ; Jump to #R$FE99.
-
-i$FE76
-
-; Decryption
+; Load Game Data
 ;
-; Used by the routine at #R$FE74.
-@label=Decryption
-c$FE99 POP BC        ; Restore #REGbc from the stack.
- $FE9A LD HL,($5CB0) ; #HTML(#REGhl=*<a rel="noopener nofollow"
-                     ; href="https://skoolkit.ca/disassemblies/rom/hex/asm/5CB0.html">NMIADD</a>.)
- $FE9D LD DE,($5C76) ; #HTML(#REGde=*<a rel="noopener nofollow"
-                     ; href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C76.html">SEED</a>.)
- $FEA1 ADD HL,DE     ; #REGhl+=#REGde.
- $FEA2 LD DE,$6D60   ; #REGde=#R$6D60.
- $FEA5 EX DE,HL      ; Exchange the #REGde and #REGhl registers.
- $FEA6 LD BC,$8FF2   ; #REGbc=#N$8FF2.
-@label=Decryption_Loop
-*$FEA9 LD A,(HL)     ; #REGa=*#REGhl.
- $FEAA XOR D         ; #REGd=#N$00.
- $FEAB ADD A,E       ; #REGa+=#REGe.
- $FEAC CPL           ; Invert the bits in #REGa.
- $FEAD LD D,A        ; #REGd=#REGa.
- $FEAE LD (HL),A     ; Write #REGa to *#REGhl.
- $FEAF OUT ($FE),A   ; Send #REGa to the speaker.
- $FEB1 INC E         ; Increment #REGe by one.
- $FEB2 INC HL        ; Increment #REGhl by one.
- $FEB3 DEC BC        ; Decrease #REGbc by one.
- $FEB4 LD A,B        ; {Jump to #R$FEA9 until #REGbc is zero.
+; Loads the encrypted game data from tape. This is a faster version of
+; #SKOOLKID$0556(LD-BYTES) from the ROM. It has no test for BREAK, and a failed
+; load starts again from the beginning.
+@label=Load_GameData
+c$FDE8 LD IX,$6D60   ; Point #REGix at the destination,
+                     ; #R$6D60@main(GameStartAlias).
+ $FDEC LD DE,$8FF2   ; Load the number of bytes to load (#N$8FF2) into #REGde.
+; Any return from this routine is an error, so use its own address as the
+; return address. This makes an error start the load again.
+ $FDEF LD BC,$FDE8   ; {Stash #R$FDE8 on the stack.
+ $FDF2 PUSH BC       ; }
+; The shadow zero flag is reset until the block's flag byte has been
+; checked. The expected flag byte is #N$00.
+ $FDF3 XOR A         ; Set the expected flag byte to #N$00.
+ $FDF4 INC D         ; {Reset the zero flag, and keep it with the flag byte in
+ $FDF5 EX AF,AF'     ; #REGaf'.
+ $FDF6 DEC D         ; }
+ $FDF7 DI            ; Disable interrupts.
+ $FDF8 IN A,($FE)    ; {Read the tape input from port #N($FE), and move it to
+ $FDFA RRA           ; bit 5.}
+ $FDFB AND %00100000 ; Keep only bit 5.
+ $FDFD OR %00000001  ; Set bit 0, for a blue border.
+ $FDFF LD C,A        ; Store the tape level and the border colour in #REGc.
+ $FE00 CP A          ; Set the zero flag.
+; Start looking for the leader tone again. The zero flag is always set
+; here, so the return is never taken.
+@label=Load_GameData_Restart
+*$FE01 RET NZ        ; Return if the zero flag is not set.
+; Look for a first edge on the tape.
+@label=Load_GameData_FindEdge
+*$FE02 CALL $FE7A    ; {Call #R$FE7A and jump to #R$FE01 if no edge was found.
+ $FE05 JR NC,$FE01   ; }
+; Wait for about a second, to let the signal settle.
+ $FE07 LD HL,$0415   ; Set the delay counter to #N$0415.
+@label=Load_GameData_Delay
+*$FE0A DJNZ $FE0A    ; Loop until #REGb is zero.
+ $FE0C DEC HL        ; {Decrease the delay counter by one, and jump to #R$FE0A until it is
+ $FE0D LD A,H        ; zero.
+ $FE0E OR L          ;
+ $FE0F JR NZ,$FE0A   ; }
+ $FE11 CALL $FE76    ; {Call #R$FE76 and jump to #R$FE01 if no edges were
+ $FE14 JR NC,$FE01   ; found.}
+; Count #N($0100,$04,$04) pairs of edges that are far enough apart to be
+; the leader tone.
+@label=Load_GameData_Leader
+*$FE16 LD B,$9C      ; Set the timing constant to #N$9C.
+ $FE18 CALL $FE76    ; {Call #R$FE76 and jump to #R$FE01 if no edges were
+ $FE1B JR NC,$FE01   ; found.}
+ $FE1D LD A,$C6      ; {Jump to #R$FE02 if the edges were too close together.
+ $FE1F CP B          ;
+ $FE20 JR NC,$FE02   ; }
+ $FE22 INC H         ; {Jump to #R$FE16 until all of the pairs have been
+ $FE23 JR NZ,$FE16   ; counted.}
+; The leader tone is followed by the shorter sync pulses.
+@label=Load_GameData_Sync
+*$FE25 LD B,$C9      ; Set the timing constant to #N$C9.
+ $FE27 CALL $FE7A    ; {Call #R$FE7A and jump to #R$FE01 if no edge was found.
+ $FE2A JR NC,$FE01   ; }
+ $FE2C LD A,B        ; {Jump to #R$FE25 if this pulse was still part of the
+ $FE2D CP $D4        ; leader tone.
+ $FE2F JR NC,$FE25   ; }
+ $FE31 CALL $FE7A    ; {Call #R$FE7A to find the second sync pulse, and return if it was not
+ $FE34 RET NC        ; found.}
+; The ROM changes the border colours here, but this makes no change.
+ $FE35 LD A,C        ; Fetch the tape level and the border colour.
+ $FE36 XOR %00000000 ; Leave the border colour unchanged.
+ $FE38 LD C,A        ; Write them back to #REGc.
+ $FE39 LD H,$00      ; Set the parity to #N$00.
+ $FE3B LD B,$C4      ; Set the timing constant for the first bit to #N$C4.
+ $FE3D JR $FE59      ; Jump to #R$FE59.
+; A byte has been loaded, so either check it or store it.
+@label=Load_GameData_Byte
+*$FE3F EX AF,AF'     ; {Jump to #R$FE49 if the flag byte has not been checked
+ $FE40 JR NZ,$FE49   ; yet.}
+ $FE42 JR NZ,$FE49   ; This is the same test again, so it never jumps.
+ $FE44 LD (IX+$00),L ; Write the loaded byte to the destination.
+ $FE47 JR $FE53      ; Jump to #R$FE53.
+; The first byte of the block is the flag byte. It is not stored.
+@label=Load_GameData_CheckFlag
+*$FE49 RL C          ; Keep the carry flag in bit 0 of #REGc.
+ $FE4B XOR L         ; {Return if the loaded byte is not the expected flag
+ $FE4C RET NZ        ; byte.}
+ $FE4D LD A,C        ; {Restore #REGc and the carry flag.
+ $FE4E RRA           ;
+ $FE4F LD C,A        ; }
+ $FE50 INC DE        ; Increase the byte counter by one, as the flag byte is
+                     ; not counted.
+ $FE51 JR $FE55      ; Jump to #R$FE55.
+; Move on to the next byte.
+@label=Load_GameData_NextAddress
+*$FE53 INC IX        ; Move to the next destination address.
+@label=Load_GameData_NextByte
+*$FE55 DEC DE        ; Decrease the byte counter by one.
+ $FE56 EX AF,AF'     ; Switch to the shadow #REGaf register.
+ $FE57 LD B,$C6      ; Set the timing constant for the first bit to #N$C6.
+; Load the eight bits of a byte, lowest bit first. The ROM loads the
+; highest bit first.
+@label=Load_GameData_StartByte
+*$FE59 LD L,$80      ; Set a marker bit, which drops out after eight bits have
+                     ; been loaded.
+@label=Load_GameData_Bit
+*$FE5B CALL $FE76    ; {Call #R$FE76 and return if no edges were found.
+ $FE5E RET NC        ; }
+ $FE5F LD A,$D8      ; {Compare the time taken with #N$D8. A longer time is a
+ $FE61 CP B          ; one.}
+ $FE62 RR L          ; Rotate the new bit into the byte.
+ $FE64 LD B,$C4      ; Set the timing constant for the next bit to #N$C4.
+ $FE66 JP NC,$FE5B   ; Jump to #R$FE5B until the marker bit drops out.
+; The last byte on the tape makes the parity zero if the load was good.
+ $FE69 LD A,H        ; {Merge the byte into the parity.
+ $FE6A XOR L         ;
+ $FE6B LD H,A        ; }
+ $FE6C LD A,D        ; {Jump to #R$FE3F until the byte counter is zero.
+ $FE6D OR E          ;
+ $FE6E JR NZ,$FE3F   ; }
+ $FE70 LD A,H        ; {Return if the parity is not zero.
+ $FE71 CP $01        ;
+ $FE73 RET NC        ; }
+; The data loaded correctly.
+ $FE74 JR $FE99      ; Jump to #R$FE99.
+
+; Find Tape Edges
+;
+; Used by the routine at #R$FDE8.
+; .
+; Waits for two edges on the tape. This is a faster version of
+; #SKOOLKID$05E3(LD-EDGE-2) from the ROM. Enter at #R$FE7A to wait for one edge.
+;
+;   B Timing constant
+;   C Current tape level (bit 5) and border colour (bits 0-2)
+; O:B Time taken, counting up from the timing constant
+; O:F Carry flag set if the edges were found, reset if time ran out
+@label=Find_TapeEdges
+c$FE76 CALL $FE7A    ; {Call #R$FE7A for the first edge, and return if it was
+ $FE79 RET NC        ; not found.}
+; This entry point is used by the routine at #R$FDE8.
+; .
+; Wait for one edge.
+@label=Find_TapeEdge
+*$FE7A LD A,$11      ; Set the delay counter to #N$11.
+@label=Find_TapeEdge_Delay
+*$FE7C DEC A         ; {Decrease the delay counter by one, and loop until it is
+ $FE7D JR NZ,$FE7C   ; zero.}
+ $FE7F AND A         ; Reset the carry flag.
+; Sample the tape until its level changes.
+@label=Find_TapeEdge_Sample
+*$FE80 INC B         ; {Increase the time taken by one, and return if time has
+ $FE81 RET Z         ; run out.}
+ $FE82 XOR A         ; {Read the tape input from port #N($FE), and move it to
+ $FE83 IN A,($FE)    ; bit 5.
+ $FE85 RRA           ; }
+ $FE86 NOP           ; {Do nothing. The ROM tests for BREAK here.
+ $FE87 NOP           ; }
+ $FE88 XOR C         ; Compare the input with the current tape level.
+ $FE89 AND %00100000 ; Keep only bit 5.
+ $FE8B JR Z,$FE80    ; Jump to #R$FE80 if the level has not changed.
+; Record the new level, and switch the border between blue and black.
+ $FE8D LD A,C        ; Fetch the tape level and the border colour.
+ $FE8E XOR %11111001 ; Flip the tape level, and bit 0 of the border colour.
+ $FE90 LD C,A        ; Write them back to #REGc.
+ $FE91 AND %00000111 ; Keep only the border colour (bits 0-2).
+ $FE93 OR %00001000  ; Set bit 3, to keep the MIC output off.
+ $FE95 OUT ($FE),A   ; Set the border colour.
+ $FE97 SCF           ; Set the carry flag, as an edge was found.
+ $FE98 RET           ; Return.
+
+; Decrypt Game Data
+;
+; Used by the routine at #R$FDE8.
+; .
+; Decrypts the game data from #N$6D60 to #N($FD51), and then jumps to
+; #R$E09C. Each byte depends on the one before it, so a wrong key ruins all of
+; the data.
+@label=Decrypt_GameData
+c$FE99 POP BC        ; Discard the address of #R$FDE8 from the stack, as the
+                     ; load worked.
+; The decryption key is the sum of two words in the system variables. The
+; loader leaves #N$53CD and #N$326B there, so the key is #N$8638. The high byte
+; stands in for the previous byte, and the low byte is a counter.
+ $FE9A LD HL,($5CB0) ; {Add *#SKOOLKID$5C76(SEED) to *#SKOOLKID$5CB0(NMIADD) to make the
+ $FE9D LD DE,($5C76) ; key.
+ $FEA1 ADD HL,DE     ; }
+ $FEA2 LD DE,$6D60   ; {Point #REGhl at #R$6D60@main(GameStartAlias) and move the key to
+ $FEA5 EX DE,HL      ; #REGde.}
+ $FEA6 LD BC,$8FF2   ; Set the byte counter to #N$8FF2.
+; Decrypt each byte.
+@label=Decrypt_GameData_Loop
+*$FEA9 LD A,(HL)     ; {Fetch the encrypted byte, and merge it with the previous decrypted
+ $FEAA XOR D         ; byte (or the high byte of the key, the first time).}
+ $FEAB ADD A,E       ; Add the counter from the low byte of the key.
+ $FEAC CPL           ; Invert the result, which gives the decrypted byte.
+ $FEAD LD D,A        ; Keep the decrypted byte for decrypting the next one.
+ $FEAE LD (HL),A     ; Write the decrypted byte back to memory.
+ $FEAF OUT ($FE),A   ; Send it to port #N($FE), for the border and speaker
+                     ; effects.
+ $FEB1 INC E         ; Increase the counter by one.
+ $FEB2 INC HL        ; Move to the next byte.
+ $FEB3 DEC BC        ; {Decrease the byte counter by one, and jump to #R$FEA9 until it is
+ $FEB4 LD A,B        ; zero.
  $FEB5 OR C          ;
  $FEB6 JR NZ,$FEA9   ; }
- $FEB8 OUT ($FE),A   ; Send #REGa to the speaker.
- $FEBA POP BC        ; Restore #REGbc from the stack.
- $FEBB LD A,C        ; #REGa=#REGc.
- $FEBC ADD A,$32     ; #REGa+=#N$32.
- $FEBE LD ($FECB),A  ; Write #REGa to *#R$FECB.
- $FEC1 EX (SP),IY    ; Exchange the *#REGsp and #REGiy registers.
- $FEC3 LD IY,$5C3A   ; #HTML(#REGiy=<a rel="noopener nofollow"
-                     ; href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C3A.html">ERR_NR</a>.)
- $FEC7 LD SP,$6D5E   ; #REGsp=#N$6D5E.
+ $FEB8 OUT ($FE),A   ; Send #N$00 to port #N($FE), for a black border.
+; The jump to the game is hidden. The instruction at #R$FECB is loaded
+; from tape as "LD HL" (#N$21), and is changed here to "JP" (#N$C3). The value
+; that is used to make it, #N($91), was left on the stack by the loader.
+ $FEBA POP BC        ; Fetch the value from the stack.
+ $FEBB LD A,C        ; {Add #N$32 to make #N$C3.
+ $FEBC ADD A,$32     ; }
+ $FEBE LD ($FECB),A  ; Write this to *#R$FECB.
+; Set up the registers for the game.
+ $FEC1 EX (SP),IY    ; Swap #REGiy with the word on the stack. Neither value is
+                     ; used.
+ $FEC3 LD IY,$5C3A   ; Point #REGiy at #SKOOLKID$5C3A(ERR_NR), as the ROM
+                     ; expects.
+ $FEC7 LD SP,$6D5E   ; Set the stack pointer to #N$6D5E.
  $FECA EI            ; Enable interrupts.
  $FECB JP $E09C      ; Jump to #R$E09C.
 

@@ -9,10 +9,5 @@ Flunky.z80
 
 --tape-name "FLUNKY.TZX"
 --tape-sum 992272b66aa0903f202af514c876114f
-; Real start.
-;--start 0xFE74
-; Start for maintaining loader.
-;--start 0xFECA
-; Game start.
 --start 0x882B
 --sim-load-config accelerator=sparklers
