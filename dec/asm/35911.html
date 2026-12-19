@@ -587,7 +587,17 @@ Line Flunky up with the object, and then pick it up.
 <td class="comment-1" rowspan="1">Call <a href="36870.html">LineUp_WithEntity</a>.</td>
 </tr>
 <tr>
-<td class="asm-label">Run_Script_Flunky_0</td>
+<td class="routine-comment" colspan="5">
+<span id="36109"></span>
+<div class="comments">
+<div class="paragraph">
+This is also used to take an object from a surface.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Control_Down_TakeObject</td>
 <td class="address-2"><span id="36109"></span>36109</td>
 <td class="instruction">LD (28005),IY</td>
 <td class="comment-1" rowspan="1">Write the address of the object to *<a href="28005.html">EntitiesInUse</a>.</td>
@@ -907,8 +917,8 @@ Use a surface, such as a table.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="36243"></span>36243</td>
-<td class="instruction">JP <a href="35911.html#36109">Run_Script_Flunky_0</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="35911.html#36109">Run_Script_Flunky_0</a>.</td>
+<td class="instruction">JP <a href="35911.html#36109">Control_Down_TakeObject</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="35911.html#36109">Control_Down_TakeObject</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -1018,12 +1028,12 @@ Put the object that Flunky is carrying on the surface, as long as all of it fits
 <td class="asm-label"></td>
 <td class="address-1"><span id="36290"></span>36290</td>
 <td class="instruction">CP (IX+4)</td>
-<td class="comment-1" rowspan="2">Jump to <a href="35911.html#36301">Run_Script_Flunky_1</a> if the surface is no higher than the top of Flunky's head.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="35911.html#36301">Control_Down_PutOnLowSurface</a> if the surface is no higher than the top of Flunky's head.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="36293"></span>36293</td>
-<td class="instruction">JR NC,<a href="35911.html#36301">Run_Script_Flunky_1</a></td>
+<td class="instruction">JR NC,<a href="35911.html#36301">Control_Down_PutOnLowSurface</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1047,7 +1057,7 @@ This does the same thing as the code above.
 </td>
 </tr>
 <tr>
-<td class="asm-label">Run_Script_Flunky_1</td>
+<td class="asm-label">Control_Down_PutOnLowSurface</td>
 <td class="address-2"><span id="36301"></span>36301</td>
 <td class="instruction">LD HL,35835</td>
 <td class="comment-1" rowspan="2">Switch to the script at <a href="35383.html#35835">35835</a>.</td>
@@ -2080,6 +2090,18 @@ Both fires and the bomb are lit in the same way.
 <td class="asm-label"></td>
 <td class="address-1"><span id="36703"></span>36703</td>
 <td class="instruction">JP <a href="40142.html#40144">ScriptInstruction</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent code in; <ul class="">
+<li><a href="35911.html">Run_Script_Flunky</a>: <a href="https://skoolkit.arcadegeek.co.uk/trapdoor/dec/asm/46106.html">The Trap Door</a></li>
+<li><a href="35911.html#35933">Choose_FlunkyScript</a>: <a href="https://skoolkit.arcadegeek.co.uk/trapdoor/dec/asm/46144.html">The Trap Door</a></li>
+</ul>
+</div>
+</div>
+</td>
 </tr>
 </table>
 <table class="asm-navigation">

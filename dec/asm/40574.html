@@ -120,19 +120,30 @@ Script instruction 32: starts a loop, with the number of repeats in the next wor
 <td class="asm-label"></td>
 <td class="address-1"><span id="40577"></span>40577</td>
 <td class="instruction">LD (28113),A</td>
-<td class="comment-1" rowspan="1">Write the number of repeats to *<a href="28108.html#28113">28113</a>.</td>
+<td class="comment-1" rowspan="1">Write the number of repeats to *<a href="28108.html#28113">SecondScriptLoopRepeats</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="40580"></span>40580</td>
 <td class="instruction">LD (28114),HL</td>
-<td class="comment-1" rowspan="1">Write the address of the start of the loop to *<a href="28108.html#28114">28114</a>.</td>
+<td class="comment-1" rowspan="1">Write the address of the start of the loop to *<a href="28108.html#28114">SecondScriptLoopAddress</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="40583"></span>40583</td>
 <td class="instruction">JP <a href="40142.html#40144">ScriptInstruction</a></td>
 <td class="comment-1" rowspan="1">Jump to <a href="40142.html#40144">ScriptInstruction</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent code in; <ul class="">
+<li><a href="https://skoolkit.arcadegeek.co.uk/trapdoor/dec/asm/60499.html">The Trap Door</a></li>
+</ul>
+</div>
+</div>
+</td>
 </tr>
 </table>
 <table class="asm-navigation">

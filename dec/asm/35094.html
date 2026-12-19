@@ -446,22 +446,35 @@ This clears everything that is only used during a game.
 <td class="asm-label"></td>
 <td class="address-1"><span id="35204"></span>35204</td>
 <td class="instruction">LD HL,28083</td>
-<td class="comment-1" rowspan="8">Start all three polo balls at the beginning of the bounce data at <a href="53917.html">PoloBallBounceData</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the bounce data pointers at <a href="28080.html#28083">28083</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="35207"></span>35207</td>
 <td class="instruction">LD DE,53917</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at the beginning of the bounce data at <a href="53917.html">PoloBallBounceData</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="35210"></span>35210</td>
 <td class="instruction">LD B,3</td>
+<td class="comment-1" rowspan="1">There are 3 polo balls.</td>
 </tr>
 <tr>
-<td class="asm-label">Reset_Game_0</td>
+<td class="routine-comment" colspan="5">
+<span id="35212"></span>
+<div class="comments">
+<div class="paragraph">
+Start all three polo balls at the beginning of the bounce data.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Reset_Game_PoloBalls_Loop</td>
 <td class="address-2"><span id="35212"></span>35212</td>
 <td class="instruction">LD (HL),E</td>
+<td class="comment-1" rowspan="3">Write the bounce data address for this polo ball.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -477,11 +490,13 @@ This clears everything that is only used during a game.
 <td class="asm-label"></td>
 <td class="address-1"><span id="35215"></span>35215</td>
 <td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move on to the next polo ball.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="35216"></span>35216</td>
-<td class="instruction">DJNZ <a href="35094.html#35212">Reset_Game_0</a></td>
+<td class="instruction">DJNZ <a href="35094.html#35212">Reset_Game_PoloBalls_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the counter by one and loop back to <a href="35094.html#35212">Reset_Game_PoloBalls_Loop</a> until all three have been reset.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -516,6 +531,17 @@ This clears everything that is only used during a game.
 <td class="address-1"><span id="35233"></span>35233</td>
 <td class="instruction">RET</td>
 <td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="comments">
+<div class="paragraph">
+View the equivalent code in; <ul class="">
+<li><a href="https://skoolkit.arcadegeek.co.uk/trapdoor/dec/asm/43825.html">The Trap Door</a></li>
+</ul>
+</div>
+</div>
+</td>
 </tr>
 </table>
 <table class="asm-navigation">

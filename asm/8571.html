@@ -123,7 +123,7 @@ Clears the picture of the room in a spiral, working in from the edges.
 <td class="asm-label"></td>
 <td class="address-1"><span id="8574"></span>8574</td>
 <td class="instruction">LD HL,($6DA2)</td>
-<td class="comment-1" rowspan="8">Find the attribute buffer address of the top-left corner of the room.</td>
+<td class="comment-1" rowspan="2">Load <span class="register">HL</span> with the position of the top edge of the room.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -134,6 +134,7 @@ Clears the picture of the room in a spiral, working in from the edges.
 <td class="asm-label"></td>
 <td class="address-1"><span id="8579"></span>8579</td>
 <td class="instruction">LD DE,($6DA0)</td>
+<td class="comment-1" rowspan="2">Point <span class="register">DE</span> at the column of the left-hand edge of the room, in the top row of the attribute buffer.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -144,21 +145,35 @@ Clears the picture of the room in a spiral, working in from the edges.
 <td class="asm-label"></td>
 <td class="address-1"><span id="857f"></span>857F</td>
 <td class="instruction">LD B,$05</td>
+<td class="comment-1" rowspan="1">Set a counter for doubling the row number five times.</td>
 </tr>
 <tr>
-<td class="asm-label">Wipe_Room_0</td>
+<td class="routine-comment" colspan="5">
+<span id="8581"></span>
+<div class="comments">
+<div class="paragraph">
+Each row of the attribute buffer is 20 bytes long, so multiply the row number by 20.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Wipe_Room_FindRow_Loop</td>
 <td class="address-2"><span id="8581"></span>8581</td>
 <td class="instruction">ADD HL,HL</td>
+<td class="comment-1" rowspan="1">Double the row offset.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8582"></span>8582</td>
-<td class="instruction">DJNZ <a href="8571.html#8581">Wipe_Room_0</a></td>
+<td class="instruction">DJNZ <a href="8571.html#8581">Wipe_Room_FindRow_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the counter by one and loop back to <a href="8571.html#8581">Wipe_Room_FindRow_Loop</a> until the multiplication is complete.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8584"></span>8584</td>
 <td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">Add the row offset, to find the attribute buffer address of the top-left corner of the room.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
