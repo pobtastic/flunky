@@ -1,11 +1,78 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>Flunky: Data at 65142</title>
+<title>Flunky: Routine at 65142</title>
 <meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Routine at 65142. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Routine at 65142" />
+<meta property="og:description" content="Flunky: Routine at 65142. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/loader/65142.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/loader/65142.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Routine at 65142",
+"name": "Flunky: Routine at 65142",
+"description": "Flunky: Routine at 65142. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/loader/65142.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 65142"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/loader/65142.html"
+}
+]
+}
+]
+}
+</script>
 <link rel="stylesheet" type="text/css" href="../skoolkit.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../flunky.css" />
 <!-- Global site tag (gtag.js) - Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
 <script>
@@ -15,17 +82,17 @@ gtag('js', new Date());
 gtag('config', 'G-75RERFCHBG');
 </script>
 </head>
-<body class="loader-Asm-b">
+<body class="loader-Asm-c">
 <table class="header">
 <tr>
 <td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
-<td class="page-header">Data</td>
+<td class="page-header">Routines</td>
 </tr>
 </table>
 <table class="asm-navigation">
 <tr>
 <td class="prev">
-Prev: <a href="65140.html">65140</a>
+Prev: <a href="65000.html">65000</a>
 </td>
 <td class="up">Up: <a href="loader.html#65142">Map</a></td>
 <td class="next">
@@ -33,44 +100,222 @@ Next: <a href="65177.html">65177</a>
 </td>
 </tr>
 </table>
-<div class="description">65142: Data block at FE76</div>
+<div class="description">65142: Find Tape Edges</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
+<div class="paragraph">
+Used by the routine at <a href="65000.html">Load_GameData</a>.
+</div>
+<div class="paragraph">
+Waits for two edges on the tape. This is a faster version of <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/1507.html">LD-EDGE-2</a> from the ROM. Enter at <a href="65142.html#65146">Find_TapeEdge</a> to wait for one edge.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">B</td>
+<td class="register-desc">Timing constant</td>
+</tr>
+<tr>
+<td class="register">C</td>
+<td class="register-desc">Current tape level (bit 5) and border colour (bits 0-2)</td>
+</tr>
+</table>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">B</td>
+<td class="register-desc">Time taken, counting up from the timing constant</td>
+</tr>
+<tr>
+<td class="register">F</td>
+<td class="register-desc">Carry flag set if the edges were found, reset if time ran out</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Find_TapeEdges</td>
+<td class="address-2"><span id="65142"></span>65142</td>
+<td class="instruction">CALL <a href="65142.html#65146">Find_TapeEdge</a></td>
+<td class="comment-1" rowspan="2">Call <a href="65142.html#65146">Find_TapeEdge</a> for the first edge, and return if it was not found.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65145"></span>65145</td>
+<td class="instruction">RET NC</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="65146"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="65000.html">Load_GameData</a>.
+</div>
+<div class="paragraph">
+Wait for one edge.
+</div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="address-1"><span id="65142"></span>65142</td>
-<td class="instruction">DEFB 205,122,254,208,62,17,61,32</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="asm-label">Find_TapeEdge</td>
+<td class="address-2"><span id="65146"></span>65146</td>
+<td class="instruction">LD A,17</td>
+<td class="comment-1" rowspan="1">Set the delay counter to 17.</td>
 </tr>
 <tr>
-<td class="address-1"><span id="65150"></span>65150</td>
-<td class="instruction">DEFB 253,167,4,200,175,219,254,31</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="asm-label">Find_TapeEdge_Delay</td>
+<td class="address-2"><span id="65148"></span>65148</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="2">Decrease the delay counter by one, and loop until it is zero.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65149"></span>65149</td>
+<td class="instruction">JR NZ,<a href="65142.html#65148">Find_TapeEdge_Delay</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65151"></span>65151</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1">Reset the carry flag.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="65152"></span>
+<div class="comments">
+<div class="paragraph">
+Sample the tape until its level changes.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Find_TapeEdge_Sample</td>
+<td class="address-2"><span id="65152"></span>65152</td>
+<td class="instruction">INC B</td>
+<td class="comment-1" rowspan="2">Increase the time taken by one, and return if time has run out.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65153"></span>65153</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65154"></span>65154</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="3">Read the tape input from port 254, and move it to bit 5.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65155"></span>65155</td>
+<td class="instruction">IN A,(254)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65157"></span>65157</td>
+<td class="instruction">RRA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="65158"></span>65158</td>
-<td class="instruction">DEFB 0,0,169,230,32,40,243,121</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">NOP</td>
+<td class="comment-1" rowspan="2">Do nothing. The ROM tests for BREAK here.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65159"></span>65159</td>
+<td class="instruction">NOP</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65160"></span>65160</td>
+<td class="instruction">XOR C</td>
+<td class="comment-1" rowspan="1">Compare the input with the current tape level.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65161"></span>65161</td>
+<td class="instruction">AND %00100000</td>
+<td class="comment-1" rowspan="1">Keep only bit 5.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65163"></span>65163</td>
+<td class="instruction">JR Z,<a href="65142.html#65152">Find_TapeEdge_Sample</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="65142.html#65152">Find_TapeEdge_Sample</a> if the level has not changed.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="65165"></span>
+<div class="comments">
+<div class="paragraph">
+Record the new level, and switch the border between blue and black.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65165"></span>65165</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="1">Fetch the tape level and the border colour.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="65166"></span>65166</td>
-<td class="instruction">DEFB 238,249,79,230,7,246,8,211</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">XOR %11111001</td>
+<td class="comment-1" rowspan="1">Flip the tape level, and bit 0 of the border colour.</td>
 </tr>
 <tr>
-<td class="address-1"><span id="65174"></span>65174</td>
-<td class="instruction">DEFB 254,55,201</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65168"></span>65168</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1">Write them back to <span class="register">C</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65169"></span>65169</td>
+<td class="instruction">AND %00000111</td>
+<td class="comment-1" rowspan="1">Keep only the border colour (bits 0-2).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65171"></span>65171</td>
+<td class="instruction">OR %00001000</td>
+<td class="comment-1" rowspan="1">Set bit 3, to keep the MIC output off.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65173"></span>65173</td>
+<td class="instruction">OUT (254),A</td>
+<td class="comment-1" rowspan="1">Set the border colour.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65175"></span>65175</td>
+<td class="instruction">SCF</td>
+<td class="comment-1" rowspan="1">Set the carry flag, as an edge was found.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="65176"></span>65176</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
 </tr>
 </table>
 <table class="asm-navigation">
 <tr>
 <td class="prev">
-Prev: <a href="65140.html">65140</a>
+Prev: <a href="65000.html">65000</a>
 </td>
 <td class="up">Up: <a href="loader.html#65142">Map</a></td>
 <td class="next">
@@ -80,10 +325,10 @@ Next: <a href="65177.html">65177</a>
 </table>
 <footer>
 <div class="release"></div>
-<div class="copyright">&copy; 1987 Piranha &copy; 2024 ArcadeGeek LTD.</div>
-<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 9.2b1.</div>
-<div class="repository">Link to <a href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
-<div><a href="loader/65142.html">Switch to hexadecimal</a>.</div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../../loader/65142.html">Switch to hexadecimal</a>.</div>
 </footer>
 </body>
 </html>

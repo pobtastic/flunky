@@ -95,7 +95,7 @@ gtag('config', 'G-75RERFCHBG');
 </td>
 <td class="up">Up: <a href="loader.html#57500">Map</a></td>
 <td class="next">
-Next: <a href="65140.html">65140</a>
+Next: <a href="65000.html">65000</a>
 </td>
 </tr>
 </table>
@@ -105,40 +105,50 @@ Next: <a href="65140.html">65140</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routine at <a href="65177.html">Decryption</a>.
+Used by the routine at <a href="65177.html">Decrypt_GameData</a>.
+</div>
+<div class="paragraph">
+Moves the last part of the game up to the top of memory, and then starts the game. This overwrites the loader, so it can only be done once the loader has finished.
 </div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">MoveCode</td>
+<td class="routine-comment" colspan="5">
+<span id="57500"></span>
+<div class="comments">
+<div class="paragraph">
+The data is copied backwards from the end, as the source and destination overlap. It moves from 57992-64841 to 58686-65535.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Code</td>
 <td class="address-2"><span id="57500"></span>57500</td>
 <td class="instruction">LD DE,65535</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=65535.</td>
+<td class="comment-1" rowspan="4">Copy 6850 bytes of data from 64841 to 65535, working backwards.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="57503"></span>57503</td>
 <td class="instruction">LD HL,64841</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=64841.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="57506"></span>57506</td>
 <td class="instruction">LD BC,6850</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=6850.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="57509"></span>57509</td>
 <td class="instruction">LDDR</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="57511"></span>57511</td>
 <td class="instruction">JP 28000</td>
-<td class="comment-1" rowspan="1">Jump to <a href="../asm/28000.html">Alias_GameStart</a>.</td>
+<td class="comment-1" rowspan="1">Jump to <a href="../asm/28000.html">GameStartAlias</a>.</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -147,7 +157,7 @@ Used by the routine at <a href="65177.html">Decryption</a>.
 </td>
 <td class="up">Up: <a href="loader.html#57500">Map</a></td>
 <td class="next">
-Next: <a href="65140.html">65140</a>
+Next: <a href="65000.html">65000</a>
 </td>
 </tr>
 </table>

@@ -95,7 +95,7 @@ gtag('config', 'G-75RERFCHBG');
 </td>
 <td class="up">Up: <a href="loader.html#e09c">Map</a></td>
 <td class="next">
-Next: <a href="FE74.html">FE74</a>
+Next: <a href="FDE8.html">FDE8</a>
 </td>
 </tr>
 </table>
@@ -105,40 +105,50 @@ Next: <a href="FE74.html">FE74</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routine at <a href="FE99.html">Decryption</a>.
+Used by the routine at <a href="FE99.html">Decrypt_GameData</a>.
+</div>
+<div class="paragraph">
+Moves the last part of the game up to the top of memory, and then starts the game. This overwrites the loader, so it can only be done once the loader has finished.
 </div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">MoveCode</td>
+<td class="routine-comment" colspan="5">
+<span id="e09c"></span>
+<div class="comments">
+<div class="paragraph">
+The data is copied backwards from the end, as the source and destination overlap. It moves from E288-FD49 to E53E-FFFF.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Move_Code</td>
 <td class="address-2"><span id="e09c"></span>E09C</td>
 <td class="instruction">LD DE,$FFFF</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=FFFF.</td>
+<td class="comment-1" rowspan="4">Copy 1AC2 bytes of data from FD49 to FFFF, working backwards.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e09f"></span>E09F</td>
 <td class="instruction">LD HL,$FD49</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=FD49.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e0a2"></span>E0A2</td>
 <td class="instruction">LD BC,$1AC2</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=1AC2.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e0a5"></span>E0A5</td>
 <td class="instruction">LDDR</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e0a7"></span>E0A7</td>
 <td class="instruction">JP $6D60</td>
-<td class="comment-1" rowspan="1">Jump to <a href="../asm/6D60.html">Alias_GameStart</a>.</td>
+<td class="comment-1" rowspan="1">Jump to <a href="../asm/6D60.html">GameStartAlias</a>.</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -147,7 +157,7 @@ Used by the routine at <a href="FE99.html">Decryption</a>.
 </td>
 <td class="up">Up: <a href="loader.html#e09c">Map</a></td>
 <td class="next">
-Next: <a href="FE74.html">FE74</a>
+Next: <a href="FDE8.html">FDE8</a>
 </td>
 </tr>
 </table>

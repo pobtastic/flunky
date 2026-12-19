@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Routine at FDE8</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Routine at FDE8. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Routine at FDE8" />
+<meta property="og:description" content="Flunky: Routine at FDE8. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/loader/FDE8.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/loader/FDE8.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Routine at FDE8",
+"name": "Flunky: Routine at FDE8",
+"description": "Flunky: Routine at FDE8. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/loader/FDE8.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at FDE8"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/loader/FDE8.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../flunky.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="loader-Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="E09C.html">E09C</a>
+</td>
+<td class="up">Up: <a href="loader.html#fde8">Map</a></td>
+<td class="next">
+Next: <a href="FE76.html">FE76</a>
+</td>
+</tr>
+</table>
+<div class="description">FDE8: Load Game Data</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Loads the encrypted game data from tape. This is a faster version of <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/0556.html">LD-BYTES</a> from the ROM. It has no test for BREAK, and a failed load starts again from the beginning.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Load_GameData</td>
+<td class="address-2"><span id="fde8"></span>FDE8</td>
+<td class="instruction">LD IX,$6D60</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the destination, <a href="../asm/6D60.html">GameStartAlias</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fdec"></span>FDEC</td>
+<td class="instruction">LD DE,$8FF2</td>
+<td class="comment-1" rowspan="1">Load the number of bytes to load (8FF2) into <span class="register">DE</span>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="fdef"></span>
+<div class="comments">
+<div class="paragraph">
+Any return from this routine is an error, so use its own address as the return address. This makes an error start the load again.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fdef"></span>FDEF</td>
+<td class="instruction">LD BC,$FDE8</td>
+<td class="comment-1" rowspan="2">Stash <a href="FDE8.html">Load_GameData</a> on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fdf2"></span>FDF2</td>
+<td class="instruction">PUSH BC</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="fdf3"></span>
+<div class="comments">
+<div class="paragraph">
+The shadow zero flag is reset until the block's flag byte has been checked. The expected flag byte is 00.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fdf3"></span>FDF3</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1">Set the expected flag byte to 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fdf4"></span>FDF4</td>
+<td class="instruction">INC D</td>
+<td class="comment-1" rowspan="3">Reset the zero flag, and keep it with the flag byte in <span class="register">AF'</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fdf5"></span>FDF5</td>
+<td class="instruction">EX AF,AF'</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fdf6"></span>FDF6</td>
+<td class="instruction">DEC D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fdf7"></span>FDF7</td>
+<td class="instruction">DI</td>
+<td class="comment-1" rowspan="1">Disable interrupts.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fdf8"></span>FDF8</td>
+<td class="instruction">IN A,($FE)</td>
+<td class="comment-1" rowspan="2">Read the tape input from port FE, and move it to bit 5.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fdfa"></span>FDFA</td>
+<td class="instruction">RRA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fdfb"></span>FDFB</td>
+<td class="instruction">AND %00100000</td>
+<td class="comment-1" rowspan="1">Keep only bit 5.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fdfd"></span>FDFD</td>
+<td class="instruction">OR %00000001</td>
+<td class="comment-1" rowspan="1">Set bit 0, for a blue border.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fdff"></span>FDFF</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1">Store the tape level and the border colour in <span class="register">C</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fe00"></span>FE00</td>
+<td class="instruction">CP A</td>
+<td class="comment-1" rowspan="1">Set the zero flag.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="fe01"></span>
+<div class="comments">
+<div class="paragraph">
+Start looking for the leader tone again. The zero flag is always set here, so the return is never taken.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Load_GameData_Restart</td>
+<td class="address-2"><span id="fe01"></span>FE01</td>
+<td class="instruction">RET NZ</td>
+<td class="comment-1" rowspan="1">Return if the zero flag is not set.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="fe02"></span>
+<div class="comments">
+<div class="paragraph">
+Look for a first edge on the tape.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Load_GameData_FindEdge</td>
+<td class="address-2"><span id="fe02"></span>FE02</td>
+<td class="instruction">CALL <a href="FE76.html#fe7a">Find_TapeEdge</a></td>
+<td class="comment-1" rowspan="2">Call <a href="FE76.html#fe7a">Find_TapeEdge</a> and jump to <a href="FDE8.html#fe01">Load_GameData_Restart</a> if no edge was found.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fe05"></span>FE05</td>
+<td class="instruction">JR NC,<a href="FDE8.html#fe01">Load_GameData_Restart</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="fe07"></span>
+<div class="comments">
+<div class="paragraph">
+Wait for about a second, to let the signal settle.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fe07"></span>FE07</td>
+<td class="instruction">LD HL,$0415</td>
+<td class="comment-1" rowspan="1">Set the delay counter to 0415.</td>
+</tr>
+<tr>
+<td class="asm-label">Load_GameData_Delay</td>
+<td class="address-2"><span id="fe0a"></span>FE0A</td>
+<td class="instruction">DJNZ <a href="FDE8.html#fe0a">Load_GameData_Delay</a></td>
+<td class="comment-1" rowspan="1">Loop until <span class="register">B</span> is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fe0c"></span>FE0C</td>
+<td class="instruction">DEC HL</td>
+<td class="comment-1" rowspan="4">Decrease the delay counter by one, and jump to <a href="FDE8.html#fe0a">Load_GameData_Delay</a> until it is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fe0d"></span>FE0D</td>
+<td class="instruction">LD A,H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fe0e"></span>FE0E</td>
+<td class="instruction">OR L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fe0f"></span>FE0F</td>
+<td class="instruction">JR NZ,<a href="FDE8.html#fe0a">Load_GameData_Delay</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fe11"></span>FE11</td>
+<td class="instruction">CALL <a href="FE76.html">Find_TapeEdges</a></td>
+<td class="comment-1" rowspan="2">Call <a href="FE76.html">Find_TapeEdges</a> and jump to <a href="FDE8.html#fe01">Load_GameData_Restart</a> if no edges were found.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fe14"></span>FE14</td>
+<td class="instruction">JR NC,<a href="FDE8.html#fe01">Load_GameData_Restart</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="fe16"></span>
+<div class="comments">
+<div class="paragraph">
+Count 0100 pairs of edges that are far enough apart to be the leader tone.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Load_GameData_Leader</td>
+<td class="address-2"><span id="fe16"></span>FE16</td>
+<td class="instruction">LD B,$9C</td>
+<td class="comment-1" rowspan="1">Set the timing constant to 9C.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fe18"></span>FE18</td>
+<td class="instruction">CALL <a href="FE76.html">Find_TapeEdges</a></td>
+<td class="comment-1" rowspan="2">Call <a href="FE76.html">Find_TapeEdges</a> and jump to <a href="FDE8.html#fe01">Load_GameData_Restart</a> if no edges were found.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fe1b"></span>FE1B</td>
+<td class="instruction">JR NC,<a href="FDE8.html#fe01">Load_GameData_Restart</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fe1d"></span>FE1D</td>
+<td class="instruction">LD A,$C6</td>
+<td class="comment-1" rowspan="3">Jump to <a href="FDE8.html#fe02">Load_GameData_FindEdge</a> if the edges were too close together.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fe1f"></span>FE1F</td>
+<td class="instruction">CP B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fe20"></span>FE20</td>
+<td class="instruction">JR NC,<a href="FDE8.html#fe02">Load_GameData_FindEdge</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fe22"></span>FE22</td>
+<td class="instruction">INC H</td>
+<td class="comment-1" rowspan="2">Jump to <a href="FDE8.html#fe16">Load_GameData_Leader</a> until all of the pairs have been counted.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fe23"></span>FE23</td>
+<td class="instruction">JR NZ,<a href="FDE8.html#fe16">Load_GameData_Leader</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="fe25"></span>
+<div class="comments">
+<div class="paragraph">
+The leader tone is followed by the shorter sync pulses.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Load_GameData_Sync</td>
+<td class="address-2"><span id="fe25"></span>FE25</td>
+<td class="instruction">LD B,$C9</td>
+<td class="comment-1" rowspan="1">Set the timing constant to C9.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fe27"></span>FE27</td>
+<td class="instruction">CALL <a href="FE76.html#fe7a">Find_TapeEdge</a></td>
+<td class="comment-1" rowspan="2">Call <a href="FE76.html#fe7a">Find_TapeEdge</a> and jump to <a href="FDE8.html#fe01">Load_GameData_Restart</a> if no edge was found.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fe2a"></span>FE2A</td>
+<td class="instruction">JR NC,<a href="FDE8.html#fe01">Load_GameData_Restart</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fe2c"></span>FE2C</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="3">Jump to <a href="FDE8.html#fe25">Load_GameData_Sync</a> if this pulse was still part of the leader tone.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fe2d"></span>FE2D</td>
+<td class="instruction">CP $D4</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fe2f"></span>FE2F</td>
+<td class="instruction">JR NC,<a href="FDE8.html#fe25">Load_GameData_Sync</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fe31"></span>FE31</td>
+<td class="instruction">CALL <a href="FE76.html#fe7a">Find_TapeEdge</a></td>
+<td class="comment-1" rowspan="2">Call <a href="FE76.html#fe7a">Find_TapeEdge</a> to find the second sync pulse, and return if it was not found.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fe34"></span>FE34</td>
+<td class="instruction">RET NC</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="fe35"></span>
+<div class="comments">
+<div class="paragraph">
+The ROM changes the border colours here, but this makes no change.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fe35"></span>FE35</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="1">Fetch the tape level and the border colour.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fe36"></span>FE36</td>
+<td class="instruction">XOR %00000000</td>
+<td class="comment-1" rowspan="1">Leave the border colour unchanged.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fe38"></span>FE38</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1">Write them back to <span class="register">C</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fe39"></span>FE39</td>
+<td class="instruction">LD H,$00</td>
+<td class="comment-1" rowspan="1">Set the parity to 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fe3b"></span>FE3B</td>
+<td class="instruction">LD B,$C4</td>
+<td class="comment-1" rowspan="1">Set the timing constant for the first bit to C4.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fe3d"></span>FE3D</td>
+<td class="instruction">JR <a href="FDE8.html#fe59">Load_GameData_StartByte</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="FDE8.html#fe59">Load_GameData_StartByte</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="fe3f"></span>
+<div class="comments">
+<div class="paragraph">
+A byte has been loaded, so either check it or store it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Load_GameData_Byte</td>
+<td class="address-2"><span id="fe3f"></span>FE3F</td>
+<td class="instruction">EX AF,AF'</td>
+<td class="comment-1" rowspan="2">Jump to <a href="FDE8.html#fe49">Load_GameData_CheckFlag</a> if the flag byte has not been checked yet.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fe40"></span>FE40</td>
+<td class="instruction">JR NZ,<a href="FDE8.html#fe49">Load_GameData_CheckFlag</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fe42"></span>FE42</td>
+<td class="instruction">JR NZ,<a href="FDE8.html#fe49">Load_GameData_CheckFlag</a></td>
+<td class="comment-1" rowspan="1">This is the same test again, so it never jumps.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fe44"></span>FE44</td>
+<td class="instruction">LD (IX+$00),L</td>
+<td class="comment-1" rowspan="1">Write the loaded byte to the destination.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fe47"></span>FE47</td>
+<td class="instruction">JR <a href="FDE8.html#fe53">Load_GameData_NextAddress</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="FDE8.html#fe53">Load_GameData_NextAddress</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="fe49"></span>
+<div class="comments">
+<div class="paragraph">
+The first byte of the block is the flag byte. It is not stored.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Load_GameData_CheckFlag</td>
+<td class="address-2"><span id="fe49"></span>FE49</td>
+<td class="instruction">RL C</td>
+<td class="comment-1" rowspan="1">Keep the carry flag in bit 0 of <span class="register">C</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fe4b"></span>FE4B</td>
+<td class="instruction">XOR L</td>
+<td class="comment-1" rowspan="2">Return if the loaded byte is not the expected flag byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fe4c"></span>FE4C</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fe4d"></span>FE4D</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="3">Restore <span class="register">C</span> and the carry flag.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fe4e"></span>FE4E</td>
+<td class="instruction">RRA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fe4f"></span>FE4F</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fe50"></span>FE50</td>
+<td class="instruction">INC DE</td>
+<td class="comment-1" rowspan="1">Increase the byte counter by one, as the flag byte is not counted.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fe51"></span>FE51</td>
+<td class="instruction">JR <a href="FDE8.html#fe55">Load_GameData_NextByte</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="FDE8.html#fe55">Load_GameData_NextByte</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="fe53"></span>
+<div class="comments">
+<div class="paragraph">
+Move on to the next byte.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Load_GameData_NextAddress</td>
+<td class="address-2"><span id="fe53"></span>FE53</td>
+<td class="instruction">INC IX</td>
+<td class="comment-1" rowspan="1">Move to the next destination address.</td>
+</tr>
+<tr>
+<td class="asm-label">Load_GameData_NextByte</td>
+<td class="address-2"><span id="fe55"></span>FE55</td>
+<td class="instruction">DEC DE</td>
+<td class="comment-1" rowspan="1">Decrease the byte counter by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fe56"></span>FE56</td>
+<td class="instruction">EX AF,AF'</td>
+<td class="comment-1" rowspan="1">Switch to the shadow <span class="register">AF</span> register.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fe57"></span>FE57</td>
+<td class="instruction">LD B,$C6</td>
+<td class="comment-1" rowspan="1">Set the timing constant for the first bit to C6.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="fe59"></span>
+<div class="comments">
+<div class="paragraph">
+Load the eight bits of a byte, lowest bit first. The ROM loads the highest bit first.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Load_GameData_StartByte</td>
+<td class="address-2"><span id="fe59"></span>FE59</td>
+<td class="instruction">LD L,$80</td>
+<td class="comment-1" rowspan="1">Set a marker bit, which drops out after eight bits have been loaded.</td>
+</tr>
+<tr>
+<td class="asm-label">Load_GameData_Bit</td>
+<td class="address-2"><span id="fe5b"></span>FE5B</td>
+<td class="instruction">CALL <a href="FE76.html">Find_TapeEdges</a></td>
+<td class="comment-1" rowspan="2">Call <a href="FE76.html">Find_TapeEdges</a> and return if no edges were found.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fe5e"></span>FE5E</td>
+<td class="instruction">RET NC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fe5f"></span>FE5F</td>
+<td class="instruction">LD A,$D8</td>
+<td class="comment-1" rowspan="2">Compare the time taken with D8. A longer time is a one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fe61"></span>FE61</td>
+<td class="instruction">CP B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fe62"></span>FE62</td>
+<td class="instruction">RR L</td>
+<td class="comment-1" rowspan="1">Rotate the new bit into the byte.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fe64"></span>FE64</td>
+<td class="instruction">LD B,$C4</td>
+<td class="comment-1" rowspan="1">Set the timing constant for the next bit to C4.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fe66"></span>FE66</td>
+<td class="instruction">JP NC,<a href="FDE8.html#fe5b">Load_GameData_Bit</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="FDE8.html#fe5b">Load_GameData_Bit</a> until the marker bit drops out.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="fe69"></span>
+<div class="comments">
+<div class="paragraph">
+The last byte on the tape makes the parity zero if the load was good.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fe69"></span>FE69</td>
+<td class="instruction">LD A,H</td>
+<td class="comment-1" rowspan="3">Merge the byte into the parity.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fe6a"></span>FE6A</td>
+<td class="instruction">XOR L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fe6b"></span>FE6B</td>
+<td class="instruction">LD H,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fe6c"></span>FE6C</td>
+<td class="instruction">LD A,D</td>
+<td class="comment-1" rowspan="3">Jump to <a href="FDE8.html#fe3f">Load_GameData_Byte</a> until the byte counter is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fe6d"></span>FE6D</td>
+<td class="instruction">OR E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fe6e"></span>FE6E</td>
+<td class="instruction">JR NZ,<a href="FDE8.html#fe3f">Load_GameData_Byte</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fe70"></span>FE70</td>
+<td class="instruction">LD A,H</td>
+<td class="comment-1" rowspan="3">Return if the parity is not zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fe71"></span>FE71</td>
+<td class="instruction">CP $01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fe73"></span>FE73</td>
+<td class="instruction">RET NC</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="fe74"></span>
+<div class="comments">
+<div class="paragraph">
+The data loaded correctly.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="fe74"></span>FE74</td>
+<td class="instruction">JR <a href="FE99.html">Decrypt_GameData</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="FE99.html">Decrypt_GameData</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="E09C.html">E09C</a>
+</td>
+<td class="up">Up: <a href="loader.html#fde8">Map</a></td>
+<td class="next">
+Next: <a href="FE76.html">FE76</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../dec/loader/FDE8.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

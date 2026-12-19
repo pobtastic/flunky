@@ -92,131 +92,149 @@ gtag('config', 'G-75RERFCHBG');
 <table class="asm-navigation">
 <tr>
 <td class="prev">
-Prev: <a href="FE74.html">FE74</a>
+Prev: <a href="FE76.html">FE76</a>
 </td>
 <td class="up">Up: <a href="loader.html#fe99">Map</a></td>
 <td class="next">
 </td>
 </tr>
 </table>
-<div class="description">FE99: Decryption</div>
+<div class="description">FE99: Decrypt Game Data</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routine at <a href="FE74.html">GameEntryPoint</a>.
+Used by the routine at <a href="FDE8.html">Load_GameData</a>.
+</div>
+<div class="paragraph">
+Decrypts the game data from 6D60 to FD51, and then jumps to <a href="E09C.html">Move_Code</a>. Each byte depends on the one before it, so a wrong key ruins all of the data.
 </div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">Decryption</td>
+<td class="asm-label">Decrypt_GameData</td>
 <td class="address-2"><span id="fe99"></span>FE99</td>
 <td class="instruction">POP BC</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">BC</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Discard the address of <a href="FDE8.html">Load_GameData</a> from the stack, as the load worked.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="fe9a"></span>
+<div class="comments">
+<div class="paragraph">
+The decryption key is the sum of two words in the system variables. The loader leaves 53CD and 326B there, so the key is 8638. The high byte stands in for the previous byte, and the low byte is a counter.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fe9a"></span>FE9A</td>
 <td class="instruction">LD HL,($5CB0)</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=*<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5CB0.html">NMIADD</a>.</td>
+<td class="comment-1" rowspan="3">Add *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C76.html">SEED</a> to *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5CB0.html">NMIADD</a> to make the key.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fe9d"></span>FE9D</td>
 <td class="instruction">LD DE,($5C76)</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=*<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C76.html">SEED</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fea1"></span>FEA1</td>
 <td class="instruction">ADD HL,DE</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>+=<span class="register">DE</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fea2"></span>FEA2</td>
 <td class="instruction">LD DE,$6D60</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=<a href="6D60.html">6D60</a>.</td>
+<td class="comment-1" rowspan="2">Point <span class="register">HL</span> at <a href="../asm/6D60.html">GameStartAlias</a> and move the key to <span class="register">DE</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fea5"></span>FEA5</td>
 <td class="instruction">EX DE,HL</td>
-<td class="comment-1" rowspan="1">Exchange the <span class="register">DE</span> and <span class="register">HL</span> registers.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fea6"></span>FEA6</td>
 <td class="instruction">LD BC,$8FF2</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=8FF2.</td>
+<td class="comment-1" rowspan="1">Set the byte counter to 8FF2.</td>
 </tr>
 <tr>
-<td class="asm-label">Decryption_Loop</td>
+<td class="routine-comment" colspan="5">
+<span id="fea9"></span>
+<div class="comments">
+<div class="paragraph">
+Decrypt each byte.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Decrypt_GameData_Loop</td>
 <td class="address-2"><span id="fea9"></span>FEA9</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="2">Fetch the encrypted byte, and merge it with the previous decrypted byte (or the high byte of the key, the first time).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="feaa"></span>FEAA</td>
 <td class="instruction">XOR D</td>
-<td class="comment-1" rowspan="1"><span class="register">D</span>=00.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="feab"></span>FEAB</td>
 <td class="instruction">ADD A,E</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>+=<span class="register">E</span>.</td>
+<td class="comment-1" rowspan="1">Add the counter from the low byte of the key.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="feac"></span>FEAC</td>
 <td class="instruction">CPL</td>
-<td class="comment-1" rowspan="1">Invert the bits in <span class="register">A</span>.</td>
+<td class="comment-1" rowspan="1">Invert the result, which gives the decrypted byte.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fead"></span>FEAD</td>
 <td class="instruction">LD D,A</td>
-<td class="comment-1" rowspan="1"><span class="register">D</span>=<span class="register">A</span>.</td>
+<td class="comment-1" rowspan="1">Keep the decrypted byte for decrypting the next one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="feae"></span>FEAE</td>
 <td class="instruction">LD (HL),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Write the decrypted byte back to memory.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="feaf"></span>FEAF</td>
 <td class="instruction">OUT ($FE),A</td>
-<td class="comment-1" rowspan="1">Send <span class="register">A</span> to the speaker.</td>
+<td class="comment-1" rowspan="1">Send it to port FE, for the border and speaker effects.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="feb1"></span>FEB1</td>
 <td class="instruction">INC E</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">E</span> by one.</td>
+<td class="comment-1" rowspan="1">Increase the counter by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="feb2"></span>FEB2</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
+<td class="comment-1" rowspan="1">Move to the next byte.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="feb3"></span>FEB3</td>
 <td class="instruction">DEC BC</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">BC</span> by one.</td>
+<td class="comment-1" rowspan="4">Decrease the byte counter by one, and jump to <a href="FE99.html#fea9">Decrypt_GameData_Loop</a> until it is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="feb4"></span>FEB4</td>
 <td class="instruction">LD A,B</td>
-<td class="comment-1" rowspan="3">Jump to <a href="FE99.html#fea9">Decryption_Loop</a> until <span class="register">BC</span> is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -226,55 +244,74 @@ Used by the routine at <a href="FE74.html">GameEntryPoint</a>.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="feb6"></span>FEB6</td>
-<td class="instruction">JR NZ,<a href="FE99.html#fea9">Decryption_Loop</a></td>
+<td class="instruction">JR NZ,<a href="FE99.html#fea9">Decrypt_GameData_Loop</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="feb8"></span>FEB8</td>
 <td class="instruction">OUT ($FE),A</td>
-<td class="comment-1" rowspan="1">Send <span class="register">A</span> to the speaker.</td>
+<td class="comment-1" rowspan="1">Send 00 to port FE, for a black border.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="feba"></span>
+<div class="comments">
+<div class="paragraph">
+The jump to the game is hidden. The instruction at <a href="FE99.html#fecb">FECB</a> is loaded from tape as "LD HL" (21), and is changed here to "JP" (C3). The value that is used to make it, 91, was left on the stack by the loader.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="feba"></span>FEBA</td>
 <td class="instruction">POP BC</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">BC</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Fetch the value from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="febb"></span>FEBB</td>
 <td class="instruction">LD A,C</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=<span class="register">C</span>.</td>
+<td class="comment-1" rowspan="2">Add 32 to make C3.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="febc"></span>FEBC</td>
 <td class="instruction">ADD A,$32</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>+=32.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="febe"></span>FEBE</td>
 <td class="instruction">LD ($FECB),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<a href="FE99.html#fecb">FECB</a>.</td>
+<td class="comment-1" rowspan="1">Write this to *<a href="FE99.html#fecb">FECB</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="fec1"></span>
+<div class="comments">
+<div class="paragraph">
+Set up the registers for the game.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fec1"></span>FEC1</td>
 <td class="instruction">EX (SP),IY</td>
-<td class="comment-1" rowspan="1">Exchange the *<span class="register">SP</span> and <span class="register">IY</span> registers.</td>
+<td class="comment-1" rowspan="1">Swap <span class="register">IY</span> with the word on the stack. Neither value is used.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fec3"></span>FEC3</td>
 <td class="instruction">LD IY,$5C3A</td>
-<td class="comment-1" rowspan="1"><span class="register">IY</span>=<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C3A.html">ERR_NR</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IY</span> at <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C3A.html">ERR_NR</a>, as the ROM expects.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fec7"></span>FEC7</td>
 <td class="instruction">LD SP,$6D5E</td>
-<td class="comment-1" rowspan="1"><span class="register">SP</span>=6D5E.</td>
+<td class="comment-1" rowspan="1">Set the stack pointer to 6D5E.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -285,14 +322,14 @@ Used by the routine at <a href="FE74.html">GameEntryPoint</a>.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="fecb"></span>FECB</td>
-<td class="instruction">JP <a href="E09C.html">MoveCode</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="E09C.html">MoveCode</a>.</td>
+<td class="instruction">JP <a href="E09C.html">Move_Code</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="E09C.html">Move_Code</a>.</td>
 </tr>
 </table>
 <table class="asm-navigation">
 <tr>
 <td class="prev">
-Prev: <a href="FE74.html">FE74</a>
+Prev: <a href="FE76.html">FE76</a>
 </td>
 <td class="up">Up: <a href="loader.html#fe99">Map</a></td>
 <td class="next">
