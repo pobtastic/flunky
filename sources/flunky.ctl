@@ -16003,7 +16003,7 @@ N $DAF1 The address in this instruction is set by #R$8679 and #R$874C.
 c $DB02 Print Half A Double-Height Text Character
 @ $DB02 label=PrintHalfDoubleHeightTextCharacter
 D $DB02 Draws four rows of a character, each one twice, with a bold effect.
-R $DB02 DE #HTML(<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/3D00.html">#N$3C00</a> + #N$08 × character index [+#N$04 for second run-through] (i.e. points to ROM graphic data for the character of interest))
+R $DB02 DE #SKOOLKID$3D00(CHARSET) minus #N$0100 + #N$08 × character index [+#N$04 for second run-through] (i.e. points to ROM graphic data for the character of interest)
 R $DB02 HL Attribute buffer address at which to print character
   $DB02,$02 Stash #REGhl and #REGbc on the stack.
   $DB04,$03 Load #R$6D96 into #REGa.
@@ -16217,7 +16217,7 @@ D $E546 Base address of each graphic set, indexed by the set number held in
 . { #N$08 | #R$FB4D }
 . { #N$09 | #R$FD05 }
 . { #N$0A | #R$FE8D }
-. { #N$0B | The ROM character set (#N$3C00) }
+. { #N$0B | #SKOOLKID$3D00(CHARSET) minus #N$0100 }
 . { #N$0C-#N$0D | Unused }
 . TABLE#
 E $E546 View the equivalent code in;

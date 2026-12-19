@@ -9,7 +9,7 @@
 ;   skool2html.py -H sources/flunky.skool -T dark -T wide -toOa
 
 [Config]
-RefFiles=bases.ref;analytics.ref;changelog.ref;data.ref;pokes.ref;sounds.ref
+RefFiles=bases.ref;analytics.ref;changelog.ref;data.ref;pokes.ref;rooms.ref;sounds.ref
 GameDir=flunky
 HtmlWriterClass=:flunky.FlunkyHtmlWriter
 
@@ -23,6 +23,7 @@ GameIndexUrl=https://skoolkit.arcadegeek.co.uk/flunky/
 OgImage=https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png
 LinkInternalOperands=1
 AddressAnchor={address#IF({base}==16)(:04x)}
+StyleSheet=skoolkit.css;flunky.css
 
 [Titles]
 GameStatusBuffer=Game Status Buffer
@@ -34,10 +35,21 @@ loader-Index=Loader
 GameIndex=The complete<>RAM disassembly (work in progress)
 
 [Links]
+Rooms=[Rooms]
+Map=[Map]
 Sound=[Sound]
 
 [Paths]
+Rooms=graphics/rooms.html
+Map=graphics/map.html
 Sound=sound/sounds.html
+
+[Page:Rooms]
+SectionPrefix=Room
+
+[Page:Map]
+JavaScript=openseadragon.min.js;palace-map.js
+PageContent=#INCLUDE(PalaceMap)
 
 [Page:Sound]
 SectionPrefix=Audio
@@ -46,6 +58,8 @@ SectionPrefix=Audio
 GameStatusBuffer
 
 [Index:Graphics:Graphics And Sounds]
+Rooms
+Map
 Sound
 
 [Index:MemoryMaps:Memory Maps]
@@ -54,3 +68,23 @@ RoutinesMap
 DataMap
 MessagesMap
 UnusedMap
+
+[PalaceMap]
+<p>
+Every room in the palace, drawn by the game's own routines in the same way as
+on the <a href="rooms.html">Rooms</a> page. Each level is a floor plan, with a
+door at the back of a room leading up the map.
+</p>
+<p>
+Cyan lines join rooms that are side by side, and yellow lines are doors. The
+rooms that are side by side come from #R$A404, #R$B1B4, #R$C017 and #R$CF2D,
+and the doors come from #R$A33D, #R$AEA4, #R$BE25 and #R$CDB9.
+</p>
+#LIST
+{ <a href="rooms.html#level-1-room-01">Level #N$01</a> The entrance }
+{ <a href="rooms.html#level-2-room-01">Level #N$02</a> Andrew and Fergie }
+{ <a href="rooms.html#level-3-room-01">Level #N$03</a> The Queen and the cook }
+{ <a href="rooms.html#level-4-room-01">Level #N$04</a> Charles and Diana }
+LIST#
+#HTML(<div class="palace-map-viewer" id="palace-map-viewer"></div>)
+<p class="palace-map-hint">Drag to move. Scroll or pinch to zoom.</p>

@@ -1,5 +1,5 @@
 # Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
 GAME=flunky
-SRCFILES=$(echo {loader,flunky}.skool {flunky,analytics,bases,changelog,data,pokes,sounds}.ref {dark,wide}.css flunky.py)
+SRCFILES=$(echo {loader,flunky}.skool {flunky,analytics,bases,changelog,data,pokes,rooms,sounds}.ref {dark,wide,flunky}.css {openseadragon.min,palace-map}.js flunky.py)
 SKOOL2BINOPTS="-i 34859"
 WAVCONVERT="explosion.wav guard-shot.wav room-wipe.wav flunky-shot.wav portcullis-closed.wav hit.wav polo-ball-hit.wav polo-ball-bounce.wav lever.wav helicopter.wav boat.wav light-match.wav cleaver.wav bark.wav close-door.wav half-open-door.wav open-door.wav guard-footstep.wav flunky-footstep.wav game-complete.wav menu-option.wav"

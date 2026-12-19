@@ -1,0 +1,1037 @@
+; Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+
+; Each picture uses the #ROOM macro defined in flunky.ctl. Exits come from the
+; connected rooms lists and the doors in the complex state data for each level.
+; Level 1 has no room 0, so it is left out.
+
+[Room:level-1-room-01:Level #N$01: Room #N$01]
+#HTML(
+<table>
+  <tr><th>Level #N$01 room #N$01 at #R$A3EB</th></tr>
+  <tr>
+    <td>
+      Exits:
+      <ul>
+        <li><a href="#level-1-room-02">room #N$02</a> on the right</li>
+        <li><a href="#level-1-room-05">room #N$05</a> through the door at the
+        back</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      Contents:
+      <ul>
+        <li>Footman (#R$A3A9)</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td>#ROOM$01,$01(level-1-room-01)</td>
+  </tr>
+</table>
+)
+
+[Room:level-1-room-02:Level #N$01: Room #N$02]
+#HTML(
+<table>
+  <tr><th>Level #N$01 room #N$02 at #R$A3F0</th></tr>
+  <tr>
+    <td>
+      Exits:
+      <ul>
+        <li><a href="#level-1-room-01">room #N$01</a> on the left</li>
+        <li><a href="#level-1-room-03">room #N$03</a> on the right</li>
+        <li><a href="#level-2-room-01">level #N$02 room #N$01</a> through the
+        door at the back</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td>#ROOM$01,$02(level-1-room-02)</td>
+  </tr>
+</table>
+)
+
+[Room:level-1-room-03:Level #N$01: Room #N$03]
+#HTML(
+<table>
+  <tr><th>Level #N$01 room #N$03 at #R$A3F5</th></tr>
+  <tr>
+    <td>
+      Exits:
+      <ul>
+        <li><a href="#level-1-room-02">room #N$02</a> on the left</li>
+        <li><a href="#level-1-room-04">room #N$04</a> on the right</li>
+        <li><a href="#level-4-room-01">level #N$04 room #N$01</a> through the
+        door at the back</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td>#ROOM$01,$03(level-1-room-03)</td>
+  </tr>
+</table>
+)
+
+[Room:level-1-room-04:Level #N$01: Room #N$04]
+#HTML(
+<table>
+  <tr><th>Level #N$01 room #N$04 at #R$A3FA</th></tr>
+  <tr>
+    <td>
+      Exits:
+      <ul>
+        <li><a href="#level-1-room-03">room #N$03</a> on the left</li>
+        <li><a href="#level-3-room-01">level #N$03 room #N$01</a> through the
+        door at the back</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      Contents:
+      <ul>
+        <li>Guard (#R$A39D)</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td>#ROOM$01,$04(level-1-room-04)</td>
+  </tr>
+</table>
+)
+
+[Room:level-1-room-05:Level #N$01: Room #N$05]
+#HTML(
+<table>
+  <tr><th>Level #N$01 room #N$05 at #R$A3FF</th></tr>
+  <tr>
+    <td>
+      Exits:
+      <ul>
+        <li><a href="#level-1-room-01">room #N$01</a> through the door at the
+        front</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      Contents:
+      <ul>
+        <li>Button for the menu (#R$A349)</li>
+        <li>Lever (#R$A355)</li>
+        <li>Flunky (#R$A3B5)</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td>#ROOM$01,$05(level-1-room-05)</td>
+  </tr>
+</table>
+)
+
+[Room:level-2-room-00:Level #N$02: Room #N$00]
+#HTML(
+<table>
+  <tr><th>Level #N$02 room #N$00 at #R$B169</th></tr>
+  <tr>
+    <td>
+      The open autograph book, which fills the screen.
+    </td>
+  </tr>
+  <tr>
+    <td>#ROOM$02,$00(level-2-room-00)</td>
+  </tr>
+</table>
+)
+
+[Room:level-2-room-01:Level #N$02: Room #N$01]
+#HTML(
+<table>
+  <tr><th>Level #N$02 room #N$01 at #R$B16E</th></tr>
+  <tr>
+    <td>
+      Exits:
+      <ul>
+        <li><a href="#level-2-room-02">room #N$02</a> on the right</li>
+        <li><a href="#level-2-room-05">room #N$05</a> through the door at the
+        back</li>
+        <li><a href="#level-1-room-02">level #N$01 room #N$02</a> through the
+        door at the front</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      Contents:
+      <ul>
+        <li>Flunky (#R$AF4C)</li>
+        <li>Guard (#R$AF58)</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td>#ROOM$02,$01(level-2-room-01)</td>
+  </tr>
+</table>
+)
+
+[Room:level-2-room-02:Level #N$02: Room #N$02]
+#HTML(
+<table>
+  <tr><th>Level #N$02 room #N$02 at #R$B173</th></tr>
+  <tr>
+    <td>
+      Exits:
+      <ul>
+        <li><a href="#level-2-room-01">room #N$01</a> on the left</li>
+        <li><a href="#level-2-room-03">room #N$03</a> on the right</li>
+        <li><a href="#level-2-room-04">room #N$04</a> through the door at the
+        back</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      Contents:
+      <ul>
+        <li>Fireplace (#R$AEBC)</li>
+        <li>Clock that shows the time left (#R$AFC4)</li>
+        <li>Tugboat (#R$AFD0)</li>
+        <li>Toy warship (#R$AFDC)</li>
+        <li>Helicopter (#R$B000)</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td>#ROOM$02,$02(level-2-room-02)</td>
+  </tr>
+</table>
+)
+
+[Room:level-2-room-03:Level #N$02: Room #N$03]
+#HTML(
+<table>
+  <tr><th>Level #N$02 room #N$03 at #R$B178</th></tr>
+  <tr>
+    <td>
+      Exits:
+      <ul>
+        <li><a href="#level-2-room-02">room #N$02</a> on the left</li>
+        <li><a href="#level-2-room-13">room #N$0D</a> through the door at the
+        back</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      Contents:
+      <ul>
+        <li>Wall panels (#R$AED4)</li>
+        <li>Toy boat (#R$AFE8)</li>
+        <li>Table (#R$B00C)</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td>#ROOM$02,$03(level-2-room-03)</td>
+  </tr>
+</table>
+)
+
+[Room:level-2-room-04:Level #N$02: Room #N$04]
+#HTML(
+<table>
+  <tr><th>Level #N$02 room #N$04 at #R$B17D</th></tr>
+  <tr>
+    <td>
+      Exits:
+      <ul>
+        <li><a href="#level-2-room-05">room #N$05</a> on the left</li>
+        <li><a href="#level-2-room-02">room #N$02</a> through the door at the
+        front</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      Contents:
+      <ul>
+        <li>Andrew (#R$AF70)</li>
+        <li>Edge of the bath (#R$AF7C)</li>
+        <li>Tin of red paint (#R$AFB8)</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td>#ROOM$02,$04(level-2-room-04)</td>
+  </tr>
+</table>
+)
+
+[Room:level-2-room-05:Level #N$02: Room #N$05]
+#HTML(
+<table>
+  <tr><th>Level #N$02 room #N$05 at #R$B182</th></tr>
+  <tr>
+    <td>
+      Exits:
+      <ul>
+        <li><a href="#level-2-room-14">room #N$0E</a> on the left</li>
+        <li><a href="#level-2-room-04">room #N$04</a> on the right</li>
+        <li><a href="#level-2-room-01">room #N$01</a> through the door at the
+        front</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td>#ROOM$02,$05(level-2-room-05)</td>
+  </tr>
+</table>
+)
+
+[Room:level-2-room-06:Level #N$02: Room #N$06]
+#HTML(
+<table>
+  <tr><th>Level #N$02 room #N$06 at #R$B187</th></tr>
+  <tr>
+    <td>
+      Exits:
+      <ul>
+        <li><a href="#level-2-room-13">room #N$0D</a> on the left</li>
+        <li><a href="#level-2-room-07">room #N$07</a> through the door at the
+        front</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td>#ROOM$02,$06(level-2-room-06)</td>
+  </tr>
+</table>
+)
+
+[Room:level-2-room-07:Level #N$02: Room #N$07]
+#HTML(
+<table>
+  <tr><th>Level #N$02 room #N$07 at #R$B18C</th></tr>
+  <tr>
+    <td>
+      Exits:
+      <ul>
+        <li><a href="#level-2-room-08">room #N$08</a> on the left</li>
+        <li><a href="#level-2-room-06">room #N$06</a> through the door at the
+        back</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      Contents:
+      <ul>
+        <li>Stairs (#R$AEF8)</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td>#ROOM$02,$07(level-2-room-07)</td>
+  </tr>
+</table>
+)
+
+[Room:level-2-room-08:Level #N$02: Room #N$08]
+#HTML(
+<table>
+  <tr><th>Level #N$02 room #N$08 at #R$B191</th></tr>
+  <tr>
+    <td>
+      Exits:
+      <ul>
+        <li><a href="#level-2-room-07">room #N$07</a> on the right</li>
+        <li><a href="#level-2-room-09">room #N$09</a> through the door at the
+        front</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      Contents:
+      <ul>
+        <li>Lever (#R$AF1C)</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td>#ROOM$02,$08(level-2-room-08)</td>
+  </tr>
+</table>
+)
+
+[Room:level-2-room-09:Level #N$02: Room #N$09]
+#HTML(
+<table>
+  <tr><th>Level #N$02 room #N$09 at #R$B196</th></tr>
+  <tr>
+    <td>
+      Exits:
+      <ul>
+        <li><a href="#level-2-room-08">room #N$08</a> through the door at the
+        back</li>
+        <li><a href="#level-2-room-12">room #N$0C</a> through the door at the
+        front</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      Contents:
+      <ul>
+        <li>Stairs (#R$AF04)</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td>#ROOM$02,$09(level-2-room-09)</td>
+  </tr>
+</table>
+)
+
+[Room:level-2-room-10:Level #N$02: Room #N$0A]
+#HTML(
+<table>
+  <tr><th>Level #N$02 room #N$0A at #R$B19B</th></tr>
+  <tr>
+    <td>
+      Exits:
+      <ul>
+        <li><a href="#level-2-room-11">room #N$0B</a> on the right</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      Contents:
+      <ul>
+        <li>Bomb (#R$AFAC)</li>
+        <li>Opening (#R$B09C)</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td>#ROOM$02,$0A(level-2-room-10)</td>
+  </tr>
+</table>
+)
+
+[Room:level-2-room-11:Level #N$02: Room #N$0B]
+#HTML(
+<table>
+  <tr><th>Level #N$02 room #N$0B at #R$B1A0</th></tr>
+  <tr>
+    <td>
+      Exits:
+      <ul>
+        <li><a href="#level-2-room-10">room #N$0A</a> on the left</li>
+        <li><a href="#level-2-room-12">room #N$0C</a> on the right</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      Contents:
+      <ul>
+        <li>Aircraft carrier (#R$AFA0)</li>
+        <li>Portcullis (#R$B0B4)</li>
+        <li>Opening (#R$B0C0)</li>
+        <li>Hanging skeleton (#R$B0CC)</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td>#ROOM$02,$0B(level-2-room-11)</td>
+  </tr>
+</table>
+)
+
+[Room:level-2-room-12:Level #N$02: Room #N$0C]
+#HTML(
+<table>
+  <tr><th>Level #N$02 room #N$0C at #R$B1A5</th></tr>
+  <tr>
+    <td>
+      Exits:
+      <ul>
+        <li><a href="#level-2-room-11">room #N$0B</a> on the left</li>
+        <li><a href="#level-2-room-09">room #N$09</a> through the door at the
+        back</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      Contents:
+      <ul>
+        <li>Opening (#R$B0E4)</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td>#ROOM$02,$0C(level-2-room-12)</td>
+  </tr>
+</table>
+)
+
+[Room:level-2-room-13:Level #N$02: Room #N$0D]
+#HTML(
+<table>
+  <tr><th>Level #N$02 room #N$0D at #R$B1AA</th></tr>
+  <tr>
+    <td>
+      Exits:
+      <ul>
+        <li><a href="#level-2-room-06">room #N$06</a> on the right</li>
+        <li><a href="#level-2-room-03">room #N$03</a> through the door at the
+        front</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td>#ROOM$02,$0D(level-2-room-13)</td>
+  </tr>
+</table>
+)
+
+[Room:level-2-room-14:Level #N$02: Room #N$0E]
+#HTML(
+<table>
+  <tr><th>Level #N$02 room #N$0E at #R$B1AF</th></tr>
+  <tr>
+    <td>
+      Exits:
+      <ul>
+        <li><a href="#level-2-room-05">room #N$05</a> on the right</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      Contents:
+      <ul>
+        <li>Fireplace (#R$AF40)</li>
+        <li>Fergie (#R$AF64)</li>
+        <li>Remote control (#R$AFF4)</li>
+        <li>Table in front of Fergie (#R$B024)</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td>#ROOM$02,$0E(level-2-room-14)</td>
+  </tr>
+</table>
+)
+
+[Room:level-3-room-00:Level #N$03: Room #N$00]
+#HTML(
+<table>
+  <tr><th>Level #N$03 room #N$00 at #R$BFD6</th></tr>
+  <tr>
+    <td>
+      The open autograph book, which fills the screen.
+    </td>
+  </tr>
+  <tr>
+    <td>#ROOM$03,$00(level-3-room-00)</td>
+  </tr>
+</table>
+)
+
+[Room:level-3-room-01:Level #N$03: Room #N$01]
+#HTML(
+<table>
+  <tr><th>Level #N$03 room #N$01 at #R$BFDB</th></tr>
+  <tr>
+    <td>
+      Exits:
+      <ul>
+        <li><a href="#level-3-room-09">room #N$09</a> on the right</li>
+        <li><a href="#level-3-room-08">room #N$08</a> through the door at the
+        back</li>
+        <li><a href="#level-1-room-04">level #N$01 room #N$04</a> through the
+        door at the front</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      Contents:
+      <ul>
+        <li>Guard (#R$BEFD)</li>
+        <li>Flunky (#R$BF09)</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td>#ROOM$03,$01(level-3-room-01)</td>
+  </tr>
+</table>
+)
+
+[Room:level-3-room-02:Level #N$03: Room #N$02]
+#HTML(
+<table>
+  <tr><th>Level #N$03 room #N$02 at #R$BFE0</th></tr>
+  <tr>
+    <td>
+      Exits:
+      <ul>
+        <li><a href="#level-3-room-09">room #N$09</a> on the left</li>
+        <li><a href="#level-3-room-03">room #N$03</a> through the door at the
+        back</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      Contents:
+      <ul>
+        <li>Fireplace (#R$BE3D)</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td>#ROOM$03,$02(level-3-room-02)</td>
+  </tr>
+</table>
+)
+
+[Room:level-3-room-03:Level #N$03: Room #N$03]
+#HTML(
+<table>
+  <tr><th>Level #N$03 room #N$03 at #R$BFE5</th></tr>
+  <tr>
+    <td>
+      Exits:
+      <ul>
+        <li><a href="#level-3-room-12">room #N$0C</a> on the right</li>
+        <li><a href="#level-3-room-04">room #N$04</a> through the door at the
+        back</li>
+        <li><a href="#level-3-room-02">room #N$02</a> through the door at the
+        front</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td>#ROOM$03,$03(level-3-room-03)</td>
+  </tr>
+</table>
+)
+
+[Room:level-3-room-04:Level #N$03: Room #N$04]
+#HTML(
+<table>
+  <tr><th>Level #N$03 room #N$04 at #R$BFEA</th></tr>
+  <tr>
+    <td>
+      Exits:
+      <ul>
+        <li><a href="#level-3-room-05">room #N$05</a> through the door at the
+        back</li>
+        <li><a href="#level-3-room-03">room #N$03</a> through the door at the
+        front</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      Contents:
+      <ul>
+        <li>Second corgi (#R$BF21)</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td>#ROOM$03,$04(level-3-room-04)</td>
+  </tr>
+</table>
+)
+
+[Room:level-3-room-05:Level #N$03: Room #N$05]
+#HTML(
+<table>
+  <tr><th>Level #N$03 room #N$05 at #R$BFEF</th></tr>
+  <tr>
+    <td>
+      Exits:
+      <ul>
+        <li><a href="#level-3-room-06">room #N$06</a> on the left</li>
+        <li><a href="#level-3-room-04">room #N$04</a> through the door at the
+        front</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td>#ROOM$03,$05(level-3-room-05)</td>
+  </tr>
+</table>
+)
+
+[Room:level-3-room-06:Level #N$03: Room #N$06]
+#HTML(
+<table>
+  <tr><th>Level #N$03 room #N$06 at #R$BFF4</th></tr>
+  <tr>
+    <td>
+      Exits:
+      <ul>
+        <li><a href="#level-3-room-05">room #N$05</a> on the right</li>
+        <li><a href="#level-3-room-07">room #N$07</a> through the door at the
+        front</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td>#ROOM$03,$06(level-3-room-06)</td>
+  </tr>
+</table>
+)
+
+[Room:level-3-room-07:Level #N$03: Room #N$07]
+#HTML(
+<table>
+  <tr><th>Level #N$03 room #N$07 at #R$BFF9</th></tr>
+  <tr>
+    <td>
+      Exits:
+      <ul>
+        <li><a href="#level-3-room-06">room #N$06</a> through the door at the
+        back</li>
+        <li><a href="#level-3-room-08">room #N$08</a> through the door at the
+        front</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td>#ROOM$03,$07(level-3-room-07)</td>
+  </tr>
+</table>
+)
+
+[Room:level-3-room-08:Level #N$03: Room #N$08]
+#HTML(
+<table>
+  <tr><th>Level #N$03 room #N$08 at #R$BFFE</th></tr>
+  <tr>
+    <td>
+      Exits:
+      <ul>
+        <li><a href="#level-3-room-07">room #N$07</a> through the door at the
+        back</li>
+        <li><a href="#level-3-room-01">room #N$01</a> through the door at the
+        front</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      Contents:
+      <ul>
+        <li>First corgi (#R$BF15)</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td>#ROOM$03,$08(level-3-room-08)</td>
+  </tr>
+</table>
+)
+
+[Room:level-3-room-09:Level #N$03: Room #N$09]
+#HTML(
+<table>
+  <tr><th>Level #N$03 room #N$09 at #R$C003</th></tr>
+  <tr>
+    <td>
+      Exits:
+      <ul>
+        <li><a href="#level-3-room-01">room #N$01</a> on the left</li>
+        <li><a href="#level-3-room-02">room #N$02</a> on the right</li>
+        <li><a href="#level-3-room-10">room #N$0A</a> through the door at the
+        back</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      Contents:
+      <ul>
+        <li>Clock that shows the time left (#R$BF2D)</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td>#ROOM$03,$09(level-3-room-09)</td>
+  </tr>
+</table>
+)
+
+[Room:level-3-room-10:Level #N$03: Room #N$0A]
+#HTML(
+<table>
+  <tr><th>Level #N$03 room #N$0A at #R$C008</th></tr>
+  <tr>
+    <td>
+      Exits:
+      <ul>
+        <li><a href="#level-3-room-11">room #N$0B</a> on the right</li>
+        <li><a href="#level-3-room-09">room #N$09</a> through the door at the
+        front</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td>#ROOM$03,$0A(level-3-room-10)</td>
+  </tr>
+</table>
+)
+
+[Room:level-3-room-11:Level #N$03: Room #N$0B]
+#HTML(
+<table>
+  <tr><th>Level #N$03 room #N$0B at #R$C00D</th></tr>
+  <tr>
+    <td>
+      Exits:
+      <ul>
+        <li><a href="#level-3-room-10">room #N$0A</a> on the left</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      Contents:
+      <ul>
+        <li>The Queen (#R$BEB5)</li>
+        <li>Left-hand curtain (#R$BEC1)</li>
+        <li>Right-hand curtain (#R$BECD)</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td>#ROOM$03,$0B(level-3-room-11)</td>
+  </tr>
+</table>
+)
+
+[Room:level-3-room-12:Level #N$03: Room #N$0C]
+#HTML(
+<table>
+  <tr><th>Level #N$03 room #N$0C at #R$C012</th></tr>
+  <tr>
+    <td>
+      Exits:
+      <ul>
+        <li><a href="#level-3-room-03">room #N$03</a> on the left</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      Contents:
+      <ul>
+        <li>Cook (#R$BE85)</li>
+        <li>Meat (#R$BF51)</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td>#ROOM$03,$0C(level-3-room-12)</td>
+  </tr>
+</table>
+)
+
+[Room:level-4-room-00:Level #N$04: Room #N$00]
+#HTML(
+<table>
+  <tr><th>Level #N$04 room #N$00 at #R$CF0A</th></tr>
+  <tr>
+    <td>
+      The open autograph book, which fills the screen.
+    </td>
+  </tr>
+  <tr>
+    <td>#ROOM$04,$00(level-4-room-00)</td>
+  </tr>
+</table>
+)
+
+[Room:level-4-room-01:Level #N$04: Room #N$01]
+#HTML(
+<table>
+  <tr><th>Level #N$04 room #N$01 at #R$CF0F</th></tr>
+  <tr>
+    <td>
+      Exits:
+      <ul>
+        <li><a href="#level-4-room-06">room #N$06</a> on the left</li>
+        <li><a href="#level-4-room-02">room #N$02</a> on the right</li>
+        <li><a href="#level-1-room-03">level #N$01 room #N$03</a> through the
+        door at the front</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      Contents:
+      <ul>
+        <li>Flunky (#R$CE79)</li>
+        <li>Guard (#R$CE85)</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td>#ROOM$04,$01(level-4-room-01)</td>
+  </tr>
+</table>
+)
+
+[Room:level-4-room-02:Level #N$04: Room #N$02]
+#HTML(
+<table>
+  <tr><th>Level #N$04 room #N$02 at #R$CF14</th></tr>
+  <tr>
+    <td>
+      Exits:
+      <ul>
+        <li><a href="#level-4-room-01">room #N$01</a> on the left</li>
+        <li><a href="#level-4-room-03">room #N$03</a> on the right</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      Contents:
+      <ul>
+        <li>Fireplace (#R$CDB9)</li>
+        <li>Wig (#R$CE3D)</li>
+        <li>Charles (#R$CE6D)</li>
+        <li>Bat for the polo balls (#R$CE91)</li>
+        <li>Clock that shows the time left (#R$CE9D)</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td>#ROOM$04,$02(level-4-room-02)</td>
+  </tr>
+</table>
+)
+
+[Room:level-4-room-03:Level #N$04: Room #N$03]
+#HTML(
+<table>
+  <tr><th>Level #N$04 room #N$03 at #R$CF19</th></tr>
+  <tr>
+    <td>
+      Exits:
+      <ul>
+        <li><a href="#level-4-room-02">room #N$02</a> on the left</li>
+        <li><a href="#level-4-room-04">room #N$04</a> on the right</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      Contents:
+      <ul>
+        <li>First polo ball (#R$CEB5)</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td>#ROOM$04,$03(level-4-room-03)</td>
+  </tr>
+</table>
+)
+
+[Room:level-4-room-04:Level #N$04: Room #N$04]
+#HTML(
+<table>
+  <tr><th>Level #N$04 room #N$04 at #R$CF1E</th></tr>
+  <tr>
+    <td>
+      Exits:
+      <ul>
+        <li><a href="#level-4-room-03">room #N$03</a> on the left</li>
+        <li><a href="#level-4-room-05">room #N$05</a> on the right</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      Contents:
+      <ul>
+        <li>Second polo ball (#R$CEC1)</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td>#ROOM$04,$04(level-4-room-04)</td>
+  </tr>
+</table>
+)
+
+[Room:level-4-room-05:Level #N$04: Room #N$05]
+#HTML(
+<table>
+  <tr><th>Level #N$04 room #N$05 at #R$CF23</th></tr>
+  <tr>
+    <td>
+      Exits:
+      <ul>
+        <li><a href="#level-4-room-04">room #N$04</a> on the left</li>
+        <li><a href="#level-4-room-06">room #N$06</a> on the right</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      Contents:
+      <ul>
+        <li>Third polo ball (#R$CECD)</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td>#ROOM$04,$05(level-4-room-05)</td>
+  </tr>
+</table>
+)
+
+[Room:level-4-room-06:Level #N$04: Room #N$06]
+#HTML(
+<table>
+  <tr><th>Level #N$04 room #N$06 at #R$CF28</th></tr>
+  <tr>
+    <td>
+      Exits:
+      <ul>
+        <li><a href="#level-4-room-05">room #N$05</a> on the left</li>
+        <li><a href="#level-4-room-01">room #N$01</a> on the right</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      Contents:
+      <ul>
+        <li>Fireplace (#R$CDD1)</li>
+        <li>Diana (#R$CE49)</li>
+        <li>Table in front of Diana (#R$CE61)</li>
+        <li>Gun (#R$CEA9)</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td>#ROOM$04,$06(level-4-room-06)</td>
+  </tr>
+</table>
+)

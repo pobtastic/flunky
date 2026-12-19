@@ -3,6 +3,7 @@
 ; Label naming is loosely based on Action_ActionName_SubAction e.g. Print_HighScore_Loop.
 
 > $6D60 @start
+> $6D60 @expand=#DEF1(#SKOOLKID(addr,anchor=0)(name)#HTML(<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/#IF({{mode[base]}}==16)(hex/)asm/#IF({{mode[base]}}==16)(#EVAL({addr},16,4),#EVAL({addr})).html#IF({anchor})(#CHR(35)#IF({{mode[base]}}==16)(#EVAL({anchor},16,4),#EVAL({anchor})))">){name}#HTML(</a>))
 > $6D60 @remote=main:$6D60
 i $6D60
 
@@ -26,8 +27,8 @@ i $FE76
 c $FE99 Decryption
 @ $FE99 label=Decryption
   $FE99,$01 Restore #REGbc from the stack.
-  $FE9A,$03 #HTML(#REGhl=*<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5CB0.html">NMIADD</a>.)
-  $FE9D,$04 #HTML(#REGde=*<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C76.html">SEED</a>.)
+  $FE9A,$03 #REGhl=*#SKOOLKID$5CB0(NMIADD).
+  $FE9D,$04 #REGde=*#SKOOLKID$5C76(SEED).
   $FEA1,$01 #REGhl+=#REGde.
   $FEA2,$03 #REGde=#R$6D60.
   $FEA5,$01 Exchange the #REGde and #REGhl registers.
@@ -50,7 +51,7 @@ c $FE99 Decryption
   $FEBC,$02 #REGa+=#N$32.
   $FEBE,$03 Write #REGa to *#R$FECB.
   $FEC1,$02 Exchange the *#REGsp and #REGiy registers.
-  $FEC3,$04 #HTML(#REGiy=<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C3A.html">ERR_NR</a>.)
+  $FEC3,$04 #REGiy=#SKOOLKID$5C3A(ERR_NR).
   $FEC7,$03 #REGsp=#N$6D5E.
   $FECA,$01 Enable interrupts.
   $FECB,$03 Jump to #R$E09C.
