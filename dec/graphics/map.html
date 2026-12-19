@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Map</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Map. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Map" />
+<meta property="og:description" content="Flunky: Map. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/graphics/map.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/graphics/map.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Map",
+"name": "Flunky: Map",
+"description": "Flunky: Map. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/graphics/map.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Map"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/graphics/map.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../flunky.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+<script type="text/javascript" src="../openseadragon.min.js"></script>
+<script type="text/javascript" src="../palace-map.js"></script>
+</head>
+<body class="Map">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Map</td>
+</tr>
+</table>
+<p>
+Every room in the palace, drawn by the game's own routines in the same way as
+on the <a href="rooms.html">Rooms</a> page. Each level is a floor plan, with a
+door at the back of a room leading up the map.
+</p>
+<p>
+Cyan lines join rooms that are side by side, and yellow lines are doors. The
+rooms that are side by side come from <a href="../asm/41988.html">ConnectedRooms_LevelOne</a>, <a href="../asm/45492.html">ConnectedRooms_LevelTwo</a>, <a href="../asm/49175.html">ConnectedRooms_LevelThree</a> and <a href="../asm/53037.html">ConnectedRooms_LevelFour</a>,
+and the doors come from <a href="../asm/41789.html">ComplexStateData_LevelOne</a>, <a href="../asm/44708.html">ComplexStateData_LevelTwo</a>, <a href="../asm/48677.html">ComplexStateData_LevelThree</a> and <a href="../asm/52665.html">ComplexStateData_LevelFour</a>.
+</p>
+<ul class="">
+<li><a href="rooms.html#level-1-room-01">Level 1</a> The entrance</li>
+<li><a href="rooms.html#level-2-room-01">Level 2</a> Andrew and Fergie</li>
+<li><a href="rooms.html#level-3-room-01">Level 3</a> The Queen and the cook</li>
+<li><a href="rooms.html#level-4-room-01">Level 4</a> Charles and Diana</li>
+</ul>
+<div class="palace-map-viewer" id="palace-map-viewer"></div>
+<p class="palace-map-hint">Drag to move. Scroll or pinch to zoom.</p>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../../graphics/map.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

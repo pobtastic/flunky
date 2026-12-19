@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Flunky: Rooms</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Flunky: Rooms. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Flunky: Rooms" />
+<meta property="og:description" content="Flunky: Rooms. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/flunky/graphics/rooms.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/flunky/graphics/rooms.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Flunky: Rooms",
+"name": "Flunky: Rooms",
+"description": "Flunky: Rooms. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Flunky",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/flunky/graphics/rooms.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/flunky/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Flunky"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Rooms"
+,"item": "https://skoolkit.arcadegeek.co.uk/flunky/graphics/rooms.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<link rel="stylesheet" type="text/css" href="../flunky.css" />
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-75RERFCHBG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-75RERFCHBG');
+</script>
+</head>
+<body class="Rooms">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Rooms</td>
+</tr>
+</table>
+<ul class="contents">
+<li><a href="#level-1-room-01">Level 01: Room 01</a></li>
+<li><a href="#level-1-room-02">Level 01: Room 02</a></li>
+<li><a href="#level-1-room-03">Level 01: Room 03</a></li>
+<li><a href="#level-1-room-04">Level 01: Room 04</a></li>
+<li><a href="#level-1-room-05">Level 01: Room 05</a></li>
+<li><a href="#level-2-room-00">Level 02: Room 00</a></li>
+<li><a href="#level-2-room-01">Level 02: Room 01</a></li>
+<li><a href="#level-2-room-02">Level 02: Room 02</a></li>
+<li><a href="#level-2-room-03">Level 02: Room 03</a></li>
+<li><a href="#level-2-room-04">Level 02: Room 04</a></li>
+<li><a href="#level-2-room-05">Level 02: Room 05</a></li>
+<li><a href="#level-2-room-06">Level 02: Room 06</a></li>
+<li><a href="#level-2-room-07">Level 02: Room 07</a></li>
+<li><a href="#level-2-room-08">Level 02: Room 08</a></li>
+<li><a href="#level-2-room-09">Level 02: Room 09</a></li>
+<li><a href="#level-2-room-10">Level 02: Room 0A</a></li>
+<li><a href="#level-2-room-11">Level 02: Room 0B</a></li>
+<li><a href="#level-2-room-12">Level 02: Room 0C</a></li>
+<li><a href="#level-2-room-13">Level 02: Room 0D</a></li>
+<li><a href="#level-2-room-14">Level 02: Room 0E</a></li>
+<li><a href="#level-3-room-00">Level 03: Room 00</a></li>
+<li><a href="#level-3-room-01">Level 03: Room 01</a></li>
+<li><a href="#level-3-room-02">Level 03: Room 02</a></li>
+<li><a href="#level-3-room-03">Level 03: Room 03</a></li>
+<li><a href="#level-3-room-04">Level 03: Room 04</a></li>
+<li><a href="#level-3-room-05">Level 03: Room 05</a></li>
+<li><a href="#level-3-room-06">Level 03: Room 06</a></li>
+<li><a href="#level-3-room-07">Level 03: Room 07</a></li>
+<li><a href="#level-3-room-08">Level 03: Room 08</a></li>
+<li><a href="#level-3-room-09">Level 03: Room 09</a></li>
+<li><a href="#level-3-room-10">Level 03: Room 0A</a></li>
+<li><a href="#level-3-room-11">Level 03: Room 0B</a></li>
+<li><a href="#level-3-room-12">Level 03: Room 0C</a></li>
+<li><a href="#level-4-room-00">Level 04: Room 00</a></li>
+<li><a href="#level-4-room-01">Level 04: Room 01</a></li>
+<li><a href="#level-4-room-02">Level 04: Room 02</a></li>
+<li><a href="#level-4-room-03">Level 04: Room 03</a></li>
+<li><a href="#level-4-room-04">Level 04: Room 04</a></li>
+<li><a href="#level-4-room-05">Level 04: Room 05</a></li>
+<li><a href="#level-4-room-06">Level 04: Room 06</a></li>
+</ul>
+<div><span id="level-1-room-01"></span></div>
+<div class="box box-1">
+<div class="box-title">Level 01: Room 01</div>
+<div class="paragraph">
+<table>
+<tr><th>Level 01 room 01 at <a href="../asm/A3E6.html#a3eb">A3EB</a></th></tr>
+<tr>
+<td>
+Exits:
+<ul>
+<li><a href="#level-1-room-02">room 02</a> on the right</li>
+<li><a href="#level-1-room-05">room 05</a> through the door at the
+back</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td>
+Contents:
+<ul>
+<li>Footman (<a href="../asm/A33D.html#a3a9">A3A9</a>)</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td> <img alt="level-1-room-01" src="../images/scr/level-1-room-01.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="level-1-room-02"></span></div>
+<div class="box box-2">
+<div class="box-title">Level 01: Room 02</div>
+<div class="paragraph">
+<table>
+<tr><th>Level 01 room 02 at <a href="../asm/A3E6.html#a3f0">A3F0</a></th></tr>
+<tr>
+<td>
+Exits:
+<ul>
+<li><a href="#level-1-room-01">room 01</a> on the left</li>
+<li><a href="#level-1-room-03">room 03</a> on the right</li>
+<li><a href="#level-2-room-01">level 02 room 01</a> through the
+door at the back</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td> <img alt="level-1-room-02" src="../images/scr/level-1-room-02.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="level-1-room-03"></span></div>
+<div class="box box-1">
+<div class="box-title">Level 01: Room 03</div>
+<div class="paragraph">
+<table>
+<tr><th>Level 01 room 03 at <a href="../asm/A3E6.html#a3f5">A3F5</a></th></tr>
+<tr>
+<td>
+Exits:
+<ul>
+<li><a href="#level-1-room-02">room 02</a> on the left</li>
+<li><a href="#level-1-room-04">room 04</a> on the right</li>
+<li><a href="#level-4-room-01">level 04 room 01</a> through the
+door at the back</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td> <img alt="level-1-room-03" src="../images/scr/level-1-room-03.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="level-1-room-04"></span></div>
+<div class="box box-2">
+<div class="box-title">Level 01: Room 04</div>
+<div class="paragraph">
+<table>
+<tr><th>Level 01 room 04 at <a href="../asm/A3E6.html#a3fa">A3FA</a></th></tr>
+<tr>
+<td>
+Exits:
+<ul>
+<li><a href="#level-1-room-03">room 03</a> on the left</li>
+<li><a href="#level-3-room-01">level 03 room 01</a> through the
+door at the back</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td>
+Contents:
+<ul>
+<li>Guard (<a href="../asm/A33D.html#a39d">A39D</a>)</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td> <img alt="level-1-room-04" src="../images/scr/level-1-room-04.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="level-1-room-05"></span></div>
+<div class="box box-1">
+<div class="box-title">Level 01: Room 05</div>
+<div class="paragraph">
+<table>
+<tr><th>Level 01 room 05 at <a href="../asm/A3E6.html#a3ff">A3FF</a></th></tr>
+<tr>
+<td>
+Exits:
+<ul>
+<li><a href="#level-1-room-01">room 01</a> through the door at the
+front</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td>
+Contents:
+<ul>
+<li>Button for the menu (<a href="../asm/A33D.html#a349">A349</a>)</li>
+<li>Lever (<a href="../asm/A33D.html#a355">A355</a>)</li>
+<li>Flunky (<a href="../asm/A33D.html#a3b5">A3B5</a>)</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td> <img alt="level-1-room-05" src="../images/scr/level-1-room-05.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="level-2-room-00"></span></div>
+<div class="box box-2">
+<div class="box-title">Level 02: Room 00</div>
+<div class="paragraph">
+<table>
+<tr><th>Level 02 room 00 at <a href="../asm/B169.html">RoomData_Level2</a></th></tr>
+<tr>
+<td>
+The open autograph book, which fills the screen.
+</td>
+</tr>
+<tr>
+<td> <img alt="level-2-room-00" src="../images/scr/level-2-room-00.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="level-2-room-01"></span></div>
+<div class="box box-1">
+<div class="box-title">Level 02: Room 01</div>
+<div class="paragraph">
+<table>
+<tr><th>Level 02 room 01 at <a href="../asm/B169.html#b16e">B16E</a></th></tr>
+<tr>
+<td>
+Exits:
+<ul>
+<li><a href="#level-2-room-02">room 02</a> on the right</li>
+<li><a href="#level-2-room-05">room 05</a> through the door at the
+back</li>
+<li><a href="#level-1-room-02">level 01 room 02</a> through the
+door at the front</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td>
+Contents:
+<ul>
+<li>Flunky (<a href="../asm/AEA4.html#af4c">AF4C</a>)</li>
+<li>Guard (<a href="../asm/AEA4.html#af58">AF58</a>)</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td> <img alt="level-2-room-01" src="../images/scr/level-2-room-01.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="level-2-room-02"></span></div>
+<div class="box box-2">
+<div class="box-title">Level 02: Room 02</div>
+<div class="paragraph">
+<table>
+<tr><th>Level 02 room 02 at <a href="../asm/B169.html#b173">B173</a></th></tr>
+<tr>
+<td>
+Exits:
+<ul>
+<li><a href="#level-2-room-01">room 01</a> on the left</li>
+<li><a href="#level-2-room-03">room 03</a> on the right</li>
+<li><a href="#level-2-room-04">room 04</a> through the door at the
+back</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td>
+Contents:
+<ul>
+<li>Fireplace (<a href="../asm/AEA4.html#aebc">AEBC</a>)</li>
+<li>Clock that shows the time left (<a href="../asm/AEA4.html#afc4">AFC4</a>)</li>
+<li>Tugboat (<a href="../asm/AEA4.html#afd0">StateData_Tugboat</a>)</li>
+<li>Toy warship (<a href="../asm/AEA4.html#afdc">StateData_ToyWarship</a>)</li>
+<li>Helicopter (<a href="../asm/AEA4.html#b000">StateData_Helicopter</a>)</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td> <img alt="level-2-room-02" src="../images/scr/level-2-room-02.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="level-2-room-03"></span></div>
+<div class="box box-1">
+<div class="box-title">Level 02: Room 03</div>
+<div class="paragraph">
+<table>
+<tr><th>Level 02 room 03 at <a href="../asm/B169.html#b178">B178</a></th></tr>
+<tr>
+<td>
+Exits:
+<ul>
+<li><a href="#level-2-room-02">room 02</a> on the left</li>
+<li><a href="#level-2-room-13">room 0D</a> through the door at the
+back</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td>
+Contents:
+<ul>
+<li>Wall panels (<a href="../asm/AEA4.html#aed4">StateData_WallPanels</a>)</li>
+<li>Toy boat (<a href="../asm/AEA4.html#afe8">AFE8</a>)</li>
+<li>Table (<a href="../asm/AEA4.html#b00c">B00C</a>)</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td> <img alt="level-2-room-03" src="../images/scr/level-2-room-03.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="level-2-room-04"></span></div>
+<div class="box box-2">
+<div class="box-title">Level 02: Room 04</div>
+<div class="paragraph">
+<table>
+<tr><th>Level 02 room 04 at <a href="../asm/B169.html#b17d">B17D</a></th></tr>
+<tr>
+<td>
+Exits:
+<ul>
+<li><a href="#level-2-room-05">room 05</a> on the left</li>
+<li><a href="#level-2-room-02">room 02</a> through the door at the
+front</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td>
+Contents:
+<ul>
+<li>Andrew (<a href="../asm/AEA4.html#af70">StateData_Andrew</a>)</li>
+<li>Edge of the bath (<a href="../asm/AEA4.html#af7c">StateData_EdgeOfBath</a>)</li>
+<li>Tin of red paint (<a href="../asm/AEA4.html#afb8">StateData_TinOfPaint</a>)</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td> <img alt="level-2-room-04" src="../images/scr/level-2-room-04.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="level-2-room-05"></span></div>
+<div class="box box-1">
+<div class="box-title">Level 02: Room 05</div>
+<div class="paragraph">
+<table>
+<tr><th>Level 02 room 05 at <a href="../asm/B169.html#b182">B182</a></th></tr>
+<tr>
+<td>
+Exits:
+<ul>
+<li><a href="#level-2-room-14">room 0E</a> on the left</li>
+<li><a href="#level-2-room-04">room 04</a> on the right</li>
+<li><a href="#level-2-room-01">room 01</a> through the door at the
+front</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td> <img alt="level-2-room-05" src="../images/scr/level-2-room-05.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="level-2-room-06"></span></div>
+<div class="box box-2">
+<div class="box-title">Level 02: Room 06</div>
+<div class="paragraph">
+<table>
+<tr><th>Level 02 room 06 at <a href="../asm/B169.html#b187">B187</a></th></tr>
+<tr>
+<td>
+Exits:
+<ul>
+<li><a href="#level-2-room-13">room 0D</a> on the left</li>
+<li><a href="#level-2-room-07">room 07</a> through the door at the
+front</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td> <img alt="level-2-room-06" src="../images/scr/level-2-room-06.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="level-2-room-07"></span></div>
+<div class="box box-1">
+<div class="box-title">Level 02: Room 07</div>
+<div class="paragraph">
+<table>
+<tr><th>Level 02 room 07 at <a href="../asm/B169.html#b18c">B18C</a></th></tr>
+<tr>
+<td>
+Exits:
+<ul>
+<li><a href="#level-2-room-08">room 08</a> on the left</li>
+<li><a href="#level-2-room-06">room 06</a> through the door at the
+back</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td>
+Contents:
+<ul>
+<li>Stairs (<a href="../asm/AEA4.html#aef8">AEF8</a>)</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td> <img alt="level-2-room-07" src="../images/scr/level-2-room-07.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="level-2-room-08"></span></div>
+<div class="box box-2">
+<div class="box-title">Level 02: Room 08</div>
+<div class="paragraph">
+<table>
+<tr><th>Level 02 room 08 at <a href="../asm/B169.html#b191">B191</a></th></tr>
+<tr>
+<td>
+Exits:
+<ul>
+<li><a href="#level-2-room-07">room 07</a> on the right</li>
+<li><a href="#level-2-room-09">room 09</a> through the door at the
+front</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td>
+Contents:
+<ul>
+<li>Lever (<a href="../asm/AEA4.html#af1c">AF1C</a>)</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td> <img alt="level-2-room-08" src="../images/scr/level-2-room-08.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="level-2-room-09"></span></div>
+<div class="box box-1">
+<div class="box-title">Level 02: Room 09</div>
+<div class="paragraph">
+<table>
+<tr><th>Level 02 room 09 at <a href="../asm/B169.html#b196">B196</a></th></tr>
+<tr>
+<td>
+Exits:
+<ul>
+<li><a href="#level-2-room-08">room 08</a> through the door at the
+back</li>
+<li><a href="#level-2-room-12">room 0C</a> through the door at the
+front</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td>
+Contents:
+<ul>
+<li>Stairs (<a href="../asm/AEA4.html#af04">AF04</a>)</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td> <img alt="level-2-room-09" src="../images/scr/level-2-room-09.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="level-2-room-10"></span></div>
+<div class="box box-2">
+<div class="box-title">Level 02: Room 0A</div>
+<div class="paragraph">
+<table>
+<tr><th>Level 02 room 0A at <a href="../asm/B169.html#b19b">B19B</a></th></tr>
+<tr>
+<td>
+Exits:
+<ul>
+<li><a href="#level-2-room-11">room 0B</a> on the right</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td>
+Contents:
+<ul>
+<li>Bomb (<a href="../asm/AEA4.html#afac">StateData_Bomb</a>)</li>
+<li>Opening (<a href="../asm/AEA4.html#b09c">B09C</a>)</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td> <img alt="level-2-room-10" src="../images/scr/level-2-room-10.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="level-2-room-11"></span></div>
+<div class="box box-1">
+<div class="box-title">Level 02: Room 0B</div>
+<div class="paragraph">
+<table>
+<tr><th>Level 02 room 0B at <a href="../asm/B169.html#b1a0">B1A0</a></th></tr>
+<tr>
+<td>
+Exits:
+<ul>
+<li><a href="#level-2-room-10">room 0A</a> on the left</li>
+<li><a href="#level-2-room-12">room 0C</a> on the right</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td>
+Contents:
+<ul>
+<li>Aircraft carrier (<a href="../asm/AEA4.html#afa0">StateData_AircraftCarrier</a>)</li>
+<li>Portcullis (<a href="../asm/AEA4.html#b0b4">StateData_Portcullis</a>)</li>
+<li>Opening (<a href="../asm/AEA4.html#b0c0">B0C0</a>)</li>
+<li>Hanging skeleton (<a href="../asm/AEA4.html#b0cc">StateData_HangingSkeleton</a>)</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td> <img alt="level-2-room-11" src="../images/scr/level-2-room-11.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="level-2-room-12"></span></div>
+<div class="box box-2">
+<div class="box-title">Level 02: Room 0C</div>
+<div class="paragraph">
+<table>
+<tr><th>Level 02 room 0C at <a href="../asm/B169.html#b1a5">B1A5</a></th></tr>
+<tr>
+<td>
+Exits:
+<ul>
+<li><a href="#level-2-room-11">room 0B</a> on the left</li>
+<li><a href="#level-2-room-09">room 09</a> through the door at the
+back</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td>
+Contents:
+<ul>
+<li>Opening (<a href="../asm/AEA4.html#b0e4">B0E4</a>)</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td> <img alt="level-2-room-12" src="../images/scr/level-2-room-12.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="level-2-room-13"></span></div>
+<div class="box box-1">
+<div class="box-title">Level 02: Room 0D</div>
+<div class="paragraph">
+<table>
+<tr><th>Level 02 room 0D at <a href="../asm/B169.html#b1aa">B1AA</a></th></tr>
+<tr>
+<td>
+Exits:
+<ul>
+<li><a href="#level-2-room-06">room 06</a> on the right</li>
+<li><a href="#level-2-room-03">room 03</a> through the door at the
+front</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td> <img alt="level-2-room-13" src="../images/scr/level-2-room-13.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="level-2-room-14"></span></div>
+<div class="box box-2">
+<div class="box-title">Level 02: Room 0E</div>
+<div class="paragraph">
+<table>
+<tr><th>Level 02 room 0E at <a href="../asm/B169.html#b1af">B1AF</a></th></tr>
+<tr>
+<td>
+Exits:
+<ul>
+<li><a href="#level-2-room-05">room 05</a> on the right</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td>
+Contents:
+<ul>
+<li>Fireplace (<a href="../asm/AEA4.html#af40">AF40</a>)</li>
+<li>Fergie (<a href="../asm/AEA4.html#af64">StateData_Fergie</a>)</li>
+<li>Remote control (<a href="../asm/AEA4.html#aff4">AFF4</a>)</li>
+<li>Table in front of Fergie (<a href="../asm/AEA4.html#b024">B024</a>)</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td> <img alt="level-2-room-14" src="../images/scr/level-2-room-14.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="level-3-room-00"></span></div>
+<div class="box box-1">
+<div class="box-title">Level 03: Room 00</div>
+<div class="paragraph">
+<table>
+<tr><th>Level 03 room 00 at <a href="../asm/BFD6.html">RoomData_Level3</a></th></tr>
+<tr>
+<td>
+The open autograph book, which fills the screen.
+</td>
+</tr>
+<tr>
+<td> <img alt="level-3-room-00" src="../images/scr/level-3-room-00.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="level-3-room-01"></span></div>
+<div class="box box-2">
+<div class="box-title">Level 03: Room 01</div>
+<div class="paragraph">
+<table>
+<tr><th>Level 03 room 01 at <a href="../asm/BFD6.html#bfdb">BFDB</a></th></tr>
+<tr>
+<td>
+Exits:
+<ul>
+<li><a href="#level-3-room-09">room 09</a> on the right</li>
+<li><a href="#level-3-room-08">room 08</a> through the door at the
+back</li>
+<li><a href="#level-1-room-04">level 01 room 04</a> through the
+door at the front</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td>
+Contents:
+<ul>
+<li>Guard (<a href="../asm/BE25.html#befd">BEFD</a>)</li>
+<li>Flunky (<a href="../asm/BE25.html#bf09">BF09</a>)</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td> <img alt="level-3-room-01" src="../images/scr/level-3-room-01.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="level-3-room-02"></span></div>
+<div class="box box-1">
+<div class="box-title">Level 03: Room 02</div>
+<div class="paragraph">
+<table>
+<tr><th>Level 03 room 02 at <a href="../asm/BFD6.html#bfe0">BFE0</a></th></tr>
+<tr>
+<td>
+Exits:
+<ul>
+<li><a href="#level-3-room-09">room 09</a> on the left</li>
+<li><a href="#level-3-room-03">room 03</a> through the door at the
+back</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td>
+Contents:
+<ul>
+<li>Fireplace (<a href="../asm/BE25.html#be3d">BE3D</a>)</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td> <img alt="level-3-room-02" src="../images/scr/level-3-room-02.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="level-3-room-03"></span></div>
+<div class="box box-2">
+<div class="box-title">Level 03: Room 03</div>
+<div class="paragraph">
+<table>
+<tr><th>Level 03 room 03 at <a href="../asm/BFD6.html#bfe5">BFE5</a></th></tr>
+<tr>
+<td>
+Exits:
+<ul>
+<li><a href="#level-3-room-12">room 0C</a> on the right</li>
+<li><a href="#level-3-room-04">room 04</a> through the door at the
+back</li>
+<li><a href="#level-3-room-02">room 02</a> through the door at the
+front</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td> <img alt="level-3-room-03" src="../images/scr/level-3-room-03.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="level-3-room-04"></span></div>
+<div class="box box-1">
+<div class="box-title">Level 03: Room 04</div>
+<div class="paragraph">
+<table>
+<tr><th>Level 03 room 04 at <a href="../asm/BFD6.html#bfea">BFEA</a></th></tr>
+<tr>
+<td>
+Exits:
+<ul>
+<li><a href="#level-3-room-05">room 05</a> through the door at the
+back</li>
+<li><a href="#level-3-room-03">room 03</a> through the door at the
+front</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td>
+Contents:
+<ul>
+<li>Second corgi (<a href="../asm/BE25.html#bf21">StateData_SecondCorgi</a>)</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td> <img alt="level-3-room-04" src="../images/scr/level-3-room-04.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="level-3-room-05"></span></div>
+<div class="box box-2">
+<div class="box-title">Level 03: Room 05</div>
+<div class="paragraph">
+<table>
+<tr><th>Level 03 room 05 at <a href="../asm/BFD6.html#bfef">BFEF</a></th></tr>
+<tr>
+<td>
+Exits:
+<ul>
+<li><a href="#level-3-room-06">room 06</a> on the left</li>
+<li><a href="#level-3-room-04">room 04</a> through the door at the
+front</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td> <img alt="level-3-room-05" src="../images/scr/level-3-room-05.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="level-3-room-06"></span></div>
+<div class="box box-1">
+<div class="box-title">Level 03: Room 06</div>
+<div class="paragraph">
+<table>
+<tr><th>Level 03 room 06 at <a href="../asm/BFD6.html#bff4">BFF4</a></th></tr>
+<tr>
+<td>
+Exits:
+<ul>
+<li><a href="#level-3-room-05">room 05</a> on the right</li>
+<li><a href="#level-3-room-07">room 07</a> through the door at the
+front</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td> <img alt="level-3-room-06" src="../images/scr/level-3-room-06.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="level-3-room-07"></span></div>
+<div class="box box-2">
+<div class="box-title">Level 03: Room 07</div>
+<div class="paragraph">
+<table>
+<tr><th>Level 03 room 07 at <a href="../asm/BFD6.html#bff9">BFF9</a></th></tr>
+<tr>
+<td>
+Exits:
+<ul>
+<li><a href="#level-3-room-06">room 06</a> through the door at the
+back</li>
+<li><a href="#level-3-room-08">room 08</a> through the door at the
+front</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td> <img alt="level-3-room-07" src="../images/scr/level-3-room-07.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="level-3-room-08"></span></div>
+<div class="box box-1">
+<div class="box-title">Level 03: Room 08</div>
+<div class="paragraph">
+<table>
+<tr><th>Level 03 room 08 at <a href="../asm/BFD6.html#bffe">BFFE</a></th></tr>
+<tr>
+<td>
+Exits:
+<ul>
+<li><a href="#level-3-room-07">room 07</a> through the door at the
+back</li>
+<li><a href="#level-3-room-01">room 01</a> through the door at the
+front</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td>
+Contents:
+<ul>
+<li>First corgi (<a href="../asm/BE25.html#bf15">StateData_FirstCorgi</a>)</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td> <img alt="level-3-room-08" src="../images/scr/level-3-room-08.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="level-3-room-09"></span></div>
+<div class="box box-2">
+<div class="box-title">Level 03: Room 09</div>
+<div class="paragraph">
+<table>
+<tr><th>Level 03 room 09 at <a href="../asm/BFD6.html#c003">C003</a></th></tr>
+<tr>
+<td>
+Exits:
+<ul>
+<li><a href="#level-3-room-01">room 01</a> on the left</li>
+<li><a href="#level-3-room-02">room 02</a> on the right</li>
+<li><a href="#level-3-room-10">room 0A</a> through the door at the
+back</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td>
+Contents:
+<ul>
+<li>Clock that shows the time left (<a href="../asm/BE25.html#bf2d">BF2D</a>)</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td> <img alt="level-3-room-09" src="../images/scr/level-3-room-09.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="level-3-room-10"></span></div>
+<div class="box box-1">
+<div class="box-title">Level 03: Room 0A</div>
+<div class="paragraph">
+<table>
+<tr><th>Level 03 room 0A at <a href="../asm/BFD6.html#c008">C008</a></th></tr>
+<tr>
+<td>
+Exits:
+<ul>
+<li><a href="#level-3-room-11">room 0B</a> on the right</li>
+<li><a href="#level-3-room-09">room 09</a> through the door at the
+front</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td> <img alt="level-3-room-10" src="../images/scr/level-3-room-10.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="level-3-room-11"></span></div>
+<div class="box box-2">
+<div class="box-title">Level 03: Room 0B</div>
+<div class="paragraph">
+<table>
+<tr><th>Level 03 room 0B at <a href="../asm/BFD6.html#c00d">C00D</a></th></tr>
+<tr>
+<td>
+Exits:
+<ul>
+<li><a href="#level-3-room-10">room 0A</a> on the left</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td>
+Contents:
+<ul>
+<li>The Queen (<a href="../asm/BE25.html#beb5">StateData_Queen</a>)</li>
+<li>Left-hand curtain (<a href="../asm/BE25.html#bec1">StateData_LeftHandCurtain</a>)</li>
+<li>Right-hand curtain (<a href="../asm/BE25.html#becd">StateData_RightHandCurtain</a>)</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td> <img alt="level-3-room-11" src="../images/scr/level-3-room-11.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="level-3-room-12"></span></div>
+<div class="box box-1">
+<div class="box-title">Level 03: Room 0C</div>
+<div class="paragraph">
+<table>
+<tr><th>Level 03 room 0C at <a href="../asm/BFD6.html#c012">C012</a></th></tr>
+<tr>
+<td>
+Exits:
+<ul>
+<li><a href="#level-3-room-03">room 03</a> on the left</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td>
+Contents:
+<ul>
+<li>Cook (<a href="../asm/BE25.html#be85">StateData_Cook</a>)</li>
+<li>Meat (<a href="../asm/BE25.html#bf51">StateData_Meat</a>)</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td> <img alt="level-3-room-12" src="../images/scr/level-3-room-12.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="level-4-room-00"></span></div>
+<div class="box box-2">
+<div class="box-title">Level 04: Room 00</div>
+<div class="paragraph">
+<table>
+<tr><th>Level 04 room 00 at <a href="../asm/CF0A.html">RoomData_Level4</a></th></tr>
+<tr>
+<td>
+The open autograph book, which fills the screen.
+</td>
+</tr>
+<tr>
+<td> <img alt="level-4-room-00" src="../images/scr/level-4-room-00.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="level-4-room-01"></span></div>
+<div class="box box-1">
+<div class="box-title">Level 04: Room 01</div>
+<div class="paragraph">
+<table>
+<tr><th>Level 04 room 01 at <a href="../asm/CF0A.html#cf0f">CF0F</a></th></tr>
+<tr>
+<td>
+Exits:
+<ul>
+<li><a href="#level-4-room-06">room 06</a> on the left</li>
+<li><a href="#level-4-room-02">room 02</a> on the right</li>
+<li><a href="#level-1-room-03">level 01 room 03</a> through the
+door at the front</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td>
+Contents:
+<ul>
+<li>Flunky (<a href="../asm/CDB9.html#ce79">CE79</a>)</li>
+<li>Guard (<a href="../asm/CDB9.html#ce85">StateData_Guard_LevelFour</a>)</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td> <img alt="level-4-room-01" src="../images/scr/level-4-room-01.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="level-4-room-02"></span></div>
+<div class="box box-2">
+<div class="box-title">Level 04: Room 02</div>
+<div class="paragraph">
+<table>
+<tr><th>Level 04 room 02 at <a href="../asm/CF0A.html#cf14">CF14</a></th></tr>
+<tr>
+<td>
+Exits:
+<ul>
+<li><a href="#level-4-room-01">room 01</a> on the left</li>
+<li><a href="#level-4-room-03">room 03</a> on the right</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td>
+Contents:
+<ul>
+<li>Fireplace (<a href="../asm/CDB9.html">ComplexStateData_LevelFour</a>)</li>
+<li>Wig (<a href="../asm/CDB9.html#ce3d">StateData_Wig</a>)</li>
+<li>Charles (<a href="../asm/CDB9.html#ce6d">StateData_Charles</a>)</li>
+<li>Bat for the polo balls (<a href="../asm/CDB9.html#ce91">StateData_Bat</a>)</li>
+<li>Clock that shows the time left (<a href="../asm/CDB9.html#ce9d">CE9D</a>)</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td> <img alt="level-4-room-02" src="../images/scr/level-4-room-02.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="level-4-room-03"></span></div>
+<div class="box box-1">
+<div class="box-title">Level 04: Room 03</div>
+<div class="paragraph">
+<table>
+<tr><th>Level 04 room 03 at <a href="../asm/CF0A.html#cf19">CF19</a></th></tr>
+<tr>
+<td>
+Exits:
+<ul>
+<li><a href="#level-4-room-02">room 02</a> on the left</li>
+<li><a href="#level-4-room-04">room 04</a> on the right</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td>
+Contents:
+<ul>
+<li>First polo ball (<a href="../asm/CDB9.html#ceb5">StateData_FirstPoloBall</a>)</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td> <img alt="level-4-room-03" src="../images/scr/level-4-room-03.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="level-4-room-04"></span></div>
+<div class="box box-2">
+<div class="box-title">Level 04: Room 04</div>
+<div class="paragraph">
+<table>
+<tr><th>Level 04 room 04 at <a href="../asm/CF0A.html#cf1e">CF1E</a></th></tr>
+<tr>
+<td>
+Exits:
+<ul>
+<li><a href="#level-4-room-03">room 03</a> on the left</li>
+<li><a href="#level-4-room-05">room 05</a> on the right</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td>
+Contents:
+<ul>
+<li>Second polo ball (<a href="../asm/CDB9.html#cec1">StateData_SecondPoloBall</a>)</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td> <img alt="level-4-room-04" src="../images/scr/level-4-room-04.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="level-4-room-05"></span></div>
+<div class="box box-1">
+<div class="box-title">Level 04: Room 05</div>
+<div class="paragraph">
+<table>
+<tr><th>Level 04 room 05 at <a href="../asm/CF0A.html#cf23">CF23</a></th></tr>
+<tr>
+<td>
+Exits:
+<ul>
+<li><a href="#level-4-room-04">room 04</a> on the left</li>
+<li><a href="#level-4-room-06">room 06</a> on the right</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td>
+Contents:
+<ul>
+<li>Third polo ball (<a href="../asm/CDB9.html#cecd">StateData_ThirdPoloBall</a>)</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td> <img alt="level-4-room-05" src="../images/scr/level-4-room-05.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="level-4-room-06"></span></div>
+<div class="box box-2">
+<div class="box-title">Level 04: Room 06</div>
+<div class="paragraph">
+<table>
+<tr><th>Level 04 room 06 at <a href="../asm/CF0A.html#cf28">CF28</a></th></tr>
+<tr>
+<td>
+Exits:
+<ul>
+<li><a href="#level-4-room-05">room 05</a> on the left</li>
+<li><a href="#level-4-room-01">room 01</a> on the right</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td>
+Contents:
+<ul>
+<li>Fireplace (<a href="../asm/CDB9.html#cdd1">CDD1</a>)</li>
+<li>Diana (<a href="../asm/CDB9.html#ce49">StateData_Diana</a>)</li>
+<li>Table in front of Diana (<a href="../asm/CDB9.html#ce61">CE61</a>)</li>
+<li>Gun (<a href="../asm/CDB9.html#cea9">StateData_Gun</a>)</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td> <img alt="level-4-room-06" src="../images/scr/level-4-room-06.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<footer>
+<div class="release"></div>
+<div class="copyright">&copy; 1987 Piranha<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/flunky/">Source code</a>.</div>
+<div><a href="../dec/graphics/rooms.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>
